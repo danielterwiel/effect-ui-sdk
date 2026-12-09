@@ -77,7 +77,8 @@ Every number is written by a script in this repository.
 | This package's own tests: the `container` option, the export map, the example above | 3 files, 12 tests: 12 passed | `bun run test` |
 | The upstream tests of `@ui-sdk/react` (`upstream/`, ported in `test/`) | 8 of 147 files carried so far: 17 tests, all adapted | `bun run parity` |
 | The upstream conformance suite in Chromium (`e2e/`), against this package and against `@ui-sdk/react` | not run in full yet | `bun run conformance` |
-| Comparison against the React original in Chromium, mutation score, screenshots, performance | not done yet | |
+| Mutation score of the three laws for the `container` option, over `src/portal.ts` (the laws and the surviving mutants are in [LAWS.md](LAWS.md) and [GAPS.md](GAPS.md)) | 49 of 88 mutants killed, 55.7% | `bun run laws && bun run gap` |
+| Comparison against the React original in Chromium, screenshots, performance | not done yet | |
 
 ## Development
 

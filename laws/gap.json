@@ -1,4 +1,6 @@
 {
-  "sources": ["src/index.ts"],
+  "sources": [
+    "src/portal.ts"
+  ],
   "seed": 1
 }

@@ -1,0 +1,456 @@
+{
+  "run": "e8d8d337cb00",
+  "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 0 authored mutants, seed 1, pool threads",
+  "seed": 1,
+  "sources": [
+    "src/portal.ts"
+  ],
+  "provisional": false,
+  "baseline": [
+    {
+      "file": "laws/container.oracle.test.ts",
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "total": 88,
+  "killed": 49,
+  "outcomes": {
+    "killed": 49,
+    "survived": 33,
+    "unreached": 5,
+    "timeout": 1
+  },
+  "gaps": [
+    {
+      "id": "portal.ts:M5",
+      "source": "src/portal.ts",
+      "line": 99,
+      "function": "ancestorsOf",
+      "operator": "optional-chain",
+      "original": "?.",
+      "replacement": ".",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M6",
+      "source": "src/portal.ts",
+      "line": 100,
+      "function": "ancestorsOf",
+      "operator": "if-true",
+      "original": "view",
+      "replacement": "true",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M7",
+      "source": "src/portal.ts",
+      "line": 100,
+      "function": "ancestorsOf",
+      "operator": "if-false",
+      "original": "view",
+      "replacement": "false",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M8",
+      "source": "src/portal.ts",
+      "line": 101,
+      "function": "ancestorsOf",
+      "operator": "delete-call",
+      "original": "out.push(view)",
+      "replacement": ";",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M11",
+      "source": "src/portal.ts",
+      "line": 114,
+      "function": "copyOf",
+      "operator": "return-undefined",
+      "original": "new Event(relayed)",
+      "replacement": "undefined",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M12",
+      "source": "src/portal.ts",
+      "line": 120,
+      "function": "forward",
+      "operator": "value-undefined",
+      "original": "relays.get(event)",
+      "replacement": "undefined",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M20",
+      "source": "src/portal.ts",
+      "line": 124,
+      "function": "forward",
+      "operator": "if-false",
+      "original": "at === -1",
+      "replacement": "false",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M26",
+      "source": "src/portal.ts",
+      "line": 129,
+      "function": "forward",
+      "operator": "delete-call",
+      "original": "relays.set(copy, { from, trail })",
+      "replacement": ";",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M27",
+      "source": "src/portal.ts",
+      "line": 129,
+      "function": "forward",
+      "operator": "field-drop",
+      "original": "from",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M28",
+      "source": "src/portal.ts",
+      "line": 129,
+      "function": "forward",
+      "operator": "field-drop",
+      "original": "trail",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M32",
+      "source": "src/portal.ts",
+      "line": 132,
+      "function": "forward",
+      "operator": "field-drop",
+      "original": "target: { value: path[0] ?? from.target }",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M33",
+      "source": "src/portal.ts",
+      "line": 132,
+      "function": "forward",
+      "operator": "field-drop",
+      "original": "value: path[0] ?? from.target",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M34",
+      "source": "src/portal.ts",
+      "line": 132,
+      "function": "forward",
+      "operator": "binary-swap",
+      "original": "??",
+      "replacement": "&&",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M35",
+      "source": "src/portal.ts",
+      "line": 133,
+      "function": "forward",
+      "operator": "field-drop",
+      "original": "bubbles: { value: from.bubbles }",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M36",
+      "source": "src/portal.ts",
+      "line": 133,
+      "function": "forward",
+      "operator": "field-drop",
+      "original": "value: from.bubbles",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M39",
+      "source": "src/portal.ts",
+      "line": 135,
+      "function": "forward",
+      "operator": "field-drop",
+      "original": "defaultPrevented: { get: () => from.defaultPrevented }",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M40",
+      "source": "src/portal.ts",
+      "line": 135,
+      "function": "get",
+      "operator": "field-drop",
+      "original": "get: () => from.defaultPrevented",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M41",
+      "source": "src/portal.ts",
+      "line": 136,
+      "function": "forward",
+      "operator": "field-drop",
+      "original": "preventDefault: { value: () => from.preventDefault() }",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M42",
+      "source": "src/portal.ts",
+      "line": 136,
+      "function": "value",
+      "operator": "field-drop",
+      "original": "value: () => from.preventDefault()",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M43",
+      "source": "src/portal.ts",
+      "line": 136,
+      "function": "value",
+      "operator": "value-undefined",
+      "original": "from.preventDefault()",
+      "replacement": "undefined",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M44",
+      "source": "src/portal.ts",
+      "line": 137,
+      "function": "forward",
+      "operator": "field-drop",
+      "original": "stopPropagation: { value: () => from.stopPropagation() }",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M45",
+      "source": "src/portal.ts",
+      "line": 137,
+      "function": "value",
+      "operator": "field-drop",
+      "original": "value: () => from.stopPropagation()",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M46",
+      "source": "src/portal.ts",
+      "line": 137,
+      "function": "value",
+      "operator": "value-undefined",
+      "original": "from.stopPropagation()",
+      "replacement": "undefined",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M47",
+      "source": "src/portal.ts",
+      "line": 138,
+      "function": "forward",
+      "operator": "field-drop",
+      "original": "stopImmediatePropagation: {\n        value: () => from.stopImmediatePropagation(),\n      }",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M48",
+      "source": "src/portal.ts",
+      "line": 139,
+      "function": "value",
+      "operator": "field-drop",
+      "original": "value: () => from.stopImmediatePropagation()",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M49",
+      "source": "src/portal.ts",
+      "line": 139,
+      "function": "value",
+      "operator": "value-undefined",
+      "original": "from.stopImmediatePropagation()",
+      "replacement": "undefined",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M52",
+      "source": "src/portal.ts",
+      "line": 145,
+      "function": "relayFrom",
+      "operator": "bool-flip",
+      "original": "true",
+      "replacement": "false",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M53",
+      "source": "src/portal.ts",
+      "line": 147,
+      "function": "relayFrom",
+      "operator": "return-undefined",
+      "original": "() => {\n    for (const name of relayNames) {\n      el.removeEventListener(name, forward, true)\n    }\n  }",
+      "replacement": "undefined",
+      "outcome": "timeout",
+      "detail": "backstop"
+    },
+    {
+      "id": "portal.ts:M54",
+      "source": "src/portal.ts",
+      "line": 149,
+      "function": "relayFrom",
+      "operator": "delete-call",
+      "original": "el.removeEventListener(name, forward, true)",
+      "replacement": ";",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M55",
+      "source": "src/portal.ts",
+      "line": 149,
+      "function": "relayFrom",
+      "operator": "bool-flip",
+      "original": "true",
+      "replacement": "false",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M62",
+      "source": "src/portal.ts",
+      "line": 157,
+      "function": "placeIn",
+      "operator": "optional-chain",
+      "original": "?.",
+      "replacement": ".",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M64",
+      "source": "src/portal.ts",
+      "line": 159,
+      "function": "placeIn",
+      "operator": "value-undefined",
+      "original": "home.parentElement?.closest(`[${homeAttr}]`)",
+      "replacement": "undefined",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M65",
+      "source": "src/portal.ts",
+      "line": 159,
+      "function": "placeIn",
+      "operator": "optional-chain",
+      "original": "?.",
+      "replacement": ".",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M69",
+      "source": "src/portal.ts",
+      "line": 166,
+      "function": "placeIn",
+      "operator": "delete-call",
+      "original": "unrelay()",
+      "replacement": ";",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M71",
+      "source": "src/portal.ts",
+      "line": 167,
+      "function": "placeIn",
+      "operator": "if-false",
+      "original": "el.parentNode !== target",
+      "replacement": "false",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M73",
+      "source": "src/portal.ts",
+      "line": 170,
+      "function": "placeIn",
+      "operator": "if-true",
+      "original": "home.isConnected",
+      "replacement": "true",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M74",
+      "source": "src/portal.ts",
+      "line": 170,
+      "function": "placeIn",
+      "operator": "if-false",
+      "original": "home.isConnected",
+      "replacement": "false",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M76",
+      "source": "src/portal.ts",
+      "line": 173,
+      "function": "placeIn",
+      "operator": "delete-call",
+      "original": "el.remove()",
+      "replacement": ";",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M86",
+      "source": "src/portal.ts",
+      "line": 191,
+      "function": "targetOf",
+      "operator": "binary-swap",
+      "original": "&&",
+      "replacement": "||",
+      "outcome": "survived",
+      "detail": null
+    }
+  ]
+}

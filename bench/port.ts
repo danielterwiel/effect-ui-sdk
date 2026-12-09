@@ -1,29 +1,28 @@
-import { Effect, Schema, Scope } from "effect"
-import { BrowserHost, Html } from "effect/ui/html"
+import { mountView } from "../oracle/port.ts"
+import { names } from "../oracle/samples.ts"
 import type { BenchCases } from "../scripts/bench/types.ts"
-import { Collapsible } from "../src/collapsible.ts"
+import { pressToggles, switchTabs, toggleCollapsible } from "./drive.ts"
 
-const Subject = Html.component({ name: "Subject", model: Schema.Null, message: Schema.Never }).make({
-  init: () => null,
-  update: ($) => $.model,
-  view: (h) =>
-    Collapsible(h, {
-      props: {},
-      view: (parts) =>
-        parts
-          .root(h.div)
-          .children(
-            parts.trigger(h.button).attr("data-testid", "trigger").children("Details"),
-            parts.present("panel") ? parts.panel(h.div).attr("data-testid", "panel").children("More text") : null
-          )
-    })
-})
+const silent = () => () => undefined
 
-const mount = async (root: HTMLElement): Promise<void> => {
-  const scope = Effect.runSync(Scope.make())
-  await Effect.runPromise(BrowserHost.mountEffect(Subject, {}, root, { head: false }).pipe(Scope.provide(scope)))
-}
+const child = (root: HTMLElement): HTMLElement => root.appendChild(document.createElement("div"))
 
 export const cases: BenchCases = {
-  "first mount": mount
+  "first mount": async (root) => {
+    for (const name of names) {
+      await mountView(name, child(root), silent)
+    }
+  },
+  "collapsible: mount, then open and close 50 times": async (root) => {
+    await mountView("collapsible", root, silent)
+    await toggleCollapsible(root, 50)
+  },
+  "tabs: mount, then switch 50 times": async (root) => {
+    await mountView("tabs", root, silent)
+    await switchTabs(root, 50)
+  },
+  "toggle group: mount, then press 50 times": async (root) => {
+    await mountView("toggles", root, silent)
+    await pressToggles(root, 50)
+  }
 }

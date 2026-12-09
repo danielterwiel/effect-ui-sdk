@@ -1,14 +1,9 @@
-import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/react/collapsible"
-import { flushSync } from "react-dom"
-import { createRoot } from "react-dom/client"
+import { mountView } from "../oracle/original.tsx"
+import { names } from "../oracle/samples.ts"
+import { sectionFor } from "./sections.ts"
 
 export const mount = (root: HTMLElement): void => {
-  flushSync(() => {
-    createRoot(root).render(
-      <Collapsible>
-        <CollapsibleTrigger data-testid="collapsible-trigger">Details</CollapsibleTrigger>
-        <CollapsiblePanel data-testid="collapsible-panel">More text</CollapsiblePanel>
-      </Collapsible>
-    )
-  })
+  for (const name of names) {
+    mountView(name, sectionFor(root, name), () => () => undefined)
+  }
 }
