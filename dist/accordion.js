@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-DozKoIfs.js";
+import { i as createParts } from "./chunks/create-parts-GC1rGMKq.js";
 import { accordion, createAccordionController } from "@ui-sdk/core/accordion";
 // src/accordion.ts
 var Accordion = /* @__PURE__ */ createParts(accordion, {

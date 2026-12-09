@@ -7,7 +7,18 @@ const frameworks = ["effect", "effect-data", "effect-ssr", "react", "react-data"
 
 const built = process.env.PLAYGROUND_BUILD !== "0"
 
-const effectKitchenSinks = ["avatar", "collapsible", "dialog", "popover", "progress", "scroll-area"]
+const effectKitchenSinks = [
+  "avatar",
+  "collapsible",
+  "dialog",
+  "menu",
+  "popover",
+  "progress",
+  "scroll-area",
+  "select",
+  "toggle",
+  "tooltip"
+]
 
 const skipped = (framework: string) =>
   specsThatSkip(framework).filter(

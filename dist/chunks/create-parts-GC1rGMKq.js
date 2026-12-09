@@ -193,6 +193,13 @@ var readAhead = "data-ui-sdk-read-ahead";
 var aheadMark = "";
 var learned = /* @__PURE__ */ new WeakMap();
 var rendering = void 0;
+var passOf = /* @__PURE__ */ new WeakMap();
+var passFor = (owner) => {
+	let pass = passOf.get(owner);
+	if (!pass) passOf.set(owner, pass = { round: owner.round });
+	pass.round = owner.round;
+	return pass;
+};
 function tracked(ask, state) {
 	if (!state || typeof state !== "object" || Array.isArray(state)) return state;
 	const keys = ask.keys = /* @__PURE__ */ new Set();
@@ -827,7 +834,7 @@ function createParts(primitive, tags, options = {}) {
 		}), Subscription.direct("ui-sdk-controller", keyOf(props.controller), model.core, () => model.core.instance ? register(props.controller, model.core.instance) : () => {})],
 		parts: (p, model) => {
 			startRender(model.core);
-			rendering = model.core;
+			rendering = passFor(model.core);
 			const instance = instanceOf(model.core, p.props, `ui-sdk-${p.id("root")}`);
 			const unique = (slot, key) => p.id(slot, key);
 			const partOf = (slot, props, nth) => {
@@ -836,9 +843,9 @@ function createParts(primitive, tags, options = {}) {
 				return instance.part(slot, slotProps(instance, slot, props, unique, model.core, nth));
 			};
 			const highest = /* @__PURE__ */ new Map();
-			const passes = /* @__PURE__ */ new Map();
+			const passes = /* @__PURE__ */ new WeakMap();
 			const placedNow = () => {
-				const pass = rendering ?? model.core;
+				const pass = rendering ?? passFor(model.core);
 				let found = passes.get(pass);
 				if (!found) passes.set(pass, found = {
 					round: pass.round,
@@ -1242,7 +1249,7 @@ function createConnected(primitive, tags) {
 		parts: (p, model) => {
 			const connection = model.connection;
 			connection.round++;
-			rendering = connection;
+			rendering = passFor(connection);
 			const given = p.props;
 			connection.controller = given.controller;
 			const instance = !connection.mounted ? void 0 : given.instance ?? (connection.controller ? controlled.get(connection.controller)?.instance : void 0);

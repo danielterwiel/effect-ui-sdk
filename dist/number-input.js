@@ -1,4 +1,4 @@
-import { i as createParts, r as createConnected } from "./chunks/create-parts-DozKoIfs.js";
+import { i as createParts, r as createConnected } from "./chunks/create-parts-GC1rGMKq.js";
 import { createNumberInputController, numberInput } from "@ui-sdk/core/number-input";
 // src/number-input.ts
 var NumberInput = /* @__PURE__ */ createParts(numberInput, {

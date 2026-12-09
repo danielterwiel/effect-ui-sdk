@@ -7,6 +7,7 @@ import { Schema } from "effect"
 import { menuFixture, type MenuFixtureItem } from "tests/fixtures/menu.ts"
 import { menuOptions } from "tests/fixtures/page.ts"
 import { mountEffect } from "../../effect/mount"
+import { menuData } from "./data"
 
 const MenuWithChecks = Menu.with(menuCheckable)
 
@@ -23,7 +24,8 @@ type H = Html.H<typeof FixtureMessage.Type>
 function items(
   h: H,
   menu: Parts,
-  entries: MenuFixtureItem[]
+  entries: MenuFixtureItem[],
+  data: boolean
 ): View.Children<typeof FixtureMessage.Type> {
   return entries.map((entry, index) => {
     switch (entry.type) {
@@ -56,7 +58,7 @@ function items(
               .groupLabel(h.div, { id, group: id })
               .class("label")
               .children(entry.label),
-            ...items(h, menu, entry.items)
+            ...items(h, menu, entry.items, data)
           )
       }
       case "checkbox":
@@ -68,7 +70,9 @@ function items(
           .class("item")
           .children(entry.label)
       case "radio-group": {
-        const name = `radio-${index}`
+        const name = data
+          ? entry.label.toLowerCase().replace(/\W+/g, "-")
+          : `radio-${index}`
         return menu
           .radioGroup(h.div.key(name), {
             id: name,
@@ -102,7 +106,7 @@ function items(
                 ? sub
                     .content(h.div)
                     .class("popup")
-                    .children(...items(h, sub, entry.items))
+                    .children(...items(h, sub, entry.items, data))
                 : null
             ),
         })
@@ -111,7 +115,7 @@ function items(
 }
 
 // Everything read from the URL, and the controller, belong to one render.
-function fixture() {
+function fixture({ data = false }: { data?: boolean } = {}) {
   const controller = createMenuController()
   const options = menuOptions()
 
@@ -127,7 +131,7 @@ function fixture() {
       h.div.class("fixture").children(
         h.button("Before"),
         MenuWithChecks(h, {
-          props: { ...options, controller },
+          props: { ...options, controller, ...(data && { items: menuData }) },
           onEmit: (event) =>
             event._tag === "Action"
               ? FixtureMessage.Acted({ action: event.args[0] })
@@ -136,7 +140,7 @@ function fixture() {
             const content = menu
               .content(h.div)
               .class("popup")
-              .children(...items(h, menu, menuFixture.items))
+              .children(...items(h, menu, menuFixture.items, data))
             return contents(h).children(
               menu.trigger(h.button).children(menuFixture.trigger),
               menu.present("content")

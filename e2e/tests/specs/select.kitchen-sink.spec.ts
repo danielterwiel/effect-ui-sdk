@@ -9,7 +9,7 @@ const many = "many"
 
 async function load(page: Page, framework: string) {
   test.skip(
-    !["react", "vue", "web"].includes(framework),
+    !["react", "vue", "web", "effect"].includes(framework),
     "Composition frameworks only."
   )
   const errors: string[] = []

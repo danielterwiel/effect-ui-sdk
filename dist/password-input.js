@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-DozKoIfs.js";
+import { i as createParts } from "./chunks/create-parts-GC1rGMKq.js";
 import { createPasswordInputController, passwordInput } from "@ui-sdk/core/password-input";
 // src/password-input.ts
 var PasswordInput = /* @__PURE__ */ createParts(passwordInput, {

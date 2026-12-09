@@ -60,8 +60,8 @@ const notListedBecause: ReadonlyArray<readonly [RegExp, string]> = [
     /\.kitchen-sink\.spec\.ts$/,
     "No kitchen-sink page for this adapter. Upstream runs the kitchen sinks for React, Vue and web components only; the pages that exist here are named in `e2e/tests/playwright.config.ts`. Not done yet."
   ],
-  [/^(menu\.|web-menu\.)/, "The `data` run has no menu fixture for this adapter (`menu/effect-data.ts`). Not done yet."],
-  [/^agent\.security\./, "No `agent-reach` fixture for this adapter. Not done yet."],
+  [/^(menu\.|web-menu\.)/, "The `data` run has no menu fixture for this adapter."],
+  [/^agent\.security\./, "No `agent-reach` fixture for this adapter."],
   [/^(combobox|command)\.virtual\./, "No virtual-list fixture for this adapter. Not done yet."],
   [/^react-transitions\./, "Tests React's `useTransition`, which has no counterpart."]
 ]
@@ -273,8 +273,8 @@ const report = (): number => {
     "",
     "- `Framework independent.`: upstream runs these specs once, against React.",
     "- A reason that names React (`?late`, `flushSync`, render counts, class functions, parts that render by the state they read, a controlled field set back in a render, the fixture that records the server markup): the spec tests React's own API or React's fixture.",
-    "- `(no reason given) menu.cases.spec.ts`: the \"controlled menus\" tests run for React, Vue and Svelte by name. Not enabled for this adapter yet: that is work, not a reason.",
-    "- `No ... fixture for the adapter`: a fixture this adapter does not have yet (`menu/effect-data.ts`, `dialog-nested-sheet/effect.ts`). Work, not a reason.",
+    "- `(no reason given) <spec file>`: a `test.skip(condition)` without a message in that spec file; the condition names the adapters or the runs the tests are for.",
+    "- `No ... fixture for the adapter`: the fixture the test opens does not exist for that adapter in that run (plain, `data`, `ssr`).",
     "- Rows where React skips more: tests in spec files that are not listed for this adapter at all (the table above), and tests React cannot pass once its tree is in a shadow root, which run for this adapter.",
     ""
   ].join("\n")

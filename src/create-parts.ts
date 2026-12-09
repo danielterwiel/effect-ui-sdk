@@ -102,6 +102,17 @@ type Placed = {
 
 let rendering: Pass | undefined = undefined
 
+const passOf = new WeakMap<object, Pass>()
+
+const passFor = (owner: { round: number }): Pass => {
+  let pass = passOf.get(owner)
+  if (!pass) {
+    passOf.set(owner, (pass = { round: owner.round }))
+  }
+  pass.round = owner.round
+  return pass
+}
+
 type Recording = {
   parts: Map<
     Part,
@@ -1470,7 +1481,7 @@ function createParts<
     ],
     parts: (p, model) => {
       startRender(model.core)
-      rendering = model.core
+      rendering = passFor(model.core)
       const instance = instanceOf(
         model.core,
         p.props,
@@ -1492,9 +1503,9 @@ function createParts<
         )
       }
       const highest = new Map<string, number>()
-      const passes = new Map<Pass, Placed>()
+      const passes = new WeakMap<Pass, Placed>()
       const placedNow = () => {
-        const pass = rendering ?? model.core
+        const pass = rendering ?? passFor(model.core)
         let found = passes.get(pass)
         if (!found) {
           passes.set(
@@ -2106,7 +2117,7 @@ function createConnected<
     parts: (p, model) => {
       const connection = model.connection
       connection.round++
-      rendering = connection
+      rendering = passFor(connection)
       const given = p.props as {
         controller?: object
         instance?: PrimitiveInstance
