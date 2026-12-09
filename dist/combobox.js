@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-CP85aLCZ.js";
+import { i as createParts } from "./chunks/create-parts-BFV0EZd8.js";
 import { t as formInputs } from "./chunks/form-inputs-CNRdnThu.js";
 import { comboboxChips as comboboxChips$1, comboboxCreate as comboboxCreate$1, comboboxItemIcons as comboboxItemIcons$1, comboboxSelectAll as comboboxSelectAll$1 } from "@ui-sdk/core/renderer";
 import { combobox, createComboboxController } from "@ui-sdk/core/combobox";
@@ -30,6 +30,10 @@ var Combobox = /* @__PURE__ */ createParts(combobox, {
 	keyBy: {
 		chip: chipKey,
 		"chip-remove": chipKey
+	},
+	itemLabels: {
+		item: "item",
+		besides: ["item-indicator", "item-icon"]
 	},
 	ownKey: ["viewport"],
 	optional: {

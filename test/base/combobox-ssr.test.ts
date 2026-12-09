@@ -93,11 +93,11 @@ describe("server rendering a combobox", () => {
     expect(field(html)).toContain('value="Pro"')
   })
 
-  test("composed items without itemToLabel show the value until the items mount", async () => {
+  test("composed items without itemToLabel show the selected item's label", async () => {
     const html = await renderToString(
       page({ name: "plan", defaultValue: "pro" })
     )
-    expect(field(html)).toContain('value="pro"')
+    expect(field(html)).toContain('value="Pro"')
   })
 
   test("chips render from the value", async () => {

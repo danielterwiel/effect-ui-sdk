@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-CP85aLCZ.js";
+import { i as createParts } from "./chunks/create-parts-BFV0EZd8.js";
 import { createToolbarController, toolbar } from "@ui-sdk/core/toolbar";
 // src/toolbar.ts
 var Toolbar = /* @__PURE__ */ createParts(toolbar, {

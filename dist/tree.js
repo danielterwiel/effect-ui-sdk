@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-CP85aLCZ.js";
+import { i as createParts } from "./chunks/create-parts-BFV0EZd8.js";
 import { createTreeController, toggleTreeChecked, tree, treeCheckedStates, treeFromPaths, visibleTreeRows } from "@ui-sdk/core/tree";
 // src/tree.ts
 var Tree = /* @__PURE__ */ createParts(tree, {

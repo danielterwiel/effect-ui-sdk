@@ -518,11 +518,11 @@ describe("server rendering a select", () => {
     expect(html).toMatch(/data-slot="select-value"[^>]*>Pro</)
   })
 
-  test("composed items without itemToLabel show the value until the items mount", async () => {
+  test("composed items without itemToLabel show the selected item's label", async () => {
     const html = await render(
       select({ name: "plan", defaultValue: "pro" }, plans)
     )
-    expect(html).toMatch(/data-slot="select-value"[^>]*>pro</)
+    expect(html).toMatch(/data-slot="select-value"[^>]*>Pro</)
   })
 })
 

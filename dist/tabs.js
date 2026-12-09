@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-CP85aLCZ.js";
+import { i as createParts } from "./chunks/create-parts-BFV0EZd8.js";
 import { createTabsController, tabs } from "@ui-sdk/core/tabs";
 // src/tabs.ts
 var Tabs = /* @__PURE__ */ createParts(tabs, {

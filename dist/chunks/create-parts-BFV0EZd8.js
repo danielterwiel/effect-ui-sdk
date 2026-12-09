@@ -188,6 +188,20 @@ var Core = class {
 	lazies = /* @__PURE__ */ new Map();
 	recording = void 0;
 };
+var learn = Symbol("ui-sdk.learn-labels");
+var readAhead = "data-ui-sdk-read-ahead";
+var learned = /* @__PURE__ */ new WeakMap();
+function textAhead(node, into) {
+	if (!node || typeof node !== "object") return "";
+	const { _tag, text, attrs, children } = node;
+	if (_tag === "Text") return text ?? "";
+	if (_tag !== "Element") return "";
+	const inside = (children ?? []).map((child) => textAhead(child, into)).join("");
+	const mark = attrs?.[readAhead];
+	if (mark) into.set(mark, inside);
+	const hidden = attrs?.["aria-hidden"];
+	return mark === "" || hidden !== void 0 && hidden !== "false" ? "" : inside;
+}
 var rendering = void 0;
 function tracked(ask, state) {
 	if (!state || typeof state !== "object" || Array.isArray(state)) return state;
@@ -766,7 +780,7 @@ function createParts(primitive, tags, options = {}) {
 		const optional = options.optional ?? {};
 		for (const feature of more) if (!Object.keys(feature.slots).every((slot) => slot in optional)) throw new Error(`${name}.with() got a feature whose parts aren't ${name}'s optional parts.`);
 		const all = /* @__PURE__ */ new Set([...features, ...more]);
-		if (all.size === features.length) return component;
+		if (all.size === features.length) return called;
 		const found = made.find(([set]) => set.size === all.size && [...all].every((f) => set.has(f)));
 		if (found) return found[1];
 		const added = Object.fromEntries(Object.entries(optional).filter(([slot]) => [...all].some((feature) => slot in feature.slots)));
@@ -989,6 +1003,69 @@ function createParts(primitive, tags, options = {}) {
 					return node;
 				}
 			};
+			const labels = options.itemLabels;
+			const labelsAhead = (view, keys) => {
+				const items = [];
+				const ahead = {
+					instance,
+					get api() {
+						return instance.api;
+					},
+					get state() {
+						return instance.get();
+					},
+					present: () => true,
+					stateOf: (_slot, props) => ({
+						...props,
+						segments: [{
+							text: typeof props?.text === "string" ? props.text : "",
+							match: false
+						}]
+					}),
+					lazy: (h, fn, ...args) => View.toNode(fn(h, ahead, ...args))
+				};
+				for (const slot in tags) ahead[camel(slot)] = (builder, props) => {
+					if (slot === labels?.item) {
+						items.push(props ?? {});
+						return builder.attr(readAhead, String(items.length));
+					}
+					return labels?.besides.includes(slot) ? builder.attr(readAhead, "") : builder;
+				};
+				const texts = /* @__PURE__ */ new Map();
+				try {
+					textAhead(View.toNode(view(ahead)), texts);
+				} catch {
+					texts.clear();
+				}
+				const keyOfItem = instance.api.internal.keyOf;
+				return items.flatMap(({ value, label }, index) => {
+					if (value === void 0 || !keys.has(keyOfItem(value))) return [];
+					const shown = typeof label === "string" ? label : (texts.get(String(index + 1)) ?? "").replace(/\s+/g, " ").trim();
+					return shown ? [{
+						value,
+						label: shown
+					}] : [];
+				});
+			};
+			if (labels) parts[learn] = (view) => {
+				const internal = instance.api.internal;
+				if (!internal?.learnLabels || p.props.items != null) return;
+				const core = model.core;
+				const applying = core.applying;
+				core.applying = true;
+				try {
+					internal.learnLabels((keys) => {
+						let known = learned.get(instance);
+						if (!known) learned.set(instance, known = /* @__PURE__ */ new Set());
+						if (typeof document !== "undefined" && [...keys].every((key) => known.has(key))) return [];
+						const found = labelsAhead(view, keys);
+						for (const { value } of found) known.add(internal.keyOf(value));
+						return found;
+					});
+				} finally {
+					core.applying = applying;
+				}
+			};
 			for (const slot in tags) parts[camel(slot)] = p.part((builder, given) => {
 				const props = keyed(slot, given);
 				rendered.set(renderedKey(slot, props), props);
@@ -1046,7 +1123,14 @@ function createParts(primitive, tags, options = {}) {
 			return parts;
 		}
 	});
-	return Object.assign(component, { with: withFeatures });
+	const called = options.itemLabels ? new Proxy(component, { apply: (target, self, args) => Reflect.apply(target, self, [args[0], {
+		...args[1],
+		view: (parts) => {
+			parts[learn]?.(args[1].view);
+			return args[1].view(parts);
+		}
+	}]) }) : component;
+	return Object.assign(called, { with: withFeatures });
 }
 var Connection = class {
 	version = 0;

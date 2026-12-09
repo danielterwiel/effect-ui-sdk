@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-CP85aLCZ.js";
+import { i as createParts } from "./chunks/create-parts-BFV0EZd8.js";
 import { createDatePickerController, datePicker } from "@ui-sdk/core/date-picker";
 // src/date-picker.ts
 var DatePicker = /* @__PURE__ */ createParts(datePicker, {

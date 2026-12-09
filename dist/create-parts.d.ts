@@ -115,6 +115,10 @@ type PartsOptions = {
     readonly madeValue?: ReadonlyArray<string>;
     readonly ownKey?: ReadonlyArray<string>;
     readonly staysInPlace?: boolean;
+    readonly itemLabels?: {
+        readonly item: string;
+        readonly besides: ReadonlyArray<string>;
+    };
     readonly native?: {
         readonly [slot: string]: (props: Record<string, unknown>, options: Record<string, unknown>, tag: string) => Record<string, string | undefined>;
     };

@@ -41,6 +41,7 @@ const Combobox = /* @__PURE__ */ createParts(
   },
   {
     keyBy: { chip: chipKey, "chip-remove": chipKey },
+    itemLabels: { item: "item", besides: ["item-indicator", "item-icon"] },
     ownKey: ["viewport"],
     optional: {
       chips: "div",

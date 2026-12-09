@@ -1,4 +1,4 @@
-import { i as createParts, r as createConnected } from "./chunks/create-parts-CP85aLCZ.js";
+import { i as createParts, r as createConnected } from "./chunks/create-parts-BFV0EZd8.js";
 import { t as formInputs } from "./chunks/form-inputs-CNRdnThu.js";
 import { selectItemIcons as selectItemIcons$1, selectSelectAll as selectSelectAll$1 } from "@ui-sdk/core/renderer";
 import { createSelectController, select } from "@ui-sdk/core/select";
@@ -25,6 +25,10 @@ var Select = /* @__PURE__ */ createParts(select, {
 	"form-input": "input",
 	"value-input": "input"
 }, {
+	itemLabels: {
+		item: "item",
+		besides: ["item-indicator", "item-icon"]
+	},
 	ownKey: ["viewport"],
 	optional: {
 		"item-icon": "span",

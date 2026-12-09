@@ -69,6 +69,50 @@ class Core {
 
 type Pass = { round: number }
 
+const learn: unique symbol = Symbol("ui-sdk.learn-labels")
+const readAhead = "data-ui-sdk-read-ahead"
+const learned = new WeakMap<object, Set<string>>()
+
+type AuthorView = (parts: unknown) => unknown
+type Learner = { [learn]?: (view: AuthorView) => void }
+type LabelApi = {
+  internal?: {
+    keyOf: (value: unknown) => string
+    learnLabels?: (
+      find: (
+        keys: ReadonlySet<string>
+      ) => ReadonlyArray<{ value: unknown; label: string }>
+    ) => void
+  }
+}
+
+function textAhead(node: unknown, into: Map<string, string>): string {
+  if (!node || typeof node !== "object") {
+    return ""
+  }
+  const { _tag, text, attrs, children } = node as {
+    _tag?: string
+    text?: string
+    attrs?: Readonly<Record<string, string>>
+    children?: ReadonlyArray<unknown>
+  }
+  if (_tag === "Text") {
+    return text ?? ""
+  }
+  if (_tag !== "Element") {
+    return ""
+  }
+  const inside = (children ?? []).map((child) => textAhead(child, into)).join("")
+  const mark = attrs?.[readAhead]
+  if (mark) {
+    into.set(mark, inside)
+  }
+  const hidden = attrs?.["aria-hidden"]
+  return mark === "" || (hidden !== undefined && hidden !== "false")
+    ? ""
+    : inside
+}
+
 type Placed = {
   round: number
   first: Map<string, number>
@@ -1135,6 +1179,10 @@ type PartsOptions = {
   readonly madeValue?: ReadonlyArray<string>
   readonly ownKey?: ReadonlyArray<string>
   readonly staysInPlace?: boolean
+  readonly itemLabels?: {
+    readonly item: string
+    readonly besides: ReadonlyArray<string>
+  }
   readonly native?: {
     readonly [slot: string]: (
       props: Record<string, unknown>,
@@ -1351,7 +1399,7 @@ function createParts<
     }
     const all = new Set([...features, ...more])
     if (all.size === features.length) {
-      return component
+      return called
     }
     const found = made.find(
       ([set]) => set.size === all.size && [...all].every((f) => set.has(f))
@@ -1657,6 +1705,101 @@ function createParts<
           return node
         },
       }
+      const labels = options.itemLabels
+      const labelsAhead = (view: AuthorView, keys: ReadonlySet<string>) => {
+        const items: Array<Record<string, unknown>> = []
+        const ahead: Record<string, unknown> = {
+          instance,
+          get api() {
+            return instance.api
+          },
+          get state() {
+            return instance.get()
+          },
+          present: () => true,
+          stateOf: (_slot: string, props?: Record<string, unknown>) => ({
+            ...props,
+            segments: [
+              {
+                text: typeof props?.text === "string" ? props.text : "",
+                match: false,
+              },
+            ],
+          }),
+          lazy: (
+            h: unknown,
+            fn: (h: unknown, parts: unknown, ...args: unknown[]) => unknown,
+            ...args: unknown[]
+          ) => View.toNode(fn(h, ahead, ...args) as View.Content<never>),
+        }
+        type Marked = { attr: (name: string, value: string) => Marked }
+        for (const slot in tags) {
+          ahead[camel(slot)] = (
+            builder: Marked,
+            props?: Record<string, unknown>
+          ) => {
+            if (slot === labels?.item) {
+              items.push(props ?? {})
+              return builder.attr(readAhead, String(items.length))
+            }
+            return labels?.besides.includes(slot)
+              ? builder.attr(readAhead, "")
+              : builder
+          }
+        }
+        const texts = new Map<string, string>()
+        try {
+          textAhead(View.toNode(view(ahead) as View.Content<never>), texts)
+        } catch {
+          texts.clear()
+        }
+        const keyOfItem = (instance.api as ListApi).internal.keyOf
+        return items.flatMap(({ value, label }, index) => {
+          if (value === undefined || !keys.has(keyOfItem(value))) {
+            return []
+          }
+          const shown =
+            typeof label === "string"
+              ? label
+              : (texts.get(String(index + 1)) ?? "").replace(/\s+/g, " ").trim()
+          return shown ? [{ value, label: shown }] : []
+        })
+      }
+      if (labels) {
+        ;(parts as Learner)[learn] = (view) => {
+          const internal = (instance.api as LabelApi).internal
+          if (
+            !internal?.learnLabels ||
+            (p.props as { items?: unknown }).items != null
+          ) {
+            return
+          }
+          const core = model.core
+          const applying = core.applying
+          core.applying = true
+          try {
+            internal.learnLabels((keys) => {
+              let known = learned.get(instance)
+              if (!known) {
+                learned.set(instance, (known = new Set()))
+              }
+              if (
+                typeof document !== "undefined" &&
+                [...keys].every((key) => known.has(key))
+              ) {
+                return []
+              }
+              const found = labelsAhead(view, keys)
+              for (const { value } of found) {
+                known.add(internal.keyOf(value))
+              }
+              return found
+            })
+          } finally {
+            core.applying = applying
+          }
+        }
+      }
       for (const slot in tags) {
         parts[camel(slot)] = p.part(
           (builder, given?: Record<string, unknown>) => {
@@ -1735,7 +1878,22 @@ function createParts<
       return parts as Parts<P, Tags>
     },
   })
-  return Object.assign(component, {
+  const called = options.itemLabels
+    ? new Proxy(component, {
+        apply: (target, self, args: [unknown, { view: AuthorView }]) =>
+          Reflect.apply(target, self, [
+            args[0],
+            {
+              ...args[1],
+              view: (parts: Learner) => {
+                parts[learn]?.(args[1].view)
+                return args[1].view(parts)
+              },
+            },
+          ]),
+      })
+    : component
+  return Object.assign(called, {
     with: withFeatures,
   }) as unknown as PartsComponentWith<P, Tags, Optional>
 }

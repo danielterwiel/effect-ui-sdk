@@ -31,6 +31,7 @@ const Select = /* @__PURE__ */ createParts(
     "value-input": "input",
   },
   {
+    itemLabels: { item: "item", besides: ["item-indicator", "item-icon"] },
     ownKey: ["viewport"],
     optional: {
       "item-icon": "span",

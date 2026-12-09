@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-CP85aLCZ.js";
+import { i as createParts } from "./chunks/create-parts-BFV0EZd8.js";
 import { createTriggerMenuController, textFieldAdapter, triggerMenu } from "@ui-sdk/core/trigger-menu";
 // src/trigger-menu.ts
 var TriggerMenu = /* @__PURE__ */ createParts(triggerMenu, {

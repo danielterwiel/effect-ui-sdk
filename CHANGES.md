@@ -19,6 +19,7 @@ By file:
 | `drawer.ts` | The drawer stays in place whatever its `container` (`staysInPlace`): moved, its backdrop ended above its content in the top layer. |
 | `create-parts.ts` | New option `staysInPlace`: the component's parts ignore `container`. |
 | `portal.ts` | A `content` part whose place is inside a `viewport` part (a sheet) stays a child of that viewport, which is what moves. |
+| `create-parts.ts`, `select.ts`, `combobox.ts` | New option `itemLabels`, set for the select and the combobox: before the author's view runs, the items of a closed list are read ahead from that view (called once more with every part present and parts that only mark the elements), and the labels of the selected values are handed to the core's `learnLabels`, as `@ui-sdk/react` does from its children. The server markup then shows the label; the base showed the raw value until the items mounted. In the page the view is read ahead only while a selected value has no label yet. |
 | `portal.ts` | New file, written here: moves a popup part into its container, and relays the events inside it to the element that holds its place, so that Effect UI's handlers of the view still run. |
 | `create-parts.ts` | The element that holds the place of a moved part is keyed by its component instance as well as its slot. With the slot alone, the moved parts of two components that are siblings in one element shared a key, and the view failed. |
 | `create-parts.ts` | A part without an id or a value is numbered per render pass (`rendering`, `Placed`): the component that is rendering when the part is placed. The base counted per render of the part's own component, so a part placed in the view of a component inside its own became a second part (no id, the closed state) when only the inner component rendered again. |
@@ -28,6 +29,7 @@ By file:
 - Import paths point at this repository's `src/` and `node_modules/`.
 - `helpers.ts`: the mount is typed with the scope it needs.
 - Seven files moved to `test/` as the ports of the upstream tests of the same name, each with its `@vitest-environment` line and import paths changed: `author-attributes-ssr`, `calendar-ssr`, `close-actions` (which also passes a toast's `action` only when there is one), `color-picker-presets-popover`, `file-input-ssr`, `key-prop-default-key`, `rename-focused-option`.
+- `combobox-ssr.test.ts`, `components-ssr.test.ts`: the test "composed items without itemToLabel show the value until the items mount" asserted the base's behaviour, which upstream's conformance suite calls wrong (`select.ssr.spec.ts:100`, `combobox.ssr.spec.ts:54`). Each is now "composed items without itemToLabel show the selected item's label" and expects the label (`Pro`) where it expected the raw value (`pro`).
 - `token-input.test.ts`: the test "tokens a token input starts with show only what the render function renders, or their label without it" was marked `it.fails` for a defect of `effect` 4.2.0. It passes on `effect` 4.2.1, so the marker is removed and the test must pass.
 
 ## `e2e/`, the conformance suite
@@ -49,6 +51,7 @@ Later changes to the Effect fixtures and the playground, by file:
 | `e2e/apps/playground/src/fixtures/cached-page/effect.ts` | Rewritten: the base called `h.keepAlive`, which `effect` 4.2.1 does not have. The two pages are bound children (`Component.child`), and the profile page keeps the popup's open state and the field's text in its Model. |
 | `e2e/apps/playground/src/fixtures/{avatar,collapsible,dialog,popover,progress,scroll-area}-kitchen-sink/effect.ts` | New files, written here from the React fixture of the same folder. |
 | `e2e/apps/playground/src/fixtures/dialog/effect.ts` | The dialog and the alert dialog no longer wrap their parts in an element with `display: contents`: the dialog's view returns the alert dialog, whose view returns the fixture's element, so every part is a child of that element, as in the React fixture. With the wrapper, the button that `dialog.enhancements.spec.ts:112` adds to the trigger's parent landed right after the trigger, and the core rightly gave it focus. |
+| `e2e/apps/playground/src/fixtures/slider/effect.ts` | The sliders take `thumbAlignment` from the URL (`?edge`), as the React fixture does. The base's fixture left the option out, so the six edge-alignment tests ran without it. |
 | `e2e/tsconfig.json` | New file: typechecks the Effect fixtures. |
 
 Changes to upstream's conformance specs (every other spec file is byte-identical to upstream's):
@@ -58,4 +61,4 @@ Changes to upstream's conformance specs (every other spec file is byte-identical
 | `e2e/tests/specs/{avatar,collapsible,dialog,popover,progress,scroll-area}.kitchen-sink.spec.ts` | The list of adapters the test runs for (`["react", "vue", "web"]`) also names `"effect"`. Upstream skips every other adapter there; these six pages have an Effect fixture. |
 | `e2e/tests/playwright.config.ts` | Written here. It runs the suite for the Effect and the React adapter only, and runs the six kitchen-sink specs above for the Effect adapter. |
 
-Other files written here: `scripts/readme-example.test.ts` and `scripts/readme-example/` (the test that compiles and runs the README's example against the built package), `examples/collapsible.ts`, `laws/container.oracle.test.ts`, `oracle/`, `demo/` and `bench/` (the comparison against the React original), `test/container.test.ts`, `test/nested-parts.test.ts`.
+Other files written here: `scripts/readme-example.test.ts` and `scripts/readme-example/` (the test that compiles and runs the README's example against the built package), `examples/collapsible.ts`, `laws/container.oracle.test.ts`, `oracle/`, `demo/` and `bench/` (the comparison against the React original), `test/container.test.ts`, `test/nested-parts.test.ts`, `test/item-labels.test.ts`, `test/item-labels-ssr.test.ts`.
