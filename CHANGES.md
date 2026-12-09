@@ -49,21 +49,22 @@ Later changes to the Effect fixtures and the playground, by file:
 | --- | --- |
 | `e2e/apps/playground/src/effect/mount.ts` | `mountRoot` returns the mounted root, for a page that sends it messages, and `settled` waits for the mounts. |
 | `e2e/apps/playground/src/fixtures/cached-page/effect.ts` | Rewritten: the base called `h.keepAlive`, which `effect` 4.2.1 does not have. The two pages are bound children (`Component.child`), and the profile page keeps the popup's open state and the field's text in its Model. |
-| `e2e/apps/playground/src/fixtures/{avatar,collapsible,dialog,menu,popover,progress,scroll-area,select,toggle,tooltip}-kitchen-sink/effect.ts` | New files, written here from the React fixture of the same folder. |
+| `e2e/apps/playground/src/fixtures/{avatar,carousel,collapsible,dialog,file-input,form,forms,hover-card,menu,number-input,otp-input,pagination,password-input,popover,progress,resizable,scroll-area,select,slider,timeline,toast,toggle,tooltip,waterfall}-kitchen-sink/effect.ts` | New files, written here from the React fixture of the same folder. |
 | `e2e/apps/playground/src/fixtures/menu/effect.ts`, `menu/effect-data.ts` | The menu fixture also renders as a data menu (`items`), with the radio groups named as `menu/data.ts` names them; `effect-data.ts` is new and mounts it so. `@ui-sdk/react` renders the content of a data menu by itself; here the view composes it. |
 | `e2e/apps/playground/src/fixtures/agent-reach/effect.ts`, `dialog-nested-sheet/effect.ts` | New files, written here from the React fixture of the same folder. |
 | `e2e/apps/playground/src/fixtures/dialog/effect.ts` | The dialog and the alert dialog no longer wrap their parts in an element with `display: contents`: the dialog's view returns the alert dialog, whose view returns the fixture's element, so every part is a child of that element, as in the React fixture. With the wrapper, the button that `dialog.enhancements.spec.ts:112` adds to the trigger's parent landed right after the trigger, and the core rightly gave it focus. |
 | `e2e/apps/playground/src/fixtures/cached-page/effect.ts` | The profile page's Model also says whether the page is in the view (set by a mount on its element, cleared when it leaves), and the popover is open only then. A popover that mounts already open is open from the start and takes no focus; opened one render after its page is back, it opens as any other and focus moves in, which is what the three popover tests of `cached-page.spec.ts` ask. |
 | `e2e/apps/playground/src/fixtures/slider/effect.ts` | The sliders take `thumbAlignment` from the URL (`?edge`), as the React fixture does. The base's fixture left the option out, so the six edge-alignment tests ran without it. |
 | `e2e/tsconfig.json` | New file: typechecks the Effect fixtures. |
+| `e2e/apps/playground/src/effect/listen.ts` | New file: a mount that adds a native listener to its element (`invalid`, which does not bubble, is outside Effect UI's events). |
 
 Changes to upstream's conformance specs (every other spec file is byte-identical to upstream's):
 
 | File | Change |
 | --- | --- |
-| `e2e/tests/specs/{avatar,collapsible,dialog,menu,popover,progress,scroll-area,select,toggle,tooltip}.kitchen-sink.spec.ts` | The list of adapters the test runs for (`["react", "vue", "web"]`) also names `"effect"`. Upstream skips every other adapter there; these ten pages have an Effect fixture. |
+| `e2e/tests/specs/{avatar,carousel,collapsible,dialog,file-input,form,forms,hover-card,menu,number-input,otp-input,pagination,password-input,popover,progress,resizable,scroll-area,select,slider,timeline,toast,toggle,tooltip,waterfall}.kitchen-sink.spec.ts` | The list of adapters the test runs for (`["react", "vue", "web"]`) also names `"effect"`. Upstream skips every other adapter there; these pages have an Effect fixture. |
 | `e2e/tests/specs/menu.cases.spec.ts` | The "controlled menus" tests run for the adapters named in a list (`["react", "vue", "svelte"]`); the list also names `"effect"`, whose fixture has the controlled menu and `__closeControlled`. |
-| `e2e/tests/playwright.config.ts` | Written here. It runs the suite for the Effect and the React adapter only, and runs the ten kitchen-sink specs above for the Effect adapter. |
+| `e2e/tests/playwright.config.ts` | Written here. It runs the suite for the Effect and the React adapter only, and runs the kitchen-sink specs above for the Effect adapter. |
 | `e2e/tests/perf/budgets.ts` | The table of elements per row of `rows.mount` (`react: 8, vue: 8, web: 17, svelte: 8, solid: 8`) also has `effect: 8`, React's number. Without an entry `rows.counts.spec.ts:13` compares the Effect adapter's count with `NaN` and cannot pass. |
 
 Other files written here: `scripts/readme-example.test.ts` and `scripts/readme-example/` (the test that compiles and runs the README's example against the built package), `examples/collapsible.ts`, `laws/container.oracle.test.ts`, `oracle/`, `demo/` and `bench/` (the comparison against the React original), `test/container.test.ts`, `test/nested-parts.test.ts`, `test/item-labels.test.ts`, `test/item-labels-ssr.test.ts`.

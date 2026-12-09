@@ -17,7 +17,21 @@ const effectKitchenSinks = [
   "scroll-area",
   "select",
   "toggle",
-  "tooltip"
+  "tooltip",
+  "toast",
+  "timeline",
+  "waterfall",
+  "pagination",
+  "carousel",
+  "password-input",
+  "otp-input",
+  "resizable",
+  "slider",
+  "number-input",
+  "hover-card",
+  "file-input",
+  "form",
+  "forms"
 ]
 
 const skipped = (framework: string) =>
