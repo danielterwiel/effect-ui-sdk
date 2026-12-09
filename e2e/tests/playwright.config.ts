@@ -37,7 +37,8 @@ const effectKitchenSinks = [
   "menubar",
   "autocomplete",
   "command",
-  "combobox"
+  "combobox",
+  "drawer"
 ]
 
 const skipped = (framework: string) =>
