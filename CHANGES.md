@@ -36,7 +36,7 @@ By file:
 
 | Files | From | Change |
 | --- | --- | --- |
-| `e2e/tests/specs/`, `e2e/tests/fixtures/`, `e2e/tests/perf/` (without its README), `e2e/tests/fixtures.ts`, `fixture-files.ts`, `css.d.ts` | vercel-labs/ui `tests/` | None: byte-identical. |
+| `e2e/tests/specs/`, `e2e/tests/fixtures/`, `e2e/tests/perf/` (without its README), `e2e/tests/fixtures.ts`, `fixture-files.ts`, `css.d.ts` | vercel-labs/ui `tests/` | None: byte-identical, but for the files in the table of changed specs below. |
 | `e2e/apps/playground/index.html`, `src/index.css`, `src/fixtures/**/react*.tsx` and the shared `classes`, `shell`, `variants`, `styles`, `shared`, `data` files | vercel-labs/ui `apps/playground/` | None: byte-identical. |
 | `e2e/apps/playground/src/index.ts` | vercel-labs/ui `apps/playground/src/index.ts` | The list of frameworks is `react` and `effect`. |
 | `e2e/apps/playground/src/main.ts`, `ssr-plugin.ts`, `src/effect/mount.ts`, `src/ssr/effect.ts`, `src/ssr/effect-hydrate.ts` | `@gaganref/ui-sdk-effect` `e2e/playground/` | `main.ts` loads core's modules from this repository's `node_modules`. |
@@ -51,6 +51,7 @@ Later changes to the Effect fixtures and the playground, by file:
 | `e2e/apps/playground/src/fixtures/cached-page/effect.ts` | Rewritten: the base called `h.keepAlive`, which `effect` 4.2.1 does not have. The two pages are bound children (`Component.child`), and the profile page keeps the popup's open state and the field's text in its Model. |
 | `e2e/apps/playground/src/fixtures/{avatar,collapsible,dialog,popover,progress,scroll-area}-kitchen-sink/effect.ts` | New files, written here from the React fixture of the same folder. |
 | `e2e/apps/playground/src/fixtures/dialog/effect.ts` | The dialog and the alert dialog no longer wrap their parts in an element with `display: contents`: the dialog's view returns the alert dialog, whose view returns the fixture's element, so every part is a child of that element, as in the React fixture. With the wrapper, the button that `dialog.enhancements.spec.ts:112` adds to the trigger's parent landed right after the trigger, and the core rightly gave it focus. |
+| `e2e/apps/playground/src/fixtures/cached-page/effect.ts` | The profile page's Model also says whether the page is in the view (set by a mount on its element, cleared when it leaves), and the popover is open only then. A popover that mounts already open is open from the start and takes no focus; opened one render after its page is back, it opens as any other and focus moves in, which is what the three popover tests of `cached-page.spec.ts` ask. |
 | `e2e/apps/playground/src/fixtures/slider/effect.ts` | The sliders take `thumbAlignment` from the URL (`?edge`), as the React fixture does. The base's fixture left the option out, so the six edge-alignment tests ran without it. |
 | `e2e/tsconfig.json` | New file: typechecks the Effect fixtures. |
 
@@ -60,5 +61,6 @@ Changes to upstream's conformance specs (every other spec file is byte-identical
 | --- | --- |
 | `e2e/tests/specs/{avatar,collapsible,dialog,popover,progress,scroll-area}.kitchen-sink.spec.ts` | The list of adapters the test runs for (`["react", "vue", "web"]`) also names `"effect"`. Upstream skips every other adapter there; these six pages have an Effect fixture. |
 | `e2e/tests/playwright.config.ts` | Written here. It runs the suite for the Effect and the React adapter only, and runs the six kitchen-sink specs above for the Effect adapter. |
+| `e2e/tests/perf/budgets.ts` | The table of elements per row of `rows.mount` (`react: 8, vue: 8, web: 17, svelte: 8, solid: 8`) also has `effect: 8`, React's number. Without an entry `rows.counts.spec.ts:13` compares the Effect adapter's count with `NaN` and cannot pass. |
 
 Other files written here: `scripts/readme-example.test.ts` and `scripts/readme-example/` (the test that compiles and runs the README's example against the built package), `examples/collapsible.ts`, `laws/container.oracle.test.ts`, `oracle/`, `demo/` and `bench/` (the comparison against the React original), `test/container.test.ts`, `test/nested-parts.test.ts`, `test/item-labels.test.ts`, `test/item-labels-ssr.test.ts`.

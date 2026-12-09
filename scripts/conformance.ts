@@ -17,6 +17,7 @@ interface RawTest {
   readonly projectName: string
   readonly status: "expected" | "unexpected" | "flaky" | "skipped"
   readonly expectedStatus: string
+  readonly annotations?: ReadonlyArray<{ readonly type: string; readonly description?: string }>
 }
 
 interface RawSpec {
@@ -50,7 +51,23 @@ interface Failure {
 interface SideResult {
   readonly projects: Record<string, Counts>
   readonly failures: ReadonlyArray<Failure>
+  readonly listedByFile: Record<string, number>
+  readonly skippedByReason: Record<string, number>
 }
+
+const notListedBecause: ReadonlyArray<readonly [RegExp, string]> = [
+  [
+    /\.kitchen-sink\.spec\.ts$/,
+    "No kitchen-sink page for this adapter. Upstream runs the kitchen sinks for React, Vue and web components only; the pages that exist here are named in `e2e/tests/playwright.config.ts`. Not done yet."
+  ],
+  [/^(menu\.|web-menu\.)/, "The `data` run has no menu fixture for this adapter (`menu/effect-data.ts`). Not done yet."],
+  [/^agent\.security\./, "No `agent-reach` fixture for this adapter. Not done yet."],
+  [/^(combobox|command)\.virtual\./, "No virtual-list fixture for this adapter. Not done yet."],
+  [/^react-transitions\./, "Tests React's `useTransition`, which has no counterpart."]
+]
+
+const whyNotListed = (file: string): string =>
+  notListedBecause.find(([pattern]) => pattern.test(file))?.[1] ?? "Not accounted for."
 
 const emptyCounts = (): Counts => ({ listed: 0, passed: 0, failed: 0, flaky: 0, skipped: 0, expectedFailures: 0 })
 
@@ -58,11 +75,26 @@ const summarize = (file: string): SideResult => {
   const raw = JSON.parse(readFileSync(file, "utf8")) as { suites: ReadonlyArray<RawSuite> }
   const projects: Record<string, Counts> = {}
   const failures: Array<Failure> = []
+  const listedByFile: Record<string, number> = {}
+  const skippedByReason: Record<string, number> = {}
   const walk = (suite: RawSuite, titles: ReadonlyArray<string>): void => {
     for (const spec of suite.specs ?? []) {
       for (const test of spec.tests) {
         const counts = (projects[test.projectName] ??= emptyCounts())
         counts.listed++
+        listedByFile[spec.file] = (listedByFile[spec.file] ?? 0) + 1
+        if (test.status === "skipped") {
+          const reason =
+            (test.annotations ?? [])
+              .filter((annotation) => annotation.type === "skip" || annotation.type === "fixme")
+              .map((annotation) => annotation.description ?? "")
+              .filter((description) => description !== "")
+              .join("; ")
+              .replace(/ for (?:effect|react)(?:-(\w+))?\.$/, (_all, run?: string) =>
+                run === undefined ? " for the adapter." : ` for the adapter's ${run} run.`
+              ) || `(no reason given) ${spec.file}`
+          skippedByReason[reason] = (skippedByReason[reason] ?? 0) + 1
+        }
         if (test.status === "skipped") counts.skipped++
         else if (test.status === "flaky") counts.flaky++
         else if (test.status === "unexpected") {
@@ -79,7 +111,7 @@ const summarize = (file: string): SideResult => {
     for (const child of suite.suites ?? []) walk(child, [...titles, child.title])
   }
   for (const suite of raw.suites) walk(suite, [])
-  return { projects, failures }
+  return { projects, failures, listedByFile, skippedByReason }
 }
 
 const total = (result: SideResult): Counts => {
@@ -157,6 +189,39 @@ const report = (): number => {
       : results[side].failures
           .map((failure) => `- ${code(failure.project)} ${code(failure.file)}: ${failure.title}`)
           .join("\n")
+  const files = [...new Set([...Object.keys(results.effect.listedByFile), ...Object.keys(results.react.listedByFile)])]
+    .sort()
+    .filter((file) => (results.effect.listedByFile[file] ?? 0) !== (results.react.listedByFile[file] ?? 0))
+  const whys = [...new Set(files.map(whyNotListed))]
+  const listedRows = whys.map((why) => {
+    const group = files.filter((file) => whyNotListed(file) === why)
+    const sum = (side: Side): number => group.reduce((total, file) => total + (results[side].listedByFile[file] ?? 0), 0)
+    return [
+      why,
+      `${group.length}: ${group.map((file) => file.replace(/\.spec\.ts$/, "")).join(", ")}`,
+      String(sum("effect")),
+      String(sum("react"))
+    ]
+  })
+  const listedGap = files.reduce(
+    (sum, file) => sum + (results.react.listedByFile[file] ?? 0) - (results.effect.listedByFile[file] ?? 0),
+    0
+  )
+  const reasons = [
+    ...new Set([...Object.keys(results.effect.skippedByReason), ...Object.keys(results.react.skippedByReason)])
+  ]
+    .filter((reason) => (results.effect.skippedByReason[reason] ?? 0) !== (results.react.skippedByReason[reason] ?? 0))
+    .sort(
+      (a, b) =>
+        (results.react.skippedByReason[a] ?? 0) -
+        (results.effect.skippedByReason[a] ?? 0) -
+        ((results.react.skippedByReason[b] ?? 0) - (results.effect.skippedByReason[b] ?? 0))
+    )
+  const reasonRows = reasons.map((reason) => [
+    reason.replaceAll("|", "\\|"),
+    String(results.effect.skippedByReason[reason] ?? 0),
+    String(results.react.skippedByReason[reason] ?? 0)
+  ])
   const markdown = [
     "# Conformance",
     "",
@@ -191,6 +256,26 @@ const report = (): number => {
     "## Failing against `@ui-sdk/react`",
     "",
     failed("react"),
+    "",
+    "## Tests that are listed for one adapter and not for the other",
+    "",
+    `${listedGap} more tests are listed for ${code("@ui-sdk/react")}. A spec file is left out of a run when none of the fixtures it opens exists for that adapter.`,
+    "",
+    listedRows.length === 0 ? "None." : table(["why", "spec files", "Effect listed", "React listed"], listedRows),
+    "",
+    "## Skips that differ",
+    "",
+    "The reason is the one the spec gives. A reason that both adapters meet equally often is left out.",
+    "",
+    reasonRows.length === 0 ? "None." : table(["reason the spec gives", "Effect skipped", "React skipped"], reasonRows),
+    "",
+    "How to read the rows:",
+    "",
+    "- `Framework independent.`: upstream runs these specs once, against React.",
+    "- A reason that names React (`?late`, `flushSync`, render counts, class functions, parts that render by the state they read, a controlled field set back in a render, the fixture that records the server markup): the spec tests React's own API or React's fixture.",
+    "- `(no reason given) menu.cases.spec.ts`: the \"controlled menus\" tests run for React, Vue and Svelte by name. Not enabled for this adapter yet: that is work, not a reason.",
+    "- `No ... fixture for the adapter`: a fixture this adapter does not have yet (`menu/effect-data.ts`, `dialog-nested-sheet/effect.ts`). Work, not a reason.",
+    "- Rows where React skips more: tests in spec files that are not listed for this adapter at all (the table above), and tests React cannot pass once its tree is in a shadow root, which run for this adapter.",
     ""
   ].join("\n")
   writeFileSync(path.join(repositoryRoot, "CONFORMANCE.md"), markdown)

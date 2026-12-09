@@ -190,18 +190,8 @@ var Core = class {
 };
 var learn = Symbol("ui-sdk.learn-labels");
 var readAhead = "data-ui-sdk-read-ahead";
+var aheadMark = "";
 var learned = /* @__PURE__ */ new WeakMap();
-function textAhead(node, into) {
-	if (!node || typeof node !== "object") return "";
-	const { _tag, text, attrs, children } = node;
-	if (_tag === "Text") return text ?? "";
-	if (_tag !== "Element") return "";
-	const inside = (children ?? []).map((child) => textAhead(child, into)).join("");
-	const mark = attrs?.[readAhead];
-	if (mark) into.set(mark, inside);
-	const hidden = attrs?.["aria-hidden"];
-	return mark === "" || hidden !== void 0 && hidden !== "false" ? "" : inside;
-}
 var rendering = void 0;
 function tracked(ask, state) {
 	if (!state || typeof state !== "object" || Array.isArray(state)) return state;
@@ -1006,6 +996,19 @@ function createParts(primitive, tags, options = {}) {
 			const labels = options.itemLabels;
 			const labelsAhead = (view, keys) => {
 				const items = [];
+				const later = [];
+				let forcing = 0;
+				const force = (entry) => {
+					forcing++;
+					try {
+						entry.node = entry.run();
+					} catch {
+						entry.node = void 0;
+					} finally {
+						forcing--;
+					}
+					entry.done = true;
+				};
 				const ahead = {
 					instance,
 					get api() {
@@ -1022,7 +1025,17 @@ function createParts(primitive, tags, options = {}) {
 							match: false
 						}]
 					}),
-					lazy: (h, fn, ...args) => View.toNode(fn(h, ahead, ...args))
+					lazy: (h, fn, ...args) => {
+						const run = () => View.toNode(fn(h, ahead, ...args));
+						if (forcing > 0) return run();
+						later.push({
+							run,
+							node: void 0,
+							done: false,
+							read: false
+						});
+						return View.text(`${aheadMark}${later.length - 1}${aheadMark}`);
+					}
 				};
 				for (const slot in tags) ahead[camel(slot)] = (builder, props) => {
 					if (slot === labels?.item) {
@@ -1032,20 +1045,54 @@ function createParts(primitive, tags, options = {}) {
 					return labels?.besides.includes(slot) ? builder.attr(readAhead, "") : builder;
 				};
 				const texts = /* @__PURE__ */ new Map();
+				const laterText = (index, inItem) => {
+					const entry = later[Number(index)];
+					if (!entry) return "";
+					if (!entry.done && inItem) force(entry);
+					entry.read = true;
+					return entry.done ? textOf(entry.node, inItem) : "";
+				};
+				const textOf = (node, inItem) => {
+					if (!node || typeof node !== "object") return "";
+					const { _tag, text, attrs, children } = node;
+					if (_tag === "Text") return (text ?? "").split(aheadMark).map((piece, index) => index % 2 === 1 ? laterText(piece, inItem) : piece).join("");
+					if (_tag !== "Element") return "";
+					const mark = attrs?.[readAhead];
+					const inside = (children ?? []).map((child) => textOf(child, inItem || !!mark)).join("");
+					if (mark) texts.set(mark, inside);
+					const hidden = attrs?.["aria-hidden"];
+					return mark === "" || hidden !== void 0 && hidden !== "false" ? "" : inside;
+				};
+				let root;
 				try {
-					textAhead(View.toNode(view(ahead)), texts);
+					root = View.toNode(view(ahead));
 				} catch {
-					texts.clear();
+					root = void 0;
 				}
 				const keyOfItem = instance.api.internal.keyOf;
-				return items.flatMap(({ value, label }, index) => {
-					if (value === void 0 || !keys.has(keyOfItem(value))) return [];
-					const shown = typeof label === "string" ? label : (texts.get(String(index + 1)) ?? "").replace(/\s+/g, " ").trim();
-					return shown ? [{
-						value,
-						label: shown
-					}] : [];
-				});
+				const found = () => {
+					texts.clear();
+					for (const entry of later) entry.read = false;
+					textOf(root, false);
+					for (const entry of [...later]) if (entry.done && !entry.read) textOf(entry.node, false);
+					return items.flatMap(({ value, label }, index) => {
+						if (value === void 0 || !keys.has(keyOfItem(value))) return [];
+						const shown = typeof label === "string" ? label : (texts.get(String(index + 1)) ?? "").replace(/\s+/g, " ").trim();
+						return shown ? [{
+							value,
+							label: shown
+						}] : [];
+					});
+				};
+				let labelled = found();
+				for (const entry of later) {
+					if ([...keys].every((key) => labelled.some(({ value }) => keyOfItem(value) === key))) break;
+					if (!entry.done) {
+						force(entry);
+						labelled = found();
+					}
+				}
+				return labelled;
 			};
 			if (labels) parts[learn] = (view) => {
 				const internal = instance.api.internal;

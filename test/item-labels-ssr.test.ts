@@ -126,6 +126,62 @@ describe("the server markup of a select with composed items", () => {
   })
 })
 
+describe("reading a view with lazy pieces ahead", () => {
+  type Parts = Parameters<NonNullable<Parameters<typeof Select>[1]["view"]>>[0]
+
+  it("runs a lazy piece only until the selected item is found, in the order the view made them", async () => {
+    const ran: Array<string> = []
+    const option = (h: Html.H<never>, select: Parts, value: string, label: string) => {
+      ran.push(value)
+      return select.item(h.div.key(value), { value, label }).children(label)
+    }
+    const trigger = (h: Html.H<never>, select: Parts) => {
+      ran.push("trigger")
+      return select.trigger(h.button).children(select.value(h.span).children(select.stateOf("value").label))
+    }
+    const html = await renderToString(
+      example((h) =>
+        Select(h, {
+          props: { defaultValue: "apple" },
+          view: (select) => {
+            const content = select.present("content")
+              ? select.content(h.div).children(fruits.map((fruit) => select.lazy(h, option, fruit.value, fruit.label)))
+              : null
+            return h.div.children(select.lazy(h, trigger), content)
+          }
+        })
+      )
+    )
+    expect(valueText(html)).toBe("Apple")
+    expect(ran).toEqual(["apple", "trigger"])
+  })
+
+  it("reads the text of an item from a lazy piece inside it", async () => {
+    const text = (h: Html.H<never>, _select: Parts, label: string) => h.span.children(label)
+    const html = await renderToString(
+      example((h) =>
+        Select(h, {
+          props: { defaultValue: "banana" },
+          view: (select) =>
+            h.div.children(
+              select.trigger(h.button).children(select.value(h.span).children(select.stateOf("value").label)),
+              select.present("content")
+                ? select
+                    .content(h.div)
+                    .children(
+                      fruits.map((fruit) =>
+                        select.item(h.div.key(fruit.value), { value: fruit.value }).children(select.lazy(h, text, fruit.label))
+                      )
+                    )
+                : null
+            )
+        })
+      )
+    )
+    expect(valueText(html)).toBe("Banana")
+  })
+})
+
 describe("the server markup of a combobox with composed items", () => {
   it("shows the selected item's label in the input", async () => {
     const html = await renderToString(

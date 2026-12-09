@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-BFV0EZd8.js";
+import { i as createParts } from "./chunks/create-parts-DozKoIfs.js";
 import { createWaterfallController, visibleWaterfallRows, waterfall } from "@ui-sdk/core/waterfall";
 // src/waterfall.ts
 var Waterfall = /* @__PURE__ */ createParts(waterfall, {

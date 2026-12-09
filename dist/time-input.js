@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-BFV0EZd8.js";
+import { i as createParts } from "./chunks/create-parts-DozKoIfs.js";
 import { createTimeInputController, timeInput } from "@ui-sdk/core/time-input";
 // src/time-input.ts
 var TimeInput = /* @__PURE__ */ createParts(timeInput, {

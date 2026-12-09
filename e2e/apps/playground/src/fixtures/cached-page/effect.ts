@@ -1,16 +1,17 @@
-import { Component, UiSchema, type View } from "effect/ui"
+import { Component, Mount, UiSchema, type View } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { AlertDialog } from "@danielterwiel/effect-ui-sdk/alert-dialog"
 import { Dialog } from "@danielterwiel/effect-ui-sdk/dialog"
 import { Drawer } from "@danielterwiel/effect-ui-sdk/drawer"
 import { Popover } from "@danielterwiel/effect-ui-sdk/popover"
 import { contents } from "@danielterwiel/effect-ui-sdk/primitive"
-import { Schema } from "effect"
+import { Effect, Schema } from "effect"
 import { presentationOption } from "tests/fixtures/presentation.ts"
 import { mountEffect } from "../../effect/mount"
 
 const PageMessage = UiSchema.TaggedEnum({
   Left: {},
+  Returned: {},
   Opened: { open: Schema.Boolean },
   Named: { name: Schema.String },
 })
@@ -19,7 +20,15 @@ const PageEvents = UiSchema.TaggedEnum({
   Left: {},
 })
 
-const PageModel = Schema.Struct({ open: Schema.Boolean, name: Schema.String })
+const PageModel = Schema.Struct({
+  open: Schema.Boolean,
+  name: Schema.String,
+  inView: Schema.Boolean,
+})
+
+const PageInView = Mount.make("PageInView", {}, () =>
+  Effect.succeed(PageMessage.Returned())
+)
 
 const FixtureMessage = UiSchema.TaggedEnum({
   Showed: { page: Schema.Literals(["profile", "other"]) },
@@ -127,7 +136,7 @@ function fixture() {
         props: {
           container,
           modal: true,
-          open: model.open,
+          open: model.open && model.inView,
           ...presentationOption(),
         },
         onEmit: opened,
@@ -193,14 +202,16 @@ function fixture() {
     message: PageMessage,
     events: PageEvents,
   }).make({
-    init: () => ({ open: false, name: "" }),
+    init: () => ({ open: false, name: "", inView: true }),
     update: ($, message) =>
       PageMessage.match(message, {
-        Left: () => $.emit(PageEvents.Left()),
+        Left: () => $.evolve({ inView: false }).emit(PageEvents.Left()),
+        Returned: () => ($.model.inView ? $.model : $.evolve({ inView: true })),
         Opened: ({ open }) => $.evolve({ open }),
         Named: ({ name }) => $.evolve({ name }),
       }),
-    view: (h, model) => h.section.children(popupView(h, model)),
+    view: (h, model) =>
+      h.section.onMount(PageInView()).children(popupView(h, model)),
   })
 
   const OtherPage = Html.component({
@@ -213,6 +224,7 @@ function fixture() {
     update: ($, message) =>
       PageMessage.match(message, {
         Left: () => $.emit(PageEvents.Left()),
+        Returned: () => $.model,
         Opened: () => $.model,
         Named: () => $.model,
       }),

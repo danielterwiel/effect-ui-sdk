@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-BFV0EZd8.js";
+import { i as createParts } from "./chunks/create-parts-DozKoIfs.js";
 import { createSwitchController, switchPrimitive } from "@ui-sdk/core/switch";
 // src/switch.ts
 var Switch = /* @__PURE__ */ createParts(switchPrimitive, {

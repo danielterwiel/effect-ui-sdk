@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-BFV0EZd8.js";
+import { i as createParts } from "./chunks/create-parts-DozKoIfs.js";
 import { t as formInputs } from "./chunks/form-inputs-CNRdnThu.js";
 import { createListboxController, listbox } from "@ui-sdk/core/listbox";
 // src/listbox.ts

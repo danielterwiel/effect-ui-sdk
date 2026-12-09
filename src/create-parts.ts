@@ -71,6 +71,7 @@ type Pass = { round: number }
 
 const learn: unique symbol = Symbol("ui-sdk.learn-labels")
 const readAhead = "data-ui-sdk-read-ahead"
+const aheadMark = "\u0001"
 const learned = new WeakMap<object, Set<string>>()
 
 type AuthorView = (parts: unknown) => unknown
@@ -86,31 +87,11 @@ type LabelApi = {
   }
 }
 
-function textAhead(node: unknown, into: Map<string, string>): string {
-  if (!node || typeof node !== "object") {
-    return ""
-  }
-  const { _tag, text, attrs, children } = node as {
-    _tag?: string
-    text?: string
-    attrs?: Readonly<Record<string, string>>
-    children?: ReadonlyArray<unknown>
-  }
-  if (_tag === "Text") {
-    return text ?? ""
-  }
-  if (_tag !== "Element") {
-    return ""
-  }
-  const inside = (children ?? []).map((child) => textAhead(child, into)).join("")
-  const mark = attrs?.[readAhead]
-  if (mark) {
-    into.set(mark, inside)
-  }
-  const hidden = attrs?.["aria-hidden"]
-  return mark === "" || (hidden !== undefined && hidden !== "false")
-    ? ""
-    : inside
+type Ahead = {
+  readonly run: () => unknown
+  node: unknown
+  done: boolean
+  read: boolean
 }
 
 type Placed = {
@@ -1708,6 +1689,19 @@ function createParts<
       const labels = options.itemLabels
       const labelsAhead = (view: AuthorView, keys: ReadonlySet<string>) => {
         const items: Array<Record<string, unknown>> = []
+        const later: Array<Ahead> = []
+        let forcing = 0
+        const force = (entry: Ahead) => {
+          forcing++
+          try {
+            entry.node = entry.run()
+          } catch {
+            entry.node = undefined
+          } finally {
+            forcing--
+          }
+          entry.done = true
+        }
         const ahead: Record<string, unknown> = {
           instance,
           get api() {
@@ -1730,7 +1724,15 @@ function createParts<
             h: unknown,
             fn: (h: unknown, parts: unknown, ...args: unknown[]) => unknown,
             ...args: unknown[]
-          ) => View.toNode(fn(h, ahead, ...args) as View.Content<never>),
+          ) => {
+            const run = () =>
+              View.toNode(fn(h, ahead, ...args) as View.Content<never>)
+            if (forcing > 0) {
+              return run()
+            }
+            later.push({ run, node: undefined, done: false, read: false })
+            return View.text(`${aheadMark}${later.length - 1}${aheadMark}`)
+          },
         }
         type Marked = { attr: (name: string, value: string) => Marked }
         for (const slot in tags) {
@@ -1748,22 +1750,96 @@ function createParts<
           }
         }
         const texts = new Map<string, string>()
+        const laterText = (index: string, inItem: boolean) => {
+          const entry = later[Number(index)]
+          if (!entry) {
+            return ""
+          }
+          if (!entry.done && inItem) {
+            force(entry)
+          }
+          entry.read = true
+          return entry.done ? textOf(entry.node, inItem) : ""
+        }
+        const textOf = (node: unknown, inItem: boolean): string => {
+          if (!node || typeof node !== "object") {
+            return ""
+          }
+          const { _tag, text, attrs, children } = node as {
+            _tag?: string
+            text?: string
+            attrs?: Readonly<Record<string, string>>
+            children?: ReadonlyArray<unknown>
+          }
+          if (_tag === "Text") {
+            return (text ?? "")
+              .split(aheadMark)
+              .map((piece, index) =>
+                index % 2 === 1 ? laterText(piece, inItem) : piece
+              )
+              .join("")
+          }
+          if (_tag !== "Element") {
+            return ""
+          }
+          const mark = attrs?.[readAhead]
+          const inside = (children ?? [])
+            .map((child) => textOf(child, inItem || !!mark))
+            .join("")
+          if (mark) {
+            texts.set(mark, inside)
+          }
+          const hidden = attrs?.["aria-hidden"]
+          return mark === "" || (hidden !== undefined && hidden !== "false")
+            ? ""
+            : inside
+        }
+        let root: unknown
         try {
-          textAhead(View.toNode(view(ahead) as View.Content<never>), texts)
+          root = View.toNode(view(ahead) as View.Content<never>)
         } catch {
-          texts.clear()
+          root = undefined
         }
         const keyOfItem = (instance.api as ListApi).internal.keyOf
-        return items.flatMap(({ value, label }, index) => {
-          if (value === undefined || !keys.has(keyOfItem(value))) {
-            return []
+        const found = () => {
+          texts.clear()
+          for (const entry of later) {
+            entry.read = false
           }
-          const shown =
-            typeof label === "string"
-              ? label
-              : (texts.get(String(index + 1)) ?? "").replace(/\s+/g, " ").trim()
-          return shown ? [{ value, label: shown }] : []
-        })
+          textOf(root, false)
+          for (const entry of [...later]) {
+            if (entry.done && !entry.read) {
+              textOf(entry.node, false)
+            }
+          }
+          return items.flatMap(({ value, label }, index) => {
+            if (value === undefined || !keys.has(keyOfItem(value))) {
+              return []
+            }
+            const shown =
+              typeof label === "string"
+                ? label
+                : (texts.get(String(index + 1)) ?? "")
+                    .replace(/\s+/g, " ")
+                    .trim()
+            return shown ? [{ value, label: shown }] : []
+          })
+        }
+        let labelled = found()
+        for (const entry of later) {
+          if (
+            [...keys].every((key) =>
+              labelled.some(({ value }) => keyOfItem(value) === key)
+            )
+          ) {
+            break
+          }
+          if (!entry.done) {
+            force(entry)
+            labelled = found()
+          }
+        }
+        return labelled
       }
       if (labels) {
         ;(parts as Learner)[learn] = (view) => {
