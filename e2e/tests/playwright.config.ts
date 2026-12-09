@@ -31,7 +31,13 @@ const effectKitchenSinks = [
   "hover-card",
   "file-input",
   "form",
-  "forms"
+  "forms",
+  "accordion",
+  "listbox",
+  "menubar",
+  "autocomplete",
+  "command",
+  "combobox"
 ]
 
 const skipped = (framework: string) =>
