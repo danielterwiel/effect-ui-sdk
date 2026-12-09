@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-DtVrLPSA.js";
+import { i as createParts } from "./chunks/create-parts-DSoJWbBW.js";
 import { label } from "@ui-sdk/core/label";
 // src/label.ts
 var Label = /* @__PURE__ */ createParts(label, { root: "label" });

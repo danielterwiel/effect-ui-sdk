@@ -1,10 +1,12 @@
+// @vitest-environment happy-dom
+import "./base/setup"
 // The focused option keeps the listbox's one tab stop when its value changes,
 // as the listbox pattern returns focus to the option focused last.
 import { Html } from "effect/ui/html"
 import { Effect, Schema } from "effect"
 import { expect, it } from "vitest"
-import { Listbox } from "../../src/listbox"
-import { mounted, tick } from "./helpers"
+import { Listbox } from "../src/listbox"
+import { mounted, tick } from "./base/helpers"
 
 Element.prototype.scrollIntoView ??= function () {}
 

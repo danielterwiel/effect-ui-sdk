@@ -38,6 +38,13 @@ import type { AsyncResult } from "effect/reactivity"
 import { Component, Mount, Subscription, UiSchema, View } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Effect, Schema, SchemaTransformation, Stream } from "effect"
+import {
+  homeAttr,
+  placeIn,
+  type PopupTarget,
+  relayed,
+  targetOf,
+} from "./portal.ts"
 
 class Core {
   instance: PrimitiveInstance | undefined = undefined
@@ -434,6 +441,13 @@ const BindArgs = Schema.Struct({
         sameRecord(a.props, b.props)
     )
   ),
+  target: Schema.UndefinedOr(
+    Schema.declare(
+      (value): value is PopupTarget =>
+        typeof value === "object" && value !== null,
+      { identifier: "UiSdk.Target" }
+    )
+  ),
 })
 
 const attrsNow = (part: Part, shown: Shown) => ({
@@ -737,6 +751,8 @@ const BindPart = Mount.makeStream(
           let placed = false
           let released = false
           let waiting = 0
+          let target = args.target
+          let unplace: (() => void) | undefined
           const place = () => {
             waiting = 0
             if (released) {
@@ -744,6 +760,7 @@ const BindPart = Mount.makeStream(
             }
             if (el.isConnected) {
               placed = true
+              unplace = target && placeIn(el, target)
               bindTo(current, el)
             } else {
               waiting = requestAnimationFrame(place)
@@ -763,9 +780,17 @@ const BindPart = Mount.makeStream(
             if (placed) {
               unbindFrom(current, el)
             }
+            unplace?.()
           }
-          return (next: Part, shown: Shown) => {
+          return (next: Part, shown: Shown, to: PopupTarget | undefined) => {
             attrs.rendered(next, shown)
+            if (to !== target) {
+              target = to
+              if (placed) {
+                unplace?.()
+                unplace = target && placeIn(el, target)
+              }
+            }
             if (next !== current) {
               unlisten()
               if (placed) {
@@ -781,8 +806,8 @@ const BindPart = Mount.makeStream(
         }).pipe(
           Effect.tap((rebind) =>
             Effect.forkScoped(
-              Stream.runForEach(changes, ({ part, shown }) =>
-                Effect.sync(() => rebind(part, shown))
+              Stream.runForEach(changes, ({ part, shown, target }) =>
+                Effect.sync(() => rebind(part, shown, target))
               )
             )
           )
@@ -1614,7 +1639,12 @@ function createParts<
             const content = options.serverContent?.[slot]
             const text = options.textValue?.includes(slot)
             const shown = {} as Shown
-            return builder
+            const target = targetOf(
+              slot,
+              own,
+              p.props as Record<string, unknown>
+            )
+            const bound = builder
               .forward((node) => {
                 const author = node.elementAttrs
                 takeOwnId(part, author.id)
@@ -1654,7 +1684,16 @@ function createParts<
                 return node.attrs(attrs)
               })
               .forward((node) => (ownKey.has(slot) ? node.key(slot) : node))
-              .onMount(BindPart({ part, shown }))
+              .onMount(BindPart({ part, shown, target }))
+            return target
+              ? bound.forward((node) =>
+                  builder
+                    .attrs({ [homeAttr]: slot, hidden: "" })
+                    .key(`${homeAttr}:${slot}`)
+                    .on(relayed, () => undefined)
+                    .children(node)
+                )
+              : bound
           }
         )
       }
@@ -1857,7 +1896,7 @@ function createConnected<
                 shown.attrs = { ...author, ...attrs }
                 return node.attrs(attrs)
               })
-              .onMount(BindPart({ part, shown }))
+              .onMount(BindPart({ part, shown, target: undefined }))
           }
         )
       }

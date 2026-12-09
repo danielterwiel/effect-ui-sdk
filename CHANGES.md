@@ -15,10 +15,14 @@ By file:
 | --- | --- |
 | `create-parts.ts` | Three index reads carry a non-null assertion, for `noUncheckedIndexedAccess`. |
 | `overlays.ts` | A toast's cancel button passes `action` only when the toast has an `onCancel`, for `exactOptionalPropertyTypes`. |
+| `create-parts.ts` | The `container` option is honoured: a `backdrop`, `content`, `viewport` or `region` part whose component or part props name a container renders inside a hidden element that stays in place, and its mount moves the part into the container and back (see `portal.ts`). The base ignored the option. |
+| `portal.ts` | New file, written here: moves a popup part into its container, and relays the events inside it to the element that holds its place, so that Effect UI's handlers of the view still run. |
 
 ## `test/base/`, from `@gaganref/ui-sdk-effect` 0.1.0-beta.24-fork.4 `test/`
 
 - Import paths point at this repository's `src/` and `node_modules/`.
+- `helpers.ts`: the mount is typed with the scope it needs.
+- Seven files moved to `test/` as the ports of the upstream tests of the same name, each with its `@vitest-environment` line and import paths changed: `author-attributes-ssr`, `calendar-ssr`, `close-actions` (which also passes a toast's `action` only when there is one), `color-picker-presets-popover`, `file-input-ssr`, `key-prop-default-key`, `rename-focused-option`.
 - `token-input.test.ts`: the test "tokens a token input starts with show only what the render function renders, or their label without it" was marked `it.fails` for a defect of `effect` 4.2.0. It passes on `effect` 4.2.1, so the marker is removed and the test must pass.
 
 ## `e2e/`, the conformance suite
@@ -31,3 +35,12 @@ By file:
 | `e2e/apps/playground/src/main.ts`, `ssr-plugin.ts`, `src/effect/mount.ts`, `src/ssr/effect.ts`, `src/ssr/effect-hydrate.ts` | `@gaganref/ui-sdk-effect` `e2e/playground/` | `main.ts` loads core's modules from this repository's `node_modules`. |
 | `e2e/apps/playground/src/fixtures/**/effect*.ts` | `@gaganref/ui-sdk-effect` `e2e/playground/src/fixtures/` | Imports of `@gaganref/ui-sdk-effect` became `@danielterwiel/effect-ui-sdk`. Later changes are listed below by file. |
 | `e2e/tests/playwright.config.ts`, `e2e/apps/playground/vite.config.ts` | written here | Projects for both adapters from one build: `effect`, `effect-data`, `effect-ssr`, `effect-portal`, `effect-sheet` and the same five for `react`. |
+
+Later changes to the Effect fixtures and the playground, by file:
+
+| File | Change |
+| --- | --- |
+| `e2e/apps/playground/src/effect/mount.ts` | `mountRoot` returns the mounted root, for a page that sends it messages, and `settled` waits for the mounts. |
+| `e2e/apps/playground/src/fixtures/cached-page/effect.ts` | Rewritten: the base called `h.keepAlive`, which `effect` 4.2.1 does not have. The two pages are bound children (`Component.child`), and the profile page keeps the popup's open state and the field's text in its Model. |
+| `e2e/apps/playground/src/fixtures/{avatar,collapsible,dialog,popover,progress,scroll-area}-kitchen-sink/effect.ts` | New files, written here from the React fixture of the same folder. |
+| `e2e/tsconfig.json` | New file: typechecks the Effect fixtures. |

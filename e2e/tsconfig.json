@@ -1,0 +1,23 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "exactOptionalPropertyTypes": false,
+    "noUncheckedIndexedAccess": false,
+    "noUnusedLocals": false,
+    "skipLibCheck": true,
+    "types": ["node", "vite/client"],
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "paths": {
+      "tests/*": ["./tests/*"],
+      "@danielterwiel/effect-ui-sdk/*": ["../src/*.ts"]
+    }
+  },
+  "include": [
+    "apps/playground/src/fixtures/**/effect*.ts",
+    "apps/playground/src/effect",
+    "apps/playground/src/ssr",
+    "tests/css.d.ts"
+  ]
+}

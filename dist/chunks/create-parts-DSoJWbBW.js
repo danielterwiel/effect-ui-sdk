@@ -2,6 +2,154 @@ import { attrs, directNames, handlers, keep, noteEarlyText, partState, present, 
 import { Mount, Subscription, UiSchema, View } from "effect/ui";
 import { Html } from "effect/ui/html";
 import { Effect, Schema, SchemaTransformation, Stream } from "effect";
+// src/portal.ts
+var relayed = "ui-sdk-relay";
+var homeAttr = "data-ui-sdk-home";
+var portaledSlots = /* @__PURE__ */ new Set([
+	"backdrop",
+	"content",
+	"viewport",
+	"region"
+]);
+var relayNames = [
+	relayed,
+	"animationcancel",
+	"animationend",
+	"animationiteration",
+	"animationstart",
+	"auxclick",
+	"beforeinput",
+	"beforetoggle",
+	"blur",
+	"cancel",
+	"change",
+	"click",
+	"close",
+	"compositionend",
+	"compositionstart",
+	"compositionupdate",
+	"contextmenu",
+	"copy",
+	"cut",
+	"dblclick",
+	"drag",
+	"dragend",
+	"dragenter",
+	"dragleave",
+	"dragover",
+	"dragstart",
+	"drop",
+	"error",
+	"focus",
+	"focusin",
+	"focusout",
+	"gotpointercapture",
+	"input",
+	"invalid",
+	"keydown",
+	"keypress",
+	"keyup",
+	"load",
+	"lostpointercapture",
+	"mousedown",
+	"mouseenter",
+	"mouseleave",
+	"mousemove",
+	"mouseout",
+	"mouseover",
+	"mouseup",
+	"paste",
+	"pointercancel",
+	"pointerdown",
+	"pointerenter",
+	"pointerleave",
+	"pointermove",
+	"pointerout",
+	"pointerover",
+	"pointerup",
+	"reset",
+	"scroll",
+	"scrollend",
+	"select",
+	"submit",
+	"toggle",
+	"touchcancel",
+	"touchend",
+	"touchmove",
+	"touchstart",
+	"transitioncancel",
+	"transitionend",
+	"transitionrun",
+	"transitionstart",
+	"wheel"
+];
+var relays = /* @__PURE__ */ new WeakMap();
+function ancestorsOf(node) {
+	const out = [];
+	let at = node;
+	while (at) {
+		out.push(at);
+		at = at.parentNode ?? at.host ?? null;
+	}
+	const view = node.ownerDocument?.defaultView;
+	if (view) out.push(view);
+	return out;
+}
+function copyOf(event) {
+	const Kind = event.constructor;
+	try {
+		return new Kind(relayed, event);
+	} catch {
+		return new Event(relayed);
+	}
+}
+function relayFrom(el, home) {
+	const forward = (event) => {
+		const inner = relays.get(event);
+		const from = inner?.from ?? event;
+		const path = inner?.trail ?? event.composedPath();
+		const at = path.indexOf(el);
+		if (at === -1) return;
+		const trail = [...path.slice(0, at + 1), ...ancestorsOf(home)];
+		const copy = copyOf(from);
+		relays.set(copy, {
+			from,
+			trail
+		});
+		Object.defineProperties(copy, {
+			type: { value: from.type },
+			target: { value: path[0] ?? from.target },
+			bubbles: { value: from.bubbles },
+			composedPath: { value: () => trail },
+			defaultPrevented: { get: () => from.defaultPrevented },
+			preventDefault: { value: () => from.preventDefault() },
+			stopPropagation: { value: () => from.stopPropagation() },
+			stopImmediatePropagation: { value: () => from.stopImmediatePropagation() }
+		});
+		home.dispatchEvent(copy);
+	};
+	for (const name of relayNames) el.addEventListener(name, forward, true);
+	return () => {
+		for (const name of relayNames) el.removeEventListener(name, forward, true);
+	};
+}
+function placeIn(el, target) {
+	const home = el.parentElement;
+	if (!home?.hasAttribute("data-ui-sdk-home") || target.contains(el) || home.parentElement?.closest(`[data-ui-sdk-home]`)) return;
+	target.append(el);
+	const unrelay = relayFrom(el, home);
+	return () => {
+		unrelay();
+		if (el.parentNode !== target) return;
+		if (home.isConnected) home.append(el);
+		else el.remove();
+	};
+}
+function targetOf(slot, own, options) {
+	if (typeof document === "undefined" || !portaledSlots.has(slot) || own.inline) return;
+	const container = own.container ?? options.container;
+	return typeof container === "object" && container !== null ? container : void 0;
+}
 // src/create-parts.ts
 var Core = class {
 	instance = void 0;
@@ -221,7 +369,8 @@ var sameRecord = (a, b) => {
 };
 var BindArgs = Schema.Struct({
 	part: Schema.declare((value) => typeof value === "object", { identifier: "UiSdk.Part" }),
-	shown: Schema.declare((value) => typeof value === "object" && value !== null, { identifier: "UiSdk.Shown" }).pipe(Schema.overrideToEquivalence(() => (a, b) => sameRecord(a.attrs, b.attrs) && sameRecord(a.author, b.author) && sameRecord(a.native, b.native) && sameRecord(a.props, b.props)))
+	shown: Schema.declare((value) => typeof value === "object" && value !== null, { identifier: "UiSdk.Shown" }).pipe(Schema.overrideToEquivalence(() => (a, b) => sameRecord(a.attrs, b.attrs) && sameRecord(a.author, b.author) && sameRecord(a.native, b.native) && sameRecord(a.props, b.props))),
+	target: Schema.UndefinedOr(Schema.declare((value) => typeof value === "object" && value !== null, { identifier: "UiSdk.Target" }))
 });
 var attrsNow = (part, shown) => ({
 	...shown.author,
@@ -415,11 +564,14 @@ var BindPart = Mount.makeStream("BindPart", { args: BindArgs }, (node, args, cha
 		let placed = false;
 		let released = false;
 		let waiting = 0;
+		let target = args.target;
+		let unplace;
 		const place = () => {
 			waiting = 0;
 			if (released) return;
 			if (el.isConnected) {
 				placed = true;
+				unplace = target && placeIn(el, target);
 				bindTo(current, el);
 			} else waiting = requestAnimationFrame(place);
 		};
@@ -432,9 +584,17 @@ var BindPart = Mount.makeStream("BindPart", { args: BindArgs }, (node, args, cha
 			unguard();
 			attrs.release();
 			if (placed) unbindFrom(current, el);
+			unplace?.();
 		};
-		return (next, shown) => {
+		return (next, shown, to) => {
 			attrs.rendered(next, shown);
+			if (to !== target) {
+				target = to;
+				if (placed) {
+					unplace?.();
+					unplace = target && placeIn(el, target);
+				}
+			}
 			if (next !== current) {
 				unlisten();
 				if (placed) unbindFrom(current, el);
@@ -443,7 +603,7 @@ var BindPart = Mount.makeStream("BindPart", { args: BindArgs }, (node, args, cha
 				if (placed) bindTo(current, el);
 			}
 		};
-	}).pipe(Effect.tap((rebind) => Effect.forkScoped(Stream.runForEach(changes, ({ part, shown }) => Effect.sync(() => rebind(part, shown)))))), () => Effect.sync(() => state.release())).pipe(Effect.andThen(Effect.never)));
+	}).pipe(Effect.tap((rebind) => Effect.forkScoped(Stream.runForEach(changes, ({ part, shown, target }) => Effect.sync(() => rebind(part, shown, target)))))), () => Effect.sync(() => state.release())).pipe(Effect.andThen(Effect.never)));
 });
 var kindOf = (spec) => typeof spec === "string" ? spec : typeof spec === "object" ? spec.kind : "value";
 var pascal = (name) => name.replace(/(^|-)(\w)/g, (_, _dash, char) => char.toUpperCase());
@@ -796,7 +956,8 @@ function createParts(primitive, tags, options = {}) {
 				const content = options.serverContent?.[slot];
 				const text = options.textValue?.includes(slot);
 				const shown = {};
-				return builder.forward((node) => {
+				const target = targetOf(slot, own, p.props);
+				const bound = builder.forward((node) => {
 					const author = node.elementAttrs;
 					takeOwnId(part, author.id);
 					const given = native && nativeAttrs(author, native(own, p.props, node.tag));
@@ -827,8 +988,13 @@ function createParts(primitive, tags, options = {}) {
 					return node.attrs(attrs$1);
 				}).forward((node) => ownKey.has(slot) ? node.key(slot) : node).onMount(BindPart({
 					part,
-					shown
+					shown,
+					target
 				}));
+				return target ? bound.forward((node) => builder.attrs({
+					[homeAttr]: slot,
+					hidden: ""
+				}).key(`${homeAttr}:${slot}`).on(relayed, () => void 0).children(node)) : bound;
 			});
 			return parts;
 		}
@@ -938,7 +1104,8 @@ function createConnected(primitive, tags) {
 						return node.attrs(attrs$2);
 					}).onMount(BindPart({
 						part,
-						shown
+						shown,
+						target: void 0
 					}));
 				});
 			}

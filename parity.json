@@ -4,10 +4,10 @@
   "overridesFile": "parity.overrides.json",
   "knownFailingFile": "known-failing.json",
   "totals": {
-    "upstreamFiles": 1,
-    "upstreamTests": 2,
+    "upstreamFiles": 8,
+    "upstreamTests": 17,
     "ported": 0,
-    "adapted": 2,
+    "adapted": 17,
     "notApplicable": 0,
     "notExposed": 0,
     "missing": 0,
@@ -16,13 +16,225 @@
     "knownFailingOutsideOriginals": 0,
     "skippedUpstream": 0,
     "fewerExpectsWithReason": 0,
-    "extraPortTests": 265,
-    "pairedUpstreamLines": 51,
-    "pairedUnchangedLines": 41,
+    "extraPortTests": 258,
+    "pairedUpstreamLines": 472,
+    "pairedUnchangedLines": 201,
     "problems": 0
   },
   "problems": [],
   "files": [
+    {
+      "file": "upstream/author-attributes-ssr.test.tsx",
+      "portFile": "test/author-attributes-ssr.test.ts",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a calendar's Previous takes the label passed to it, and Next keeps its own",
+          "occurrence": 0,
+          "upstreamLine": 14,
+          "portLine": 29,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and renderToString becomes HtmlServer.renderToHtml. The markup it asserts is the original's.",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a combobox input takes the autocomplete and label passed to it, and keeps its role",
+          "occurrence": 0,
+          "upstreamLine": 29,
+          "portLine": 52,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and renderToString becomes HtmlServer.renderToHtml. The markup it asserts is the original's.",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 0,
+        "adapted": 2,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 1,
+      "upstreamLines": 43,
+      "unchangedLines": 23,
+      "outsideChanged": true
+    },
+    {
+      "file": "upstream/calendar-ssr.test.tsx",
+      "portFile": "test/calendar-ssr.test.ts",
+      "tests": [
+        {
+          "describes": [
+            "server rendering a calendar"
+          ],
+          "title": "renders the month with one tab stop on the selection, and no today",
+          "occurrence": 0,
+          "upstreamLine": 8,
+          "portLine": 78,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and renderToString becomes HtmlServer.renderToHtml. The markup it asserts is the original's.",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 6,
+          "portExpects": 6,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering a calendar"
+          ],
+          "title": "two months render two grids under one heading",
+          "occurrence": 0,
+          "upstreamLine": 18,
+          "portLine": 88,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and renderToString becomes HtmlServer.renderToHtml. The markup it asserts is the original's.",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 0,
+        "adapted": 2,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 1,
+      "upstreamLines": 23,
+      "unchangedLines": 17,
+      "outsideChanged": true
+    },
+    {
+      "file": "upstream/close-actions.test.tsx",
+      "portFile": "test/close-actions.test.ts",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a dialog's Close action hears how it was pressed",
+          "occurrence": 0,
+          "upstreamLine": 40,
+          "portLine": 26,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's.",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a toast's action and cancel buttons hear how they were pressed",
+          "occurrence": 0,
+          "upstreamLine": 58,
+          "portLine": 63,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's.",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 0,
+        "adapted": 2,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 85,
+      "unchangedLines": 23,
+      "outsideChanged": true
+    },
+    {
+      "file": "upstream/color-picker-presets-popover.test.tsx",
+      "portFile": "test/color-picker-presets-popover.test.ts",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a popover that opens on the presets focuses the selected one",
+          "occurrence": 0,
+          "upstreamLine": 62,
+          "portLine": 80,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's.",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "with no preset selected, it focuses the first",
+          "occurrence": 0,
+          "upstreamLine": 68,
+          "portLine": 86,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's.",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 0,
+        "adapted": 2,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 71,
+      "unchangedLines": 23,
+      "outsideChanged": true
+    },
     {
       "file": "upstream/exports.test.ts",
       "portFile": "test/exports.test.ts",
@@ -78,6 +290,189 @@
       "upstreamLines": 51,
       "unchangedLines": 41,
       "outsideChanged": true
+    },
+    {
+      "file": "upstream/file-input-ssr.test.tsx",
+      "portFile": "test/file-input-ssr.test.ts",
+      "tests": [
+        {
+          "describes": [
+            "server rendering a file input"
+          ],
+          "title": "a named file input renders a file input with its rules, which submits before hydration",
+          "occurrence": 0,
+          "upstreamLine": 16,
+          "portLine": 21,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and renderToString becomes HtmlServer.renderToHtml. The markup it asserts is the original's.",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 4,
+          "portExpects": 6,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering a file input"
+          ],
+          "title": "capture and directory reach the input",
+          "occurrence": 0,
+          "upstreamLine": 47,
+          "portLine": 66,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and renderToString becomes HtmlServer.renderToHtml. The markup it asserts is the original's.",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering a file input"
+          ],
+          "title": "a disabled file input disables its trigger",
+          "occurrence": 0,
+          "upstreamLine": 62,
+          "portLine": 99,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and renderToString becomes HtmlServer.renderToHtml. The markup it asserts is the original's.",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering a file input"
+          ],
+          "title": "a trigger in a field is the field's control",
+          "occurrence": 0,
+          "upstreamLine": 72,
+          "portLine": 118,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and renderToString becomes HtmlServer.renderToHtml. The markup it asserts is the original's.",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering a file input"
+          ],
+          "title": "the list renders an item per file, with one tab stop",
+          "occurrence": 0,
+          "upstreamLine": 86,
+          "portLine": 143,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and renderToString becomes HtmlServer.renderToHtml. The markup it asserts is the original's.",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 0,
+        "adapted": 5,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 107,
+      "unchangedLines": 49,
+      "outsideChanged": true
+    },
+    {
+      "file": "upstream/key-prop-default-key.test.tsx",
+      "portFile": "test/key-prop-default-key.test.ts",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a slot prop of kind \"key\" keys its part without the api giving keyOf",
+          "occurrence": 0,
+          "upstreamLine": 25,
+          "portLine": 44,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's.",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 0,
+        "adapted": 1,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 39,
+      "unchangedLines": 17,
+      "outsideChanged": true
+    },
+    {
+      "file": "upstream/rename-focused-option.test.tsx",
+      "portFile": "test/rename-focused-option.test.ts",
+      "tests": [
+        {
+          "describes": [],
+          "title": "the focused option keeps the tab stop and arrow keys when its value changes",
+          "occurrence": 0,
+          "upstreamLine": 19,
+          "portLine": 41,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's.",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 0,
+        "adapted": 1,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 53,
+      "unchangedLines": 8,
+      "outsideChanged": true
     }
   ],
   "supportFiles": [],
@@ -99,10 +494,6 @@
       "tests": 2
     },
     {
-      "file": "test/base/author-attributes-ssr.test.ts",
-      "tests": 3
-    },
-    {
       "file": "test/base/author-ids-ssr.test.ts",
       "tests": 6
     },
@@ -119,19 +510,11 @@
       "tests": 4
     },
     {
-      "file": "test/base/calendar-ssr.test.ts",
-      "tests": 3
-    },
-    {
       "file": "test/base/calendar.test.ts",
       "tests": 2
     },
     {
       "file": "test/base/checkbox-group-options.test.ts",
-      "tests": 2
-    },
-    {
-      "file": "test/base/close-actions.test.ts",
       "tests": 2
     },
     {
@@ -141,10 +524,6 @@
     {
       "file": "test/base/collapsible.test.ts",
       "tests": 1
-    },
-    {
-      "file": "test/base/color-picker-presets-popover.test.ts",
-      "tests": 2
     },
     {
       "file": "test/base/combobox-ssr.test.ts",
@@ -223,10 +602,6 @@
       "tests": 2
     },
     {
-      "file": "test/base/file-input-ssr.test.ts",
-      "tests": 5
-    },
-    {
       "file": "test/base/file-input.test.ts",
       "tests": 2
     },
@@ -245,10 +620,6 @@
     {
       "file": "test/base/in-place-arrays.test.ts",
       "tests": 4
-    },
-    {
-      "file": "test/base/key-prop-default-key.test.ts",
-      "tests": 1
     },
     {
       "file": "test/base/menu-checkbox-indicator.test.ts",
@@ -304,10 +675,6 @@
     },
     {
       "file": "test/base/rebind-in-place.test.ts",
-      "tests": 1
-    },
-    {
-      "file": "test/base/rename-focused-option.test.ts",
       "tests": 1
     },
     {
@@ -385,6 +752,10 @@
     {
       "file": "test/base/with-features.test.ts",
       "tests": 2
+    },
+    {
+      "file": "test/container.test.ts",
+      "tests": 8
     },
     {
       "file": "test/readme.example.test.ts",

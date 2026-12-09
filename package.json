@@ -321,7 +321,7 @@
     "access": "public"
   },
   "scripts": {
-    "typecheck": "node node_modules/typescript/bin/tsc -p tsconfig.json && node node_modules/typescript/bin/tsc -p tsconfig.build.json --noEmit && node node_modules/typescript/bin/tsc -p tsconfig.test.json && node node_modules/typescript/bin/tsc -p tsconfig.base-tests.json",
+    "typecheck": "node node_modules/typescript/bin/tsc -p tsconfig.json && node node_modules/typescript/bin/tsc -p tsconfig.build.json --noEmit && node node_modules/typescript/bin/tsc -p tsconfig.test.json && node node_modules/typescript/bin/tsc -p tsconfig.base-tests.json && node node_modules/typescript/bin/tsc -p e2e/tsconfig.json",
     "test": "node scripts/test.ts",
     "known-failing": "node scripts/known-failing.ts",
     "test:port": "vitest run --project port",

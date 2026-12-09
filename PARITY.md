@@ -8,10 +8,10 @@ Result: **PASS**
 
 | Measure | Count |
 | --- | --- |
-| Original test files | 1 |
-| Original tests | 2 |
+| Original test files | 8 |
+| Original tests | 17 |
 | ported (nothing but imports changed) | 0 |
-| adapted (reason recorded) | 2 |
+| adapted (reason recorded) | 17 |
 | not-applicable (reason recorded) | 0 |
 | not-exposed (API named) | 0 |
 | missing | 0 |
@@ -20,15 +20,22 @@ Result: **PASS**
 | Entries in known-failing.json that match no original test | 0 |
 | Of the ported and adapted: skipped or todo in the original too | 0 |
 | Fewer expect calls than the original, reason recorded | 0 |
-| Tests only in the port | 265 |
-| Original lines unchanged, files with a counterpart | 80.4% (41 of 51) |
+| Tests only in the port | 258 |
+| Original lines unchanged, files with a counterpart | 42.6% (201 of 472) |
 | Problems | 0 |
 
 ## Files
 
 | Original file | Tests | ported | adapted | not-applicable | not-exposed | missing | failing (listed) | Only in the port | Lines unchanged | Code outside the tests |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `upstream/author-attributes-ssr.test.tsx` | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 1 | 53.5% (23 of 43) | changed |
+| `upstream/calendar-ssr.test.tsx` | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 1 | 73.9% (17 of 23) | changed |
+| `upstream/close-actions.test.tsx` | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 27.1% (23 of 85) | changed |
+| `upstream/color-picker-presets-popover.test.tsx` | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 32.4% (23 of 71) | changed |
 | `upstream/exports.test.ts` | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 80.4% (41 of 51) | changed |
+| `upstream/file-input-ssr.test.tsx` | 5 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 45.8% (49 of 107) | changed |
+| `upstream/key-prop-default-key.test.tsx` | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 43.6% (17 of 39) | changed |
+| `upstream/rename-focused-option.test.tsx` | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 15.1% (8 of 53) | changed |
 
 ## adapted
 
@@ -36,7 +43,14 @@ The test was rewritten to run on Effect UI; its premise must be the same as the 
 
 | Original file | Tests | Reason |
 | --- | --- | --- |
+| `upstream/author-attributes-ssr.test.tsx` | all 2 | The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and renderToString becomes HtmlServer.renderToHtml. The markup it asserts is the original's. |
+| `upstream/calendar-ssr.test.tsx` | all 2 | The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and renderToString becomes HtmlServer.renderToHtml. The markup it asserts is the original's. |
+| `upstream/close-actions.test.tsx` | all 2 | The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's. |
+| `upstream/color-picker-presets-popover.test.tsx` | all 2 | The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's. |
 | `upstream/exports.test.ts` | all 2 | This package has a root entry and one export map that points into dist, so the test maps the root key to index, checks both files of each entry and compares the keys with the export map of @ui-sdk/react instead of with publishConfig. |
+| `upstream/file-input-ssr.test.tsx` | all 5 | The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and renderToString becomes HtmlServer.renderToHtml. The markup it asserts is the original's. |
+| `upstream/key-prop-default-key.test.tsx` | all 1 | The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's. |
+| `upstream/rename-focused-option.test.tsx` | all 1 | The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's. |
 
 ## Test files only in the port
 
@@ -46,18 +60,14 @@ The test was rewritten to run on Effect UI; its premise must be the same as the 
 | `test/base/async-options-ssr.test.ts` | 1 |
 | `test/base/async-options.test.ts` | 1 |
 | `test/base/attrs.test.ts` | 2 |
-| `test/base/author-attributes-ssr.test.ts` | 3 |
 | `test/base/author-ids-ssr.test.ts` | 6 |
 | `test/base/author-ids.test.ts` | 4 |
 | `test/base/autocomplete-ssr.test.ts` | 1 |
 | `test/base/button.test.ts` | 4 |
-| `test/base/calendar-ssr.test.ts` | 3 |
 | `test/base/calendar.test.ts` | 2 |
 | `test/base/checkbox-group-options.test.ts` | 2 |
-| `test/base/close-actions.test.ts` | 2 |
 | `test/base/close-by-prop.test.ts` | 1 |
 | `test/base/collapsible.test.ts` | 1 |
-| `test/base/color-picker-presets-popover.test.ts` | 2 |
 | `test/base/combobox-ssr.test.ts` | 4 |
 | `test/base/command-ssr.test.ts` | 3 |
 | `test/base/components-ssr.test.ts` | 20 |
@@ -77,13 +87,11 @@ The test was rewritten to run on Effect UI; its premise must be the same as the 
 | `test/base/fanout.test.ts` | 2 |
 | `test/base/field-description-ids.test.ts` | 2 |
 | `test/base/field-missing-parts-ssr.test.ts` | 2 |
-| `test/base/file-input-ssr.test.ts` | 5 |
 | `test/base/file-input.test.ts` | 2 |
 | `test/base/group-read.test.ts` | 4 |
 | `test/base/helpers.ts` | 1 |
 | `test/base/hover-card-ssr.test.ts` | 2 |
 | `test/base/in-place-arrays.test.ts` | 4 |
-| `test/base/key-prop-default-key.test.ts` | 1 |
 | `test/base/menu-checkbox-indicator.test.ts` | 1 |
 | `test/base/menu-context-platform.test.ts` | 1 |
 | `test/base/menu-ssr.test.ts` | 4 |
@@ -98,7 +106,6 @@ The test was rewritten to run on Effect UI; its premise must be the same as the 
 | `test/base/presence-reruns.test.ts` | 3 |
 | `test/base/prompt-input-ssr.test.ts` | 4 |
 | `test/base/rebind-in-place.test.ts` | 1 |
-| `test/base/rename-focused-option.test.ts` | 1 |
 | `test/base/render-disabled-button.test.ts` | 1 |
 | `test/base/replaced-objects.test.ts` | 2 |
 | `test/base/select-value-ssr.test.ts` | 2 |
@@ -118,4 +125,5 @@ The test was rewritten to run on Effect UI; its premise must be the same as the 
 | `test/base/tree.test.ts` | 2 |
 | `test/base/virtualizer-find.test.ts` | 1 |
 | `test/base/with-features.test.ts` | 2 |
+| `test/container.test.ts` | 8 |
 | `test/readme.example.test.ts` | 2 |

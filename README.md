@@ -59,7 +59,9 @@ This list is not final: the comparison against the React original is still being
 
 - The API has another shape, as Effect UI has no JSX and no hooks: parts are functions that decorate the caller's elements, and a part that is not in the page is left out by the caller (`present`).
 - A view is not a pure function of its Model here: a component's first render creates its core instance, and later renders hand new props to that instance.
-- Known from the base this package was built on, not yet fixed here: focus is not restored correctly when a dialog closes after its trigger was removed and an element with a positive `tabindex` exists; the `container` option is ignored; the server markup of a select or combobox with composed items shows the raw value until mount.
+- `container`: Effect UI has no portal, so a popup part that renders into a container leaves a hidden element (`data-ui-sdk-home`) where it was in the view, and the events inside the popup are relayed to that element so that the view's own handlers run. A popup inside such a popup stays inside it, where React makes it a child of the container too. Without the Popover API a popup without a `container` stays in place, where React moves it to `document.body`.
+- Effect UI has no counterpart of React's `<Activity>`: a popup that is open inside an element the app hides stays open. A page that is cached as a bound child (`Component.child`) keeps the popup's `open` in its Model.
+- Known from the base this package was built on, not yet fixed here: focus is not restored correctly when a dialog closes after its trigger was removed and an element with a positive `tabindex` exists; the server markup of a select or combobox with composed items shows the raw value until mount.
 
 ## Upstream tests that fail
 
@@ -71,8 +73,9 @@ Every number is written by a script in this repository.
 
 | What | Result | Command |
 | --- | --- | --- |
-| The tests of the base (see "Licence and attribution"), carried in `test/base/` | 76 files, 1,450 tests: 1,429 passed, 5 expected failures, 16 skipped | `bun run test` |
-| The upstream tests of `@ui-sdk/react` (`upstream/`, ported in `test/`) | 1 of 147 files carried so far | `bun run parity` |
+| The tests of the base (see "Licence and attribution"), carried in `test/base/` | 69 files, 1,433 tests: 1,412 passed, 5 expected failures, 16 skipped | `bun run test` |
+| This package's own tests: the `container` option, the export map, the example above | 3 files, 12 tests: 12 passed | `bun run test` |
+| The upstream tests of `@ui-sdk/react` (`upstream/`, ported in `test/`) | 8 of 147 files carried so far: 17 tests, all adapted | `bun run parity` |
 | The upstream conformance suite in Chromium (`e2e/`), against this package and against `@ui-sdk/react` | not run in full yet | `bun run conformance` |
 | Comparison against the React original in Chromium, mutation score, screenshots, performance | not done yet | |
 

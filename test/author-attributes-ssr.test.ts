@@ -1,13 +1,14 @@
+// @vitest-environment node
 // A name or typing hint passed to a part replaces the part's own,
 // and the attributes its behavior reads stay the part's.
 import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { expect, test } from "vitest"
-import { Calendar } from "../../src/calendar"
-import { Combobox } from "../../src/combobox"
-import { Field } from "../../src/field"
-import { contents } from "../../src/primitive"
-import { renderToString } from "./helpers"
+import { Calendar } from "../src/calendar"
+import { Combobox } from "../src/combobox"
+import { Field } from "../src/field"
+import { contents } from "../src/primitive"
+import { renderToString } from "./base/helpers"
 
 function attribute(html: string, opening: string, name: string) {
   const tag = html.match(new RegExp(`${opening}[^>]*>`))?.[0] ?? ""

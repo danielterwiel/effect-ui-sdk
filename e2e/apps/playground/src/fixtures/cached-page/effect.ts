@@ -1,4 +1,4 @@
-import { UiSchema, type View } from "effect/ui"
+import { Component, UiSchema, type View } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { AlertDialog } from "@danielterwiel/effect-ui-sdk/alert-dialog"
 import { Dialog } from "@danielterwiel/effect-ui-sdk/dialog"
@@ -11,22 +11,24 @@ import { mountEffect } from "../../effect/mount"
 
 const PageMessage = UiSchema.TaggedEnum({
   Left: {},
+  Opened: { open: Schema.Boolean },
+  Named: { name: Schema.String },
 })
 
 const PageEvents = UiSchema.TaggedEnum({
   Left: {},
 })
 
+const PageModel = Schema.Struct({ open: Schema.Boolean, name: Schema.String })
+
 const FixtureMessage = UiSchema.TaggedEnum({
   Showed: { page: Schema.Literals(["profile", "other"]) },
 })
 
 type PageMessage = typeof PageMessage.Type
+type PageModel = typeof PageModel.Type
 type H = Html.H<PageMessage>
 
-// Two pages kept alive, as Vue's <KeepAlive> keeps them; the profile's popup
-// leaves for the other page while open. ?popup=dialog|alert-dialog|drawer|popover
-// picks it, ?container=id renders it there, ?presentation=sheet as a sheet.
 function fixture() {
   const params = new URLSearchParams(location.search)
   const container = params.has("container")
@@ -34,14 +36,24 @@ function fixture() {
     : undefined
   const popup = params.get("popup") ?? "dialog"
 
-  // The popup's title, a field to type in, a way to leave the page, and Close.
+  const opened = (event: { _tag: string; args: ReadonlyArray<unknown> }) =>
+    event._tag === "OpenChange"
+      ? PageMessage.Opened({ open: event.args[0] as boolean })
+      : undefined
+
   const fields = (
     h: H,
+    model: PageModel,
     title: View.Content<PageMessage, any>,
     close: View.Content<PageMessage, any>
   ): View.Children<PageMessage> => [
     title,
-    h.label.class("field").children("Name", h.input),
+    h.label.class("field").children(
+      "Name",
+      h.input
+        .prop("value", model.name)
+        .on("input", ({ value }) => PageMessage.Named({ name: value }))
+    ),
     h.div
       .class("actions")
       .children(
@@ -50,10 +62,11 @@ function fixture() {
       ),
   ]
 
-  const popupView = (h: H) => {
+  const popupView = (h: H, model: PageModel) => {
     if (popup === "alert-dialog") {
       return AlertDialog(h, {
-        props: { container },
+        props: { container, open: model.open },
+        onEmit: opened,
         view: (dialog) =>
           contents(h).children(
             dialog.trigger(h.button).children("Edit profile"),
@@ -67,6 +80,7 @@ function fixture() {
                   .children(
                     ...fields(
                       h,
+                      model,
                       dialog
                         .title(h.h2)
                         .class("title")
@@ -80,7 +94,8 @@ function fixture() {
     }
     if (popup === "drawer") {
       return Drawer(h, {
-        props: { container },
+        props: { container, open: model.open },
+        onEmit: opened,
         view: (drawer) => {
           const content = drawer.present("content")
             ? drawer
@@ -89,6 +104,7 @@ function fixture() {
                 .children(
                   ...fields(
                     h,
+                    model,
                     drawer.title(h.h2).class("title").children("Edit profile"),
                     drawer.close(h.button).children("Close")
                   )
@@ -108,64 +124,83 @@ function fixture() {
     }
     if (popup === "popover") {
       return Popover(h, {
-        props: { container, modal: true, ...presentationOption() },
-        view: (popover) =>
-          contents(h).children(
-            popover.trigger(h.button).children("Edit profile"),
-            popover.present("content")
-              ? popover
-                  .content(h.div)
-                  .class("popup")
-                  .children(
-                    ...fields(
-                      h,
-                      popover
-                        .title(h.h2)
-                        .class("title")
-                        .children("Edit profile"),
-                      popover.close(h.button).children("Close")
-                    )
+        props: {
+          container,
+          modal: true,
+          open: model.open,
+          ...presentationOption(),
+        },
+        onEmit: opened,
+        view: (popover) => {
+          const content = popover.present("content")
+            ? popover
+                .content(h.div)
+                .class("popup")
+                .children(
+                  ...fields(
+                    h,
+                    model,
+                    popover
+                      .title(h.h2)
+                      .class("title")
+                      .children("Edit profile"),
+                    popover.close(h.button).children("Close")
                   )
-              : null
-          ),
+                )
+            : null
+          return contents(h).children(
+            popover.trigger(h.button).children("Edit profile"),
+            content && popover.present("viewport")
+              ? popover.viewport(h.div).children(content)
+              : content
+          )
+        },
       })
     }
     return Dialog(h, {
-      props: { container, ...presentationOption() },
-      view: (dialog) =>
-        contents(h).children(
+      props: { container, open: model.open, ...presentationOption() },
+      onEmit: opened,
+      view: (dialog) => {
+        const content = dialog.present("content")
+          ? dialog
+              .content(h.div)
+              .class("dialog")
+              .children(
+                ...fields(
+                  h,
+                  model,
+                  dialog.title(h.h2).class("title").children("Edit profile"),
+                  dialog.close(h.button).children("Close")
+                )
+              )
+          : null
+        return contents(h).children(
           dialog.trigger(h.button).children("Edit profile"),
           dialog.present("backdrop")
             ? dialog.backdrop(h.div).class("dialog-backdrop")
             : null,
-          dialog.present("content")
-            ? dialog
-                .content(h.div)
-                .class("dialog")
-                .children(
-                  ...fields(
-                    h,
-                    dialog.title(h.h2).class("title").children("Edit profile"),
-                    dialog.close(h.button).children("Close")
-                  )
-                )
-            : null
-        ),
+          content && dialog.present("viewport")
+            ? dialog.viewport(h.div).children(content)
+            : content
+        )
+      },
     })
   }
 
   const ProfilePage = Html.component({
     name: "ProfilePage",
-    model: Schema.Null,
+    model: PageModel,
     message: PageMessage,
     events: PageEvents,
   }).make({
-    init: () => null,
+    init: () => ({ open: false, name: "" }),
     update: ($, message) =>
       PageMessage.match(message, {
         Left: () => $.emit(PageEvents.Left()),
+        Opened: ({ open }) => $.evolve({ open }),
+        Named: ({ name }) => $.evolve({ name }),
       }),
-    view: (h) => h.section.children(popupView(h)),
+    view: (h, model) => h.section.children(popupView(h, model)),
   })
 
   const OtherPage = Html.component({
@@ -178,6 +213,8 @@ function fixture() {
     update: ($, message) =>
       PageMessage.match(message, {
         Left: () => $.emit(PageEvents.Left()),
+        Opened: () => $.model,
+        Named: () => $.model,
       }),
     view: (h) =>
       h.section.children(
@@ -191,25 +228,25 @@ function fixture() {
     name: "Fixture",
     model: Schema.Literals(["profile", "other"]),
     message: FixtureMessage,
+    children: () => ({
+      profile: Component.child(ProfilePage, {
+        onEmit: { Left: () => FixtureMessage.Showed({ page: "other" }) },
+      }),
+      other: Component.child(OtherPage, {
+        onEmit: { Left: () => FixtureMessage.Showed({ page: "profile" }) },
+      }),
+    }),
   }).make({
     init: () => "profile" as const,
     update: ($, message) =>
       FixtureMessage.match(message, { Showed: ({ page }) => page }),
     view: (h, page) =>
-      h.div.class("fixture").children(
-        h.button("Before"),
-        h.keepAlive((s) =>
-          page === "profile"
-            ? ProfilePage(s, {
-                key: "profile",
-                onEmit: () => FixtureMessage.Showed({ page: "other" }),
-              })
-            : OtherPage(s, {
-                key: "other",
-                onEmit: () => FixtureMessage.Showed({ page: "profile" }),
-              })
-        )
-      ),
+      h.div
+        .class("fixture")
+        .children(
+          h.button("Before"),
+          page === "profile" ? h.children.profile() : h.children.other()
+        ),
   })
 }
 

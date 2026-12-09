@@ -1,4 +1,4 @@
-import { i as createParts, r as createConnected, t as contents } from "./chunks/create-parts-DtVrLPSA.js";
+import { i as createParts, r as createConnected, t as contents } from "./chunks/create-parts-DSoJWbBW.js";
 import "./primitive.js";
 import { Accordion, createAccordionController } from "./accordion.js";
 import { Collapsible, createCollapsibleController } from "./collapsible.js";

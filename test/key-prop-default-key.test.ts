@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
+import "./base/setup"
 import { definePrimitive } from "@ui-sdk/core"
 import { Html } from "effect/ui/html"
 import { Effect, Schema } from "effect"
 import { expect, it } from "vitest"
-import { createParts } from "../../src/create-parts"
-import { mounted } from "./helpers"
+import { createParts } from "../src/create-parts"
+import { mounted } from "./base/helpers"
 
 const list = definePrimitive({
   name: "list",

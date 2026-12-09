@@ -1,10 +1,12 @@
+// @vitest-environment happy-dom
+import "./base/setup"
 import { Html } from "effect/ui/html"
 import { Effect, Schema } from "effect"
 import { beforeAll, expect, test } from "vitest"
-import { ColorPicker } from "../../src/color-picker"
-import { Popover } from "../../src/popover"
-import { contents } from "../../src/primitive"
-import { mounted, tick } from "./helpers"
+import { ColorPicker } from "../src/color-picker"
+import { Popover } from "../src/popover"
+import { contents } from "../src/primitive"
+import { mounted, tick } from "./base/helpers"
 
 beforeAll(() => {
   HTMLElement.prototype.showPopover ??= function () {}

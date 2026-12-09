@@ -1,13 +1,15 @@
+// @vitest-environment happy-dom
+import "./base/setup"
 // A dialog's Close action and a toast's buttons hear how they were pressed,
 // like Button's action, for the changes they make after an `await`.
 import { Html } from "effect/ui/html"
 import { Effect, Schema } from "effect"
 import { expect, test } from "vitest"
-import { Dialog, type DialogCloseActionDetails } from "../../src/dialog"
-import { withSource } from "../../src/observe"
-import { contents } from "../../src/primitive"
-import { createToaster, ToastRegion } from "../../src/toast"
-import { mounted, tick } from "./helpers"
+import { Dialog, type DialogCloseActionDetails } from "../src/dialog"
+import { withSource } from "../src/observe"
+import { contents } from "../src/primitive"
+import { createToaster, ToastRegion } from "../src/toast"
+import { mounted, tick } from "./base/helpers"
 
 // happy-dom has no ResizeObserver, which a toast measures itself with.
 globalThis.ResizeObserver ??= class {
@@ -92,7 +94,9 @@ test("a toast's action and cancel buttons hear how they were pressed", () => {
                         .close(h.button, {
                           id: `${toast.id}-close`,
                           toast: toast.id,
-                          action: toast.cancel.onCancel,
+                          ...(toast.cancel.onCancel
+                            ? { action: toast.cancel.onCancel }
+                            : {}),
                         })
                         .children(String(toast.cancel.label))
                     : null

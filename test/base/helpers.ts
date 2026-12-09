@@ -1,6 +1,6 @@
 import type { Component } from "effect/ui"
 import { BrowserHost, HtmlServer } from "effect/ui/html"
-import { Effect } from "effect"
+import { Effect, type Scope } from "effect"
 
 // Lets Effect UI's scheduler and core's queued work settle.
 const tick = Effect.promise(
@@ -22,7 +22,11 @@ const mounted = <A>(
     Effect.scoped(
       Effect.gen(function* () {
         const app = yield* container
-        yield* BrowserHost.mountEffect(component as never, {}, app)
+        yield* BrowserHost.mountEffect(
+          component as never,
+          {},
+          app
+        ) as Effect.Effect<unknown, never, Scope.Scope>
         yield* tick
         return yield* test(app)
       })

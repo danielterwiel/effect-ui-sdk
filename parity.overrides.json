@@ -4,6 +4,41 @@
       "kind": "adapted",
       "file": "upstream/exports.test.ts",
       "reason": "This package has a root entry and one export map that points into dist, so the test maps the root key to index, checks both files of each entry and compares the keys with the export map of @ui-sdk/react instead of with publishConfig."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/author-attributes-ssr.test.tsx",
+      "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and renderToString becomes HtmlServer.renderToHtml. The markup it asserts is the original's."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/calendar-ssr.test.tsx",
+      "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and renderToString becomes HtmlServer.renderToHtml. The markup it asserts is the original's."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/file-input-ssr.test.tsx",
+      "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and renderToString becomes HtmlServer.renderToHtml. The markup it asserts is the original's."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/close-actions.test.tsx",
+      "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/color-picker-presets-popover.test.tsx",
+      "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/key-prop-default-key.test.tsx",
+      "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/rename-focused-option.test.tsx",
+      "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's."
     }
   ]
 }

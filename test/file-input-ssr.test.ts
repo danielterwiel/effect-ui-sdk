@@ -1,11 +1,12 @@
+// @vitest-environment node
 import type { View } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { fileKey } from "@ui-sdk/core/renderer"
 import { Schema } from "effect"
 import { describe, expect, test } from "vitest"
-import { Field } from "../../src/field"
-import { FileInput } from "../../src/file-input"
-import { renderToString } from "./helpers"
+import { Field } from "../src/field"
+import { FileInput } from "../src/file-input"
+import { renderToString } from "./base/helpers"
 
 const example = (view: (h: Html.H<never>) => View.Content<never, any>) =>
   Html.component({

@@ -1,4 +1,4 @@
-import type { Component } from "effect/ui"
+import type { Component, Renderer } from "effect/ui"
 import { BrowserHost } from "effect/ui/html"
 import { Effect, Scope } from "effect"
 
@@ -33,22 +33,34 @@ let mounts = 0
  * mounts several roots, like a kitchen sink's cards, keys each one after the
  * first, so their ids stay apart.
  */
-async function mountEffect(component: Component.Any, root: HTMLElement) {
+function mountRoot<Model, Msg>(
+  component: Component.Any,
+  root: HTMLElement
+): Renderer.Root<Model, Msg> {
   const scope = Effect.runSync(Scope.make())
   // Mounting runs synchronously, as a custom element's does, so it never
   // waits on the default scheduler's timer.
-  Effect.runSync(
+  return Effect.runSync(
     // A fixture's root needs no services but the browser host's.
     (
       BrowserHost.mountEffect(component as never, {}, root, {
         key: mounts++ ? `root-${mounts}` : undefined,
-      }) as Effect.Effect<unknown, never, Scope.Scope>
+      }) as Effect.Effect<Renderer.Root<Model, Msg>, never, Scope.Scope>
     ).pipe(Scope.provide(scope))
   )
+}
+
+async function mountEffect(component: Component.Any, root: HTMLElement) {
+  mountRoot(component, root)
+  await settled()
+}
+
+/** Waits for the mount fibers of the roots mounted so far. */
+async function settled() {
   // A mount fiber can start others, each a task later.
   for (let i = 0; i < 3; i++) {
     await task()
   }
 }
 
-export { mountEffect }
+export { mountEffect, mountRoot, settled }

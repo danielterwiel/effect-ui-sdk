@@ -1,9 +1,10 @@
+// @vitest-environment node
 import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { describe, expect, test } from "vitest"
-import { Calendar, type CalendarOptions } from "../../src/calendar"
-import type { PartsOf } from "../../src/primitive"
-import { renderToString } from "./helpers"
+import { Calendar, type CalendarOptions } from "../src/calendar"
+import type { PartsOf } from "../src/primitive"
+import { renderToString } from "./base/helpers"
 
 type H = Html.H<never>
 
