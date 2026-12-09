@@ -58,11 +58,10 @@ interface SideResult {
 const notListedBecause: ReadonlyArray<readonly [RegExp, string]> = [
   [
     /\.kitchen-sink\.spec\.ts$/,
-    "No kitchen-sink page for this adapter. Upstream runs the kitchen sinks for React, Vue and web components only; the pages that exist here are named in `e2e/tests/playwright.config.ts`. Not done yet."
+    "No kitchen-sink page for this adapter. Upstream runs the kitchen sinks for React, Vue and web components only; the pages that exist here are named in `e2e/tests/playwright.config.ts`."
   ],
   [/^(menu\.|web-menu\.)/, "The `data` run has no menu fixture for this adapter."],
   [/^agent\.security\./, "No `agent-reach` fixture for this adapter."],
-  [/^(combobox|command)\.virtual\./, "No virtual-list fixture for this adapter. Not done yet."],
   [/^react-transitions\./, "Tests React's `useTransition`, which has no counterpart."]
 ]
 
