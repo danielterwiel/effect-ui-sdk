@@ -1,0 +1,7 @@
+{
+  "ports": {
+    "oracle": 4610,
+    "screens": 4611,
+    "bench": 4612
+  }
+}

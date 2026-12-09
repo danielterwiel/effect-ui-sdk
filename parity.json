@@ -1,0 +1,395 @@
+{
+  "upstreamDir": "upstream",
+  "portDir": "test",
+  "overridesFile": "parity.overrides.json",
+  "knownFailingFile": "known-failing.json",
+  "totals": {
+    "upstreamFiles": 1,
+    "upstreamTests": 2,
+    "ported": 0,
+    "adapted": 2,
+    "notApplicable": 0,
+    "notExposed": 0,
+    "missing": 0,
+    "knownFailing": 0,
+    "knownFailingEntries": 0,
+    "knownFailingOutsideOriginals": 0,
+    "skippedUpstream": 0,
+    "fewerExpectsWithReason": 0,
+    "extraPortTests": 265,
+    "pairedUpstreamLines": 51,
+    "pairedUnchangedLines": 41,
+    "problems": 0
+  },
+  "problems": [],
+  "files": [
+    {
+      "file": "upstream/exports.test.ts",
+      "portFile": "test/exports.test.ts",
+      "tests": [
+        {
+          "describes": [
+            "package exports"
+          ],
+          "title": "every module is exported or used by another module",
+          "occurrence": 0,
+          "upstreamLine": 27,
+          "portLine": 34,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "This package has a root entry and one export map that points into dist, so the test maps the root key to index, checks both files of each entry and compares the keys with the export map of @ui-sdk/react instead of with publishConfig.",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "package exports"
+          ],
+          "title": "every export points at a module, and the published map lists the same ones",
+          "occurrence": 0,
+          "upstreamLine": 41,
+          "portLine": 46,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "adapted",
+          "reason": "This package has a root entry and one export map that points into dist, so the test maps the root key to index, checks both files of each entry and compares the keys with the export map of @ui-sdk/react instead of with publishConfig.",
+          "concept": null,
+          "api": null,
+          "bodyChanged": true,
+          "upstreamExpects": 2,
+          "portExpects": 5,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 0,
+        "adapted": 2,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 51,
+      "unchangedLines": 41,
+      "outsideChanged": true
+    }
+  ],
+  "supportFiles": [],
+  "portOnlyFiles": [
+    {
+      "file": "test/base/agent-off-page-order.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/async-options-ssr.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/async-options.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/attrs.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/base/author-attributes-ssr.test.ts",
+      "tests": 3
+    },
+    {
+      "file": "test/base/author-ids-ssr.test.ts",
+      "tests": 6
+    },
+    {
+      "file": "test/base/author-ids.test.ts",
+      "tests": 4
+    },
+    {
+      "file": "test/base/autocomplete-ssr.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/button.test.ts",
+      "tests": 4
+    },
+    {
+      "file": "test/base/calendar-ssr.test.ts",
+      "tests": 3
+    },
+    {
+      "file": "test/base/calendar.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/base/checkbox-group-options.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/base/close-actions.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/base/close-by-prop.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/collapsible.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/color-picker-presets-popover.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/base/combobox-ssr.test.ts",
+      "tests": 4
+    },
+    {
+      "file": "test/base/command-ssr.test.ts",
+      "tests": 3
+    },
+    {
+      "file": "test/base/components-ssr.test.ts",
+      "tests": 20
+    },
+    {
+      "file": "test/base/composites-ssr.test.ts",
+      "tests": 15
+    },
+    {
+      "file": "test/base/controlled-dialog.test.ts",
+      "tests": 3
+    },
+    {
+      "file": "test/base/controlled-text.test.ts",
+      "tests": 7
+    },
+    {
+      "file": "test/base/data-lists.test.ts",
+      "tests": 9
+    },
+    {
+      "file": "test/base/date-input-ssr.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/base/date-input.test.ts",
+      "tests": 4
+    },
+    {
+      "file": "test/base/default-value-in-field.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/dialog-ssr.test.ts",
+      "tests": 5
+    },
+    {
+      "file": "test/base/disabled-container-and-urls.test.ts",
+      "tests": 3
+    },
+    {
+      "file": "test/base/display-ssr.test.ts",
+      "tests": 4
+    },
+    {
+      "file": "test/base/drawer-ssr.test.ts",
+      "tests": 7
+    },
+    {
+      "file": "test/base/events.test.ts",
+      "tests": 3
+    },
+    {
+      "file": "test/base/expert-review.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/fanout.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/base/field-description-ids.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/base/field-missing-parts-ssr.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/base/file-input-ssr.test.ts",
+      "tests": 5
+    },
+    {
+      "file": "test/base/file-input.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/base/group-read.test.ts",
+      "tests": 4
+    },
+    {
+      "file": "test/base/helpers.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/hover-card-ssr.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/base/in-place-arrays.test.ts",
+      "tests": 4
+    },
+    {
+      "file": "test/base/key-prop-default-key.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/menu-checkbox-indicator.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/menu-context-platform.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/menu-ssr.test.ts",
+      "tests": 4
+    },
+    {
+      "file": "test/base/menu-unnamed-radio.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/menubar-ssr.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/outside-trigger.test.ts",
+      "tests": 10
+    },
+    {
+      "file": "test/base/overlays.test.ts",
+      "tests": 4
+    },
+    {
+      "file": "test/base/own-content-ssr.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/pagination.test.ts",
+      "tests": 4
+    },
+    {
+      "file": "test/base/parts.test.ts",
+      "tests": 6
+    },
+    {
+      "file": "test/base/popover.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/base/presence-reruns.test.ts",
+      "tests": 3
+    },
+    {
+      "file": "test/base/prompt-input-ssr.test.ts",
+      "tests": 4
+    },
+    {
+      "file": "test/base/rebind-in-place.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/rename-focused-option.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/render-disabled-button.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/replaced-objects.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/base/select-value-ssr.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/base/select-value.test.ts",
+      "tests": 8
+    },
+    {
+      "file": "test/base/shadow-click-guard.test.ts",
+      "tests": 5
+    },
+    {
+      "file": "test/base/shared-element-slot.test.ts",
+      "tests": 3
+    },
+    {
+      "file": "test/base/sheet-viewport.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/slider-ssr.test.ts",
+      "tests": 4
+    },
+    {
+      "file": "test/base/slot-state.test.ts",
+      "tests": 4
+    },
+    {
+      "file": "test/base/tabs-ssr.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/tabs.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/text-inputs-ssr.test.ts",
+      "tests": 18
+    },
+    {
+      "file": "test/base/toast-ssr.test.ts",
+      "tests": 3
+    },
+    {
+      "file": "test/base/toggle-ssr.test.ts",
+      "tests": 3
+    },
+    {
+      "file": "test/base/token-input.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/base/tooltip-ssr.test.ts",
+      "tests": 4
+    },
+    {
+      "file": "test/base/tree.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/base/virtualizer-find.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/base/with-features.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/readme.example.test.ts",
+      "tests": 2
+    }
+  ],
+  "knownFailingOutsideOriginals": []
+}

@@ -1,0 +1,22 @@
+declare const Autocomplete: import("./create-parts.js").PartsComponentWith<import("@ui-sdk/core/autocomplete").AutocompletePrimitive, {
+    readonly label: "label";
+    readonly input: "input";
+    readonly trigger: "button";
+    readonly clear: "button";
+    readonly content: "div";
+    readonly viewport: "div";
+    readonly header: "div";
+    readonly list: "div";
+    readonly item: "div";
+    readonly "item-text": "span";
+    readonly "item-icon": "span";
+    readonly group: "div";
+    readonly "group-label": "div";
+    readonly separator: "div";
+    readonly empty: "div";
+    readonly status: "div";
+    readonly arrow: "div";
+}, {}>;
+export { createAutocompleteController } from "@ui-sdk/core/autocomplete";
+export type { AutocompleteApi, AutocompleteArrowState, AutocompleteChangeOptions, AutocompleteClearProps, AutocompleteClearState, AutocompleteContentProps, AutocompleteContentState, AutocompleteController, AutocompleteDismissReason, AutocompleteEmptyState, AutocompleteInputState, AutocompleteItemIconProps, AutocompleteItemIconState, AutocompleteItemProps, AutocompleteItemState, AutocompleteItemTextState, AutocompleteOpenChangeReason, AutocompleteOptions, AutocompletePrimitive, AutocompleteStatusState, AutocompleteSubmitDetails, AutocompleteTriggerState, AutocompleteValueChangeDetails, AutocompleteValueChangeReason, ListAnnouncement, ListData, ListFilter, ListGroup, ListHighlightDetails, ListItem, ListSeparator, MatchSegment, SearchFilter, } from "@ui-sdk/core/autocomplete";
+export { Autocomplete };

@@ -1,0 +1,24 @@
+declare const DatePicker: import("./create-parts.js").PartsComponentWith<import("@ui-sdk/core/date-picker").DatePickerPrimitive, {
+    readonly root: "div";
+    readonly input: "input";
+    readonly "hidden-input": "input";
+    readonly trigger: "button";
+    readonly content: "div";
+    readonly viewport: "div";
+    readonly hint: "span";
+    readonly clear: "button";
+    readonly preset: "button";
+    readonly heading: "h2";
+    readonly previous: "button";
+    readonly next: "button";
+    readonly "month-select": "select";
+    readonly "year-select": "select";
+    readonly grid: "table";
+    readonly weekdays: "thead";
+    readonly weekday: "th";
+    readonly week: "tbody";
+    readonly day: "td";
+}, {}>;
+export { createDatePickerController } from "@ui-sdk/core/date-picker";
+export type { CalendarDayState, CalendarGridCell, CalendarGridState, CalendarHeadingState, CalendarSelectOption, CalendarSelectState, CalendarStepState, CalendarWeekdayState, DateMatcher, DateMatchers, DatePickerApi, DatePickerChangeOptions, DatePickerClearState, DatePickerContentProps, DatePickerContentState, DatePickerController, DatePickerDismissReason, DatePickerHintState, DatePickerInputProps, DatePickerInputState, DatePickerMode, DatePickerMonthChangeReason, DatePickerOpenChangeReason, DatePickerOptions, DatePickerPresetProps, DatePickerPresetState, DatePickerPrimitive, DatePickerState, DatePickerTriggerState, DatePickerValue, DatePickerValueChangeReason, ISOMonth, } from "@ui-sdk/core/date-picker";
+export { DatePicker };

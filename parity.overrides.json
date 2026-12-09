@@ -1,0 +1,9 @@
+{
+  "overrides": [
+    {
+      "kind": "adapted",
+      "file": "upstream/exports.test.ts",
+      "reason": "This package has a root entry and one export map that points into dist, so the test maps the root key to index, checks both files of each entry and compares the keys with the export map of @ui-sdk/react instead of with publishConfig."
+    }
+  ]
+}
