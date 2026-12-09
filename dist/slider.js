@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-DSoJWbBW.js";
+import { i as createParts } from "./chunks/create-parts-j0wLUCyp.js";
 import { createSliderController, slider } from "@ui-sdk/core/slider";
 // src/slider.ts
 var Slider = /* @__PURE__ */ createParts(slider, {

@@ -1,4 +1,4 @@
-import { i as createParts, r as createConnected } from "./chunks/create-parts-DSoJWbBW.js";
+import { i as createParts, r as createConnected } from "./chunks/create-parts-j0wLUCyp.js";
 import { createDrawerController, drawer, sheetPhysics } from "@ui-sdk/core/drawer";
 // src/drawer.ts
 var Drawer = /* @__PURE__ */ createParts(drawer, {

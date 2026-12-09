@@ -7,6 +7,13 @@ const frameworks = ["effect", "effect-data", "effect-ssr", "react", "react-data"
 
 const built = process.env.PLAYGROUND_BUILD !== "0"
 
+const effectKitchenSinks = ["avatar", "collapsible", "dialog", "popover", "progress", "scroll-area"]
+
+const skipped = (framework: string) =>
+  specsThatSkip(framework).filter(
+    (file) => !(framework === "effect" && effectKitchenSinks.some((name) => file.endsWith(`${name}.kitchen-sink.spec.ts`)))
+  )
+
 const sheetSpecs = ["menu", "popover", "dialog", "select", "combobox", "autocomplete"].map(
   (component) => `**/${component}.spec.ts`
 )
@@ -53,7 +60,7 @@ export default defineConfig<{ playground: boolean }>({
     ...frameworks.map((framework) => ({
       name: framework,
       use: { browserName: "chromium" as const, framework },
-      testIgnore: [...specsThatSkip(framework), ...(framework.includes("-") ? [agentRules] : [])]
+      testIgnore: [...skipped(framework), ...(framework.includes("-") ? [agentRules] : [])]
     })),
     ...["effect", "react"].map((framework) => ({
       name: `${framework}-portal`,

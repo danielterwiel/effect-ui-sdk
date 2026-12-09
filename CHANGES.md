@@ -44,3 +44,10 @@ Later changes to the Effect fixtures and the playground, by file:
 | `e2e/apps/playground/src/fixtures/cached-page/effect.ts` | Rewritten: the base called `h.keepAlive`, which `effect` 4.2.1 does not have. The two pages are bound children (`Component.child`), and the profile page keeps the popup's open state and the field's text in its Model. |
 | `e2e/apps/playground/src/fixtures/{avatar,collapsible,dialog,popover,progress,scroll-area}-kitchen-sink/effect.ts` | New files, written here from the React fixture of the same folder. |
 | `e2e/tsconfig.json` | New file: typechecks the Effect fixtures. |
+
+Changes to upstream's conformance specs (every other spec file is byte-identical to upstream's):
+
+| File | Change |
+| --- | --- |
+| `e2e/tests/specs/{avatar,collapsible,dialog,popover,progress,scroll-area}.kitchen-sink.spec.ts` | The list of adapters the test runs for (`["react", "vue", "web"]`) also names `"effect"`. Upstream skips every other adapter there; these six pages have an Effect fixture. |
+| `e2e/tests/playwright.config.ts` | Written here. It runs the suite for the Effect and the React adapter only, and runs the six kitchen-sink specs above for the Effect adapter. |

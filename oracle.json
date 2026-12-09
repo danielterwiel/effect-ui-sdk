@@ -1,0 +1,236 @@
+{
+  "chromium": "156.0.8078.4",
+  "options": {
+    "includeClass": false,
+    "includeStyle": false,
+    "generatedIds": [
+      ":r[0-9a-z]+:",
+      "«r[0-9a-z]+»",
+      "_r_[0-9a-z]+_",
+      "ui-sdk-_[0-9a-zA-Z_]+_-"
+    ]
+  },
+  "ignore": [],
+  "builtInIgnore": [
+    {
+      "kind": "element",
+      "selector": "head, script, style, link, template, noscript",
+      "reason": "not rendered content"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "collapsible opens and closes",
+      "subject": "collapsible",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "collapsible by keyboard",
+      "subject": "collapsible",
+      "clock": "real",
+      "steps": 3,
+      "stepsCompared": 3,
+      "mismatch": null
+    },
+    {
+      "name": "dialog opens, takes text and closes with its button",
+      "subject": "dialog",
+      "clock": "real",
+      "steps": 3,
+      "stepsCompared": 3,
+      "mismatch": null
+    },
+    {
+      "name": "dialog closes with Escape and gives focus back",
+      "subject": "dialog",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "dialog keeps Tab inside",
+      "subject": "dialog",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "popover opens and closes with its button",
+      "subject": "popover",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "popover closes with Escape and on its trigger",
+      "subject": "popover",
+      "clock": "real",
+      "steps": 4,
+      "stepsCompared": 4,
+      "mismatch": null
+    },
+    {
+      "name": "popover by keyboard",
+      "subject": "popover",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "tabs by pointer, with a disabled tab",
+      "subject": "tabs",
+      "clock": "real",
+      "steps": 4,
+      "stepsCompared": 4,
+      "mismatch": null
+    },
+    {
+      "name": "tabs by arrow keys, Home and End",
+      "subject": "tabs",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "accordion by pointer, with a disabled item",
+      "subject": "accordion",
+      "clock": "real",
+      "steps": 4,
+      "stepsCompared": 4,
+      "mismatch": null
+    },
+    {
+      "name": "accordion by keyboard",
+      "subject": "accordion",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "progress shows its value",
+      "subject": "progress",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "toggle group by pointer, with a disabled toggle",
+      "subject": "toggles",
+      "clock": "real",
+      "steps": 4,
+      "stepsCompared": 4,
+      "mismatch": null
+    },
+    {
+      "name": "toggle group by keyboard",
+      "subject": "toggles",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    }
+  ],
+  "generated": [
+    {
+      "name": "collapsible, random clicks and keys",
+      "subject": "collapsible",
+      "clock": "real",
+      "seed": 20261208,
+      "path": null,
+      "sequencesRequested": 10,
+      "sequencesRun": 10,
+      "longestSequence": 8,
+      "stepsCompared": 46,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
+    },
+    {
+      "name": "dialog, random clicks and keys",
+      "subject": "dialog",
+      "clock": "real",
+      "seed": 20261208,
+      "path": null,
+      "sequencesRequested": 10,
+      "sequencesRun": 10,
+      "longestSequence": 8,
+      "stepsCompared": 46,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
+    },
+    {
+      "name": "popover, random clicks and keys",
+      "subject": "popover",
+      "clock": "real",
+      "seed": 20261208,
+      "path": null,
+      "sequencesRequested": 10,
+      "sequencesRun": 10,
+      "longestSequence": 8,
+      "stepsCompared": 46,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
+    },
+    {
+      "name": "tabs, random clicks and keys",
+      "subject": "tabs",
+      "clock": "real",
+      "seed": 20261208,
+      "path": null,
+      "sequencesRequested": 10,
+      "sequencesRun": 10,
+      "longestSequence": 8,
+      "stepsCompared": 46,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
+    },
+    {
+      "name": "accordion, random clicks and keys",
+      "subject": "accordion",
+      "clock": "real",
+      "seed": 20261208,
+      "path": null,
+      "sequencesRequested": 10,
+      "sequencesRun": 10,
+      "longestSequence": 8,
+      "stepsCompared": 46,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
+    },
+    {
+      "name": "toggle group, random clicks and keys",
+      "subject": "toggles",
+      "clock": "real",
+      "seed": 20261208,
+      "path": null,
+      "sequencesRequested": 10,
+      "sequencesRun": 10,
+      "longestSequence": 8,
+      "stepsCompared": 46,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
+    }
+  ],
+  "problems": [],
+  "totals": {
+    "handWritten": 15,
+    "generatedSequences": 60,
+    "stepsCompared": 337,
+    "mismatches": 0
+  }
+}

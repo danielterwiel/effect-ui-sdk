@@ -151,14 +151,22 @@ function relayFrom(el: Element, home: Element) {
   }
 }
 
+function shownInPlace(home: HTMLElement) {
+  home.hidden = false
+  home.style.display = "contents"
+  return () => {
+    home.hidden = true
+    home.style.display = ""
+  }
+}
+
 function placeIn(el: Element, target: PopupTarget) {
   const home = el.parentElement
-  if (
-    !home?.hasAttribute(homeAttr) ||
-    target.contains(el) ||
-    home.parentElement?.closest(`[${homeAttr}]`)
-  ) {
+  if (!home?.hasAttribute(homeAttr)) {
     return undefined
+  }
+  if (target.contains(el) || home.parentElement?.closest(`[${homeAttr}]`)) {
+    return shownInPlace(home)
   }
   target.append(el)
   const unrelay = relayFrom(el, home)

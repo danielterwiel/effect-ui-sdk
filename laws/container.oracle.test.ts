@@ -333,7 +333,7 @@ oracleProperty<Nested, NestedSeen>({
   id: "container.nested",
   law: {
     statement:
-      "For every dialog in a container that holds a second dialog, and every sequence of clicks: the inner dialog's content is a child of its own container when it names another one, and stays inside the outer dialog's content when it names the same container or none; wherever it is, a click on an element with a handler in the view runs that handler once and no other, and a click that no element of the dialogs handles runs the nearest handler around the outer dialog once.",
+      "For every dialog in a container that holds a second dialog, and every sequence of clicks: the inner dialog's content is a child of its own container when it names another one, and stays inside the outer dialog's content, and is shown there, when it names the same container or none; wherever it is, a click on an element with a handler in the view runs that handler once and no other, and a click that no element of the dialogs handles runs the nearest handler around the outer dialog once.",
     authority:
       "React, whose events bubble from a portal inside a portal through the component tree. Where the inner content is when it names the outer dialog's container differs from @ui-sdk/react, which makes it a child of that container (see the README's known differences).",
     limits: "Two levels, both dialogs open, clicks only, jsdom."
@@ -366,7 +366,7 @@ oracleProperty<Nested, NestedSeen>({
   model: (plan) => {
     const counts = { inner: 0, outer: 0, around: 0 }
     return {
-      inner: plan.innerContainer === "its own" ? "a child of its own container" : "inside the outer content, in the outer container",
+      inner: plan.innerContainer === "its own" ? "a child of its own container" : "inside the outer content, in the outer container, shown",
       counts: plan.clicks.map((click) => {
         counts[click === "handled in the inner dialog" ? "inner" : click === "handled in the outer dialog" ? "outer" : "around"]++
         return `inner ${counts.inner}, outer ${counts.outer}, around ${counts.around}`
@@ -382,7 +382,7 @@ oracleProperty<Nested, NestedSeen>({
         innerContent?.parentElement === own
           ? "a child of its own container"
           : innerContent && outerContent?.contains(innerContent)
-            ? "inside the outer content, in the outer container"
+            ? `inside the outer content, in the outer container, ${innerContent.closest("[hidden]") ? "hidden" : "shown"}`
             : `elsewhere: ${innerContent?.parentElement?.localName ?? "not in the page"}`
       const counts: Array<string> = []
       for (const click of plan.clicks) {

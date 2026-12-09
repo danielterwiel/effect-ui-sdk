@@ -133,9 +133,18 @@ function relayFrom(el, home) {
 		for (const name of relayNames) el.removeEventListener(name, forward, true);
 	};
 }
+function shownInPlace(home) {
+	home.hidden = false;
+	home.style.display = "contents";
+	return () => {
+		home.hidden = true;
+		home.style.display = "";
+	};
+}
 function placeIn(el, target) {
 	const home = el.parentElement;
-	if (!home?.hasAttribute("data-ui-sdk-home") || target.contains(el) || home.parentElement?.closest(`[data-ui-sdk-home]`)) return;
+	if (!home?.hasAttribute("data-ui-sdk-home")) return;
+	if (target.contains(el) || home.parentElement?.closest(`[data-ui-sdk-home]`)) return shownInPlace(home);
 	target.append(el);
 	const unrelay = relayFrom(el, home);
 	return () => {

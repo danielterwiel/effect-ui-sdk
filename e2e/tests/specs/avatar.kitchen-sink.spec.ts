@@ -9,7 +9,7 @@ test("every avatar kitchen sink variant renders and settles", async ({
   framework,
 }) => {
   test.skip(
-    !["react", "vue", "web"].includes(framework),
+    !["react", "vue", "web", "effect"].includes(framework),
     "Composition frameworks only."
   )
   test.setTimeout(120_000)
