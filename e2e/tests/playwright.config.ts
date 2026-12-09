@@ -22,7 +22,7 @@ const effectKitchenSinks = [
 
 const skipped = (framework: string) =>
   specsThatSkip(framework).filter(
-    (file) => !(framework === "effect" && effectKitchenSinks.some((name) => file.endsWith(`${name}.kitchen-sink.spec.ts`)))
+    (file) => !(framework === "effect" && effectKitchenSinks.some((name) => file === `${name}.kitchen-sink.spec.ts`))
   )
 
 const sheetSpecs = ["menu", "popover", "dialog", "select", "combobox", "autocomplete"].map(

@@ -225,7 +225,7 @@ const report = (): number => {
   const markdown = [
     "# Conformance",
     "",
-    "The cross-adapter conformance suite of the UI SDK (`e2e/tests/specs`, unchanged from upstream), run in Chromium",
+    "The cross-adapter conformance suite of the UI SDK (`e2e/tests/specs`, upstream's but for the lines `CHANGES.md` lists), run in Chromium",
     "against this adapter and against `@ui-sdk/react` from one playground build on one machine.",
     "",
     `Command: ${code("bun run conformance")}`,
