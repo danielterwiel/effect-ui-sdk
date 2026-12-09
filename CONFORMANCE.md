@@ -7,12 +7,12 @@ Command: `bun run conformance`
 
 | run | Effect listed | passed | failed | skipped | React listed | passed | failed | skipped |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| browser | 3042 | 2884 | 9 | 149 | 3100 | 2979 | 4 | 117 |
+| browser | 3042 | 2883 | 10 | 149 | 3100 | 2979 | 4 | 117 |
 | data | 572 | 476 | 0 | 96 | 669 | 576 | 1 | 92 |
 | ssr | 2816 | 2633 | 8 | 175 | 2816 | 2638 | 5 | 173 |
 | portal | 1336 | 1272 | 3 | 61 | 1342 | 1293 | 2 | 47 |
 | sheet | 296 | 250 | 0 | 46 | 296 | 247 | 1 | 48 |
-| all | 8062 | 7515 | 20 | 527 | 8223 | 7733 | 13 | 477 |
+| all | 8062 | 7514 | 21 | 527 | 8223 | 7733 | 13 | 477 |
 
 `browser` mounts each fixture in the page, `data` renders it from a list of items, `ssr` hydrates server markup,
 `portal` renders every popup into a container, `sheet` presents popups as sheets. A skipped test is one the suite
@@ -26,6 +26,7 @@ itself skips for that adapter or browser.
 - `effect` `dialog.enhancements.spec.ts:112`: focus that always lands somewhere useful › closing after the trigger is gone skips past a later positive tabindex
 - `effect-ssr` `dialog.enhancements.spec.ts:112`: focus that always lands somewhere useful › closing after the trigger is gone skips past a later positive tabindex
 - `effect-portal` `dialog.enhancements.spec.ts:112`: focus that always lands somewhere useful › closing after the trigger is gone skips past a later positive tabindex
+- `effect` `dialog.patterns.spec.ts:304`: overlays from other code › wrapped in a persistent top-layer element, they stay on top and usable
 - `effect-portal` `dialog.patterns.spec.ts:304`: overlays from other code › wrapped in a persistent top-layer element, they stay on top and usable
 - `effect-portal` `menu.spec.ts:135`: trigger › a click on a trigger in a shadow root opens the menu, and it stays open
 - `effect` `rows.counts.spec.ts:13`: work to mount many closed popups › closed rows grow only with their select's options (n=10)

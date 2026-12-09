@@ -1,5 +1,5 @@
 {
-  "run": "c021d00232ae",
+  "run": "37b8944dc75a",
   "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 0 authored mutants, seed 1, pool threads",
   "seed": 1,
   "sources": [
@@ -14,12 +14,12 @@
       "skipped": 0
     }
   ],
-  "total": 94,
-  "killed": 51,
+  "total": 109,
+  "killed": 52,
   "outcomes": {
-    "killed": 51,
-    "survived": 37,
-    "unreached": 5,
+    "killed": 52,
+    "survived": 40,
+    "unreached": 16,
     "timeout": 1
   },
   "gaps": [
@@ -354,9 +354,108 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M57",
+      "id": "portal.ts:M56",
       "source": "src/portal.ts",
       "line": 157,
+      "function": "besideItsPlace",
+      "operator": "delete-call",
+      "original": "home.after(el)",
+      "replacement": ";",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M57",
+      "source": "src/portal.ts",
+      "line": 158,
+      "function": "besideItsPlace",
+      "operator": "return-undefined",
+      "original": "() => {\n    if (el.parentNode !== viewport) {\n      return\n    }\n    if (home.isConnected) {\n      home.append(el)\n    } else {\n      el.remove()\n    }\n  }",
+      "replacement": "undefined",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M58",
+      "source": "src/portal.ts",
+      "line": 159,
+      "function": "besideItsPlace",
+      "operator": "if-true",
+      "original": "el.parentNode !== viewport",
+      "replacement": "true",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M59",
+      "source": "src/portal.ts",
+      "line": 159,
+      "function": "besideItsPlace",
+      "operator": "if-false",
+      "original": "el.parentNode !== viewport",
+      "replacement": "false",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M60",
+      "source": "src/portal.ts",
+      "line": 159,
+      "function": "besideItsPlace",
+      "operator": "binary-swap",
+      "original": "!==",
+      "replacement": "===",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M61",
+      "source": "src/portal.ts",
+      "line": 162,
+      "function": "besideItsPlace",
+      "operator": "if-true",
+      "original": "home.isConnected",
+      "replacement": "true",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M62",
+      "source": "src/portal.ts",
+      "line": 162,
+      "function": "besideItsPlace",
+      "operator": "if-false",
+      "original": "home.isConnected",
+      "replacement": "false",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M63",
+      "source": "src/portal.ts",
+      "line": 163,
+      "function": "besideItsPlace",
+      "operator": "delete-call",
+      "original": "home.append(el)",
+      "replacement": ";",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M64",
+      "source": "src/portal.ts",
+      "line": 165,
+      "function": "besideItsPlace",
+      "operator": "delete-call",
+      "original": "el.remove()",
+      "replacement": ";",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M66",
+      "source": "src/portal.ts",
+      "line": 173,
       "function": "shownInPlace",
       "operator": "return-undefined",
       "original": "() => {\n    home.hidden = true\n    home.style.display = \"\"\n  }",
@@ -365,9 +464,9 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M58",
+      "id": "portal.ts:M67",
       "source": "src/portal.ts",
-      "line": 158,
+      "line": 174,
       "function": "shownInPlace",
       "operator": "bool-flip",
       "original": "true",
@@ -376,9 +475,9 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M60",
+      "id": "portal.ts:M69",
       "source": "src/portal.ts",
-      "line": 165,
+      "line": 181,
       "function": "placeIn",
       "operator": "if-false",
       "original": "!home?.hasAttribute(homeAttr)",
@@ -387,9 +486,9 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M63",
+      "id": "portal.ts:M72",
       "source": "src/portal.ts",
-      "line": 165,
+      "line": 181,
       "function": "placeIn",
       "operator": "optional-chain",
       "original": "?.",
@@ -398,20 +497,31 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M68",
+      "id": "portal.ts:M74",
       "source": "src/portal.ts",
-      "line": 168,
+      "line": 185,
+      "function": "placeIn",
+      "operator": "if-false",
+      "original": "around?.matches(viewportPart)",
+      "replacement": "false",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M75",
+      "source": "src/portal.ts",
+      "line": 185,
       "function": "placeIn",
       "operator": "value-undefined",
-      "original": "home.parentElement?.closest(`[${homeAttr}]`)",
+      "original": "around?.matches(viewportPart)",
       "replacement": "undefined",
       "outcome": "survived",
       "detail": null
     },
     {
-      "id": "portal.ts:M69",
+      "id": "portal.ts:M76",
       "source": "src/portal.ts",
-      "line": 168,
+      "line": 185,
       "function": "placeIn",
       "operator": "optional-chain",
       "original": "?.",
@@ -420,9 +530,53 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M70",
+      "id": "portal.ts:M77",
       "source": "src/portal.ts",
-      "line": 169,
+      "line": 186,
+      "function": "placeIn",
+      "operator": "return-undefined",
+      "original": "besideItsPlace(el, home, around)",
+      "replacement": "undefined",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M78",
+      "source": "src/portal.ts",
+      "line": 186,
+      "function": "placeIn",
+      "operator": "value-undefined",
+      "original": "besideItsPlace(el, home, around)",
+      "replacement": "undefined",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M83",
+      "source": "src/portal.ts",
+      "line": 188,
+      "function": "placeIn",
+      "operator": "value-undefined",
+      "original": "around?.closest(`[${homeAttr}]`)",
+      "replacement": "undefined",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M84",
+      "source": "src/portal.ts",
+      "line": 188,
+      "function": "placeIn",
+      "operator": "optional-chain",
+      "original": "?.",
+      "replacement": ".",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M85",
+      "source": "src/portal.ts",
+      "line": 189,
       "function": "placeIn",
       "operator": "return-undefined",
       "original": "shownInPlace(home)",
@@ -431,9 +585,9 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M75",
+      "id": "portal.ts:M90",
       "source": "src/portal.ts",
-      "line": 174,
+      "line": 194,
       "function": "placeIn",
       "operator": "delete-call",
       "original": "unrelay()",
@@ -442,9 +596,9 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M77",
+      "id": "portal.ts:M92",
       "source": "src/portal.ts",
-      "line": 175,
+      "line": 195,
       "function": "placeIn",
       "operator": "if-false",
       "original": "el.parentNode !== target",
@@ -453,9 +607,9 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M79",
+      "id": "portal.ts:M94",
       "source": "src/portal.ts",
-      "line": 178,
+      "line": 198,
       "function": "placeIn",
       "operator": "if-true",
       "original": "home.isConnected",
@@ -464,9 +618,9 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M80",
+      "id": "portal.ts:M95",
       "source": "src/portal.ts",
-      "line": 178,
+      "line": 198,
       "function": "placeIn",
       "operator": "if-false",
       "original": "home.isConnected",
@@ -475,9 +629,9 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M82",
+      "id": "portal.ts:M97",
       "source": "src/portal.ts",
-      "line": 181,
+      "line": 201,
       "function": "placeIn",
       "operator": "delete-call",
       "original": "el.remove()",
@@ -486,9 +640,9 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M92",
+      "id": "portal.ts:M107",
       "source": "src/portal.ts",
-      "line": 199,
+      "line": 219,
       "function": "targetOf",
       "operator": "binary-swap",
       "original": "&&",

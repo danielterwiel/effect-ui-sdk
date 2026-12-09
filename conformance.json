@@ -3,8 +3,8 @@
     "projects": {
       "effect": {
         "listed": 3042,
-        "passed": 2884,
-        "failed": 9,
+        "passed": 2883,
+        "failed": 10,
         "flaky": 0,
         "skipped": 149,
         "expectedFailures": 0
@@ -72,6 +72,11 @@
         "project": "effect-portal",
         "file": "dialog.enhancements.spec.ts:112",
         "title": "focus that always lands somewhere useful › closing after the trigger is gone skips past a later positive tabindex"
+      },
+      {
+        "project": "effect",
+        "file": "dialog.patterns.spec.ts:304",
+        "title": "overlays from other code › wrapped in a persistent top-layer element, they stay on top and usable"
       },
       {
         "project": "effect-portal",
