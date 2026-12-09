@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-j0wLUCyp.js";
+import { i as createParts } from "./chunks/create-parts-CDHnk0ZA.js";
 import { createDateInputController, dateInput } from "@ui-sdk/core/date-input";
 // src/date-input.ts
 var DateInput = /* @__PURE__ */ createParts(dateInput, {

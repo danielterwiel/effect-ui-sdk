@@ -1,4 +1,4 @@
-import { i as createParts, r as createConnected } from "./chunks/create-parts-j0wLUCyp.js";
+import { i as createParts, r as createConnected } from "./chunks/create-parts-CDHnk0ZA.js";
 import { renderStaticHtml } from "@ui-sdk/core/renderer";
 import { Mount } from "effect/ui";
 import { BrowserHost, Html } from "effect/ui/html";

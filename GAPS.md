@@ -2,16 +2,16 @@
 
 Written by `bun run gap` with @tanstack/oracles 0.0.1 (`oracle-gaps`), seed 1. A mutant is one small change to an owned source file; it is killed when a law rejects it and is a gap when no law does.
 
-GATE 3: laws 3, models 3, mutants 49/88 = 55.7%; @tanstack/oracles 0.0.1; bun run gap
+GATE 3: laws 3, models 3, mutants 51/94 = 54.3%; @tanstack/oracles 0.0.1; bun run gap
 
 | Measure | Value |
 | --- | --- |
 | Source files mutated | `src/portal.ts` |
-| Mutants | 88 |
-| Killed by a law | 49 |
-| Gaps | 39 |
-| Score | 55.7% |
-| Gaps: survived | 33 |
+| Mutants | 94 |
+| Killed by a law | 51 |
+| Gaps | 43 |
+| Score | 54.3% |
+| Gaps: survived | 37 |
 | Gaps: timeout | 1 |
 | Gaps: unreached | 5 |
 
@@ -55,12 +55,16 @@ GATE 3: laws 3, models 3, mutants 49/88 = 55.7%; @tanstack/oracles 0.0.1; bun ru
 | `portal.ts:M53` | `src/portal.ts:147` in `relayFrom` | timeout | `() => { for (const name of relayNames) { el.removeEventListener(name, forward...` to `undefined` (return-undefined) | backstop |
 | `portal.ts:M54` | `src/portal.ts:149` in `relayFrom` | survived | `el.removeEventListener(name, forward, true)` to `;` (delete-call) |  |
 | `portal.ts:M55` | `src/portal.ts:149` in `relayFrom` | survived | `true` to `false` (bool-flip) |  |
-| `portal.ts:M62` | `src/portal.ts:157` in `placeIn` | survived | `?.` to `.` (optional-chain) |  |
-| `portal.ts:M64` | `src/portal.ts:159` in `placeIn` | survived | `home.parentElement?.closest('[${homeAttr}]')` to `undefined` (value-undefined) |  |
-| `portal.ts:M65` | `src/portal.ts:159` in `placeIn` | survived | `?.` to `.` (optional-chain) |  |
-| `portal.ts:M69` | `src/portal.ts:166` in `placeIn` | survived | `unrelay()` to `;` (delete-call) |  |
-| `portal.ts:M71` | `src/portal.ts:167` in `placeIn` | survived | `el.parentNode !== target` to `false` (if-false) |  |
-| `portal.ts:M73` | `src/portal.ts:170` in `placeIn` | survived | `home.isConnected` to `true` (if-true) |  |
-| `portal.ts:M74` | `src/portal.ts:170` in `placeIn` | survived | `home.isConnected` to `false` (if-false) |  |
-| `portal.ts:M76` | `src/portal.ts:173` in `placeIn` | unreached | `el.remove()` to `;` (delete-call) |  |
-| `portal.ts:M86` | `src/portal.ts:191` in `targetOf` | survived | `&&` to `\|\|` (binary-swap) |  |
+| `portal.ts:M57` | `src/portal.ts:157` in `shownInPlace` | survived | `() => { home.hidden = true home.style.display = "" }` to `undefined` (return-undefined) |  |
+| `portal.ts:M58` | `src/portal.ts:158` in `shownInPlace` | survived | `true` to `false` (bool-flip) |  |
+| `portal.ts:M60` | `src/portal.ts:165` in `placeIn` | survived | `!home?.hasAttribute(homeAttr)` to `false` (if-false) |  |
+| `portal.ts:M63` | `src/portal.ts:165` in `placeIn` | survived | `?.` to `.` (optional-chain) |  |
+| `portal.ts:M68` | `src/portal.ts:168` in `placeIn` | survived | `home.parentElement?.closest('[${homeAttr}]')` to `undefined` (value-undefined) |  |
+| `portal.ts:M69` | `src/portal.ts:168` in `placeIn` | survived | `?.` to `.` (optional-chain) |  |
+| `portal.ts:M70` | `src/portal.ts:169` in `placeIn` | survived | `shownInPlace(home)` to `undefined` (return-undefined) |  |
+| `portal.ts:M75` | `src/portal.ts:174` in `placeIn` | survived | `unrelay()` to `;` (delete-call) |  |
+| `portal.ts:M77` | `src/portal.ts:175` in `placeIn` | survived | `el.parentNode !== target` to `false` (if-false) |  |
+| `portal.ts:M79` | `src/portal.ts:178` in `placeIn` | survived | `home.isConnected` to `true` (if-true) |  |
+| `portal.ts:M80` | `src/portal.ts:178` in `placeIn` | survived | `home.isConnected` to `false` (if-false) |  |
+| `portal.ts:M82` | `src/portal.ts:181` in `placeIn` | unreached | `el.remove()` to `;` (delete-call) |  |
+| `portal.ts:M92` | `src/portal.ts:199` in `targetOf` | survived | `&&` to `\|\|` (binary-swap) |  |

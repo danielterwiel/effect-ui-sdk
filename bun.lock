@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "effect-ui-template",
+      "name": "@danielterwiel/effect-ui-sdk",
       "dependencies": {
         "@ui-sdk/core": "0.1.0-beta.24",
       },

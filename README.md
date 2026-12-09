@@ -8,6 +8,7 @@ The components of [UI SDK](https://github.com/vercel-labs/ui) for [Effect UI](ht
 
 ```sh
 npm install @danielterwiel/effect-ui-sdk effect@4.2.1
+bun add @danielterwiel/effect-ui-sdk effect@4.2.1
 ```
 
 ## Usage
@@ -15,9 +16,9 @@ npm install @danielterwiel/effect-ui-sdk effect@4.2.1
 Each component is called in a view with the caller's own elements. The component adds the attributes, the listeners and the behaviour; class names, styles and children stay the caller's.
 
 ```ts
-import { Schema } from "effect"
-import { Html } from "effect/ui/html"
-import { Collapsible } from "@danielterwiel/effect-ui-sdk/collapsible"
+import { Effect, Layer, Schema } from "effect"
+import { BrowserHost, Html } from "effect/ui/html"
+import { Collapsible } from "@danielterwiel/effect-ui-sdk"
 
 export const Details = Html.component({
   name: "Details",
@@ -38,6 +39,11 @@ export const Details = Html.component({
           )
     })
 })
+
+const root = document.getElementById("root")
+if (root !== null) {
+  Effect.runFork(Layer.launch(BrowserHost.mount(Details, {}, root)))
+}
 ```
 
 - `props` are the options `@ui-sdk/react` takes on the root component (`open`, `defaultOpen`, `onOpenChange`, ...).
@@ -60,7 +66,9 @@ This list is not final: the comparison against the React original is still being
 - The API has another shape, as Effect UI has no JSX and no hooks: parts are functions that decorate the caller's elements, and a part that is not in the page is left out by the caller (`present`).
 - A view is not a pure function of its Model here: a component's first render creates its core instance, and later renders hand new props to that instance.
 - `container`: Effect UI has no portal, so a popup part that renders into a container leaves a hidden element (`data-ui-sdk-home`) where it was in the view, and the events inside the popup are relayed to that element so that the view's own handlers run. A popup inside such a popup that names the same container stays inside it, in an element with `display: contents`, where React makes it a child of the container too. Without the Popover API a popup without a `container` stays in place, where React moves it to `document.body`.
+- The drawer ignores `container` and stays in place: moved, its backdrop ended above its content.
 - Effect UI has no counterpart of React's `<Activity>`: a popup that is open inside an element the app hides stays open. A page that is cached as a bound child (`Component.child`) keeps the popup's `open` in its Model.
+- A menu whose trigger is in a shadow root does not stay open when it renders into a container.
 - Known from the base this package was built on, not yet fixed here: focus is not restored correctly when a dialog closes after its trigger was removed and an element with a positive `tabindex` exists; the server markup of a select or combobox with composed items shows the raw value until mount.
 
 ## Upstream tests that fail
@@ -74,14 +82,22 @@ Every number is written by a script in this repository.
 | What | Result | Command |
 | --- | --- | --- |
 | The tests of the base (see "Licence and attribution"), carried in `test/base/` | 69 files, 1,433 tests: 1,412 passed, 5 expected failures, 16 skipped | `bun run test` |
-| This package's own tests: the `container` option, the export map, the example above | 3 files, 12 tests: 12 passed | `bun run test` |
+| This package's own tests: the `container` option, the export map, the example above | 4 files, 16 tests: 16 passed | `bun run test` |
 | The upstream tests of `@ui-sdk/react` (`upstream/`, ported in `test/`) | 8 of 147 files carried so far: 17 tests, all adapted | `bun run parity` |
-| The upstream conformance suite in Chromium (`e2e/`), against this package and against `@ui-sdk/react` | not run in full yet | `bun run conformance` |
-| Mutation score of the three laws for the `container` option, over `src/portal.ts` (the laws and the surviving mutants are in [LAWS.md](LAWS.md) and [GAPS.md](GAPS.md)) | 49 of 88 mutants killed, 55.7% | `bun run laws && bun run gap` |
-| Comparison against the React original in Chromium, step by step (DOM, focus, callbacks), for seven components: collapsible, dialog, popover, tabs, accordion, progress, toggle group ([ORACLE.md](ORACLE.md)) | 15 written scenarios and 60 generated sequences, 337 steps compared, 0 mismatches | `bun run oracle` |
-| Screenshots of the same seven components on both sides ([evidence/SCREENS.md](evidence/SCREENS.md)) | 8 pairs, worst difference 0.00% | `bun run screens` |
-| Performance against `@ui-sdk/react`, medians of 15 runs ([BENCH.md](BENCH.md)) | first mount of the seven components 28.5 ms against 25.1 ms (1.14x); collapsible opened and closed 50 times 24.8 ms against 22.9 ms (1.08x); tabs switched 50 times 36.0 ms against 30.1 ms (1.20x); toggle group pressed 50 times 17.8 ms against 20.0 ms (0.89x) | `bun run bench` |
+| The upstream conformance suite in Chromium (`e2e/`), against this package and against `@ui-sdk/react` on the same machine ([CONFORMANCE.md](https://github.com/danielterwiel/effect-ui-sdk/blob/main/CONFORMANCE.md) lists every failing test) | this package: 8,062 listed, 7,515 passed, 20 failed, 527 skipped; `@ui-sdk/react`: 8,223 listed, 7,733 passed, 13 failed, 477 skipped | `bun run conformance` |
+| Mutation score of the three laws for the `container` option, over `src/portal.ts` (the laws and the surviving mutants are in [LAWS.md](https://github.com/danielterwiel/effect-ui-sdk/blob/main/LAWS.md) and [GAPS.md](https://github.com/danielterwiel/effect-ui-sdk/blob/main/GAPS.md)) | 51 of 94 mutants killed, 54.3% | `bun run laws && bun run gap` |
+| Comparison against the React original in Chromium, step by step (DOM, focus, callbacks), for seven components: collapsible, dialog, popover, tabs, accordion, progress, toggle group ([ORACLE.md](https://github.com/danielterwiel/effect-ui-sdk/blob/main/ORACLE.md)) | 15 written scenarios and 60 generated sequences, 337 steps compared, 0 mismatches | `bun run oracle` |
+| Screenshots of the same seven components on both sides ([evidence/SCREENS.md](https://github.com/danielterwiel/effect-ui-sdk/blob/main/evidence/SCREENS.md)) | 8 pairs, worst difference 0.00% | `bun run screens` |
+| Performance against `@ui-sdk/react`, medians of 15 runs ([BENCH.md](https://github.com/danielterwiel/effect-ui-sdk/blob/main/BENCH.md)) | first mount of the seven components 28.5 ms against 25.1 ms (1.14x); collapsible opened and closed 50 times 24.8 ms against 22.9 ms (1.08x); tabs switched 50 times 36.0 ms against 30.1 ms (1.20x); toggle group pressed 50 times 17.8 ms against 20.0 ms (0.89x) | `bun run bench` |
 | Size of the smallest program that mounts those seven components, minified, gzip | 142.0 kB against 133.0 kB for `@ui-sdk/react` with React (1.07x) | `bun run bench` |
+
+### What is not proven
+
+- 20 conformance tests fail for this package: focus after a dialog closes whose trigger is gone, with a positive `tabindex` in the page (3); the server markup of a select and a combobox with composed items (2); a popover that is open on a cached page (3); slider edge alignment (6); the count of elements for many closed selects (2); a toolbar's single tab stop in server markup (1); a menu whose trigger is in a shadow root, in a container (1); and two that fail for `@ui-sdk/react` on this machine too.
+- 7 of upstream's 13 kitchen-sink pages have no page for this package and do not run for it: toggle, menu, drawer, select, tooltip, combobox, and the virtual combobox.
+- 139 of the 147 test files of `@ui-sdk/react` are not carried. The tests of the base cover 111 of upstream's test titles under other names.
+- The step-by-step comparison, the screenshots and the bench cover seven components. The laws cover the `container` option only.
+- The example test runs in jsdom with `Element.prototype.getAnimations` stubbed.
 
 ## Development
 
@@ -91,7 +107,7 @@ bun install
 bun run check
 ```
 
-`bun run check` is typecheck, tests, the comparison of `upstream/` with `test/`, and build. [TEMPLATE.md](TEMPLATE.md) describes every script.
+`bun run check` is typecheck, tests, the comparison of `upstream/` with `test/`, and build. [TEMPLATE.md](https://github.com/danielterwiel/effect-ui-sdk/blob/main/TEMPLATE.md) describes every script.
 
 ## Licence and attribution
 

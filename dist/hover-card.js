@@ -1,4 +1,4 @@
-import { i as createParts, r as createConnected } from "./chunks/create-parts-j0wLUCyp.js";
+import { i as createParts, r as createConnected } from "./chunks/create-parts-CDHnk0ZA.js";
 import { createHoverCardController, hoverCard } from "@ui-sdk/core/hover-card";
 // src/hover-card.ts
 var HoverCard = /* @__PURE__ */ createParts(hoverCard, {

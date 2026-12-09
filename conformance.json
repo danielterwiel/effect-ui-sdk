@@ -1,0 +1,259 @@
+{
+  "effect": {
+    "projects": {
+      "effect": {
+        "listed": 3042,
+        "passed": 2884,
+        "failed": 9,
+        "flaky": 0,
+        "skipped": 149,
+        "expectedFailures": 0
+      },
+      "effect-ssr": {
+        "listed": 2816,
+        "passed": 2633,
+        "failed": 8,
+        "flaky": 0,
+        "skipped": 175,
+        "expectedFailures": 0
+      },
+      "effect-portal": {
+        "listed": 1336,
+        "passed": 1272,
+        "failed": 3,
+        "flaky": 0,
+        "skipped": 61,
+        "expectedFailures": 0
+      },
+      "effect-data": {
+        "listed": 572,
+        "passed": 476,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 96,
+        "expectedFailures": 0
+      },
+      "effect-sheet": {
+        "listed": 296,
+        "passed": 250,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 46,
+        "expectedFailures": 0
+      }
+    },
+    "failures": [
+      {
+        "project": "effect",
+        "file": "cached-page.spec.ts:33",
+        "title": "an open popover rendered in place goes with its cached page and comes back as it was"
+      },
+      {
+        "project": "effect",
+        "file": "cached-page.spec.ts:33",
+        "title": "an open popover rendered into a container goes with its cached page and comes back as it was"
+      },
+      {
+        "project": "effect",
+        "file": "cached-page.spec.ts:76",
+        "title": "an open popover presented as a sheet goes with its cached page and comes back"
+      },
+      {
+        "project": "effect",
+        "file": "dialog.enhancements.spec.ts:112",
+        "title": "focus that always lands somewhere useful › closing after the trigger is gone skips past a later positive tabindex"
+      },
+      {
+        "project": "effect-ssr",
+        "file": "dialog.enhancements.spec.ts:112",
+        "title": "focus that always lands somewhere useful › closing after the trigger is gone skips past a later positive tabindex"
+      },
+      {
+        "project": "effect-portal",
+        "file": "dialog.enhancements.spec.ts:112",
+        "title": "focus that always lands somewhere useful › closing after the trigger is gone skips past a later positive tabindex"
+      },
+      {
+        "project": "effect-portal",
+        "file": "dialog.patterns.spec.ts:304",
+        "title": "overlays from other code › wrapped in a persistent top-layer element, they stay on top and usable"
+      },
+      {
+        "project": "effect-portal",
+        "file": "menu.spec.ts:135",
+        "title": "trigger › a click on a trigger in a shadow root opens the menu, and it stays open"
+      },
+      {
+        "project": "effect",
+        "file": "rows.counts.spec.ts:13",
+        "title": "work to mount many closed popups › closed rows grow only with their select's options (n=10)"
+      },
+      {
+        "project": "effect",
+        "file": "rows.counts.spec.ts:13",
+        "title": "work to mount many closed popups › closed rows grow only with their select's options (n=500)"
+      },
+      {
+        "project": "effect",
+        "file": "slider.rtl.spec.ts:50",
+        "title": "edge alignment keeps thumbs inside the track"
+      },
+      {
+        "project": "effect-ssr",
+        "file": "slider.rtl.spec.ts:50",
+        "title": "edge alignment keeps thumbs inside the track"
+      },
+      {
+        "project": "effect",
+        "file": "slider.spec.ts:311",
+        "title": "edge alignment › thumbs meet the ends of the track at min and max"
+      },
+      {
+        "project": "effect",
+        "file": "slider.spec.ts:323",
+        "title": "edge alignment › a press lands the thumb's center under the pointer"
+      },
+      {
+        "project": "effect-ssr",
+        "file": "slider.spec.ts:311",
+        "title": "edge alignment › thumbs meet the ends of the track at min and max"
+      },
+      {
+        "project": "effect-ssr",
+        "file": "slider.spec.ts:323",
+        "title": "edge alignment › a press lands the thumb's center under the pointer"
+      },
+      {
+        "project": "effect-ssr",
+        "file": "combobox.ssr.spec.ts:54",
+        "title": "the server markup shows the selected item's label in the input, with composed items"
+      },
+      {
+        "project": "effect-ssr",
+        "file": "select.ssr.spec.ts:100",
+        "title": "the server markup shows the selected item's label, with composed items"
+      },
+      {
+        "project": "effect-ssr",
+        "file": "token-input.ssr.spec.ts:35",
+        "title": "text typed before hydration stays, beside the tokens"
+      },
+      {
+        "project": "effect-ssr",
+        "file": "toolbar.ssr.spec.ts:40",
+        "title": "the server renders exactly one tab stop in the toolbar, on its first item"
+      }
+    ]
+  },
+  "react": {
+    "projects": {
+      "react": {
+        "listed": 3100,
+        "passed": 2979,
+        "failed": 4,
+        "flaky": 0,
+        "skipped": 117,
+        "expectedFailures": 0
+      },
+      "react-ssr": {
+        "listed": 2816,
+        "passed": 2638,
+        "failed": 5,
+        "flaky": 0,
+        "skipped": 173,
+        "expectedFailures": 0
+      },
+      "react-portal": {
+        "listed": 1342,
+        "passed": 1293,
+        "failed": 2,
+        "flaky": 0,
+        "skipped": 47,
+        "expectedFailures": 0
+      },
+      "react-data": {
+        "listed": 669,
+        "passed": 576,
+        "failed": 1,
+        "flaky": 0,
+        "skipped": 92,
+        "expectedFailures": 0
+      },
+      "react-sheet": {
+        "listed": 296,
+        "passed": 247,
+        "failed": 1,
+        "flaky": 0,
+        "skipped": 48,
+        "expectedFailures": 0
+      }
+    },
+    "failures": [
+      {
+        "project": "react-sheet",
+        "file": "combobox.spec.ts:74",
+        "title": "input › ArrowDown opens the list"
+      },
+      {
+        "project": "react",
+        "file": "dialog.patterns.spec.ts:304",
+        "title": "overlays from other code › wrapped in a persistent top-layer element, they stay on top and usable"
+      },
+      {
+        "project": "react-portal",
+        "file": "dialog.patterns.spec.ts:304",
+        "title": "overlays from other code › wrapped in a persistent top-layer element, they stay on top and usable"
+      },
+      {
+        "project": "react",
+        "file": "menu.enhancements.spec.ts:196",
+        "title": "enhancements › moving the highlight changes only two elements"
+      },
+      {
+        "project": "react-data",
+        "file": "menu.enhancements.spec.ts:196",
+        "title": "enhancements › moving the highlight changes only two elements"
+      },
+      {
+        "project": "react-ssr",
+        "file": "menu.enhancements.spec.ts:196",
+        "title": "enhancements › moving the highlight changes only two elements"
+      },
+      {
+        "project": "react-portal",
+        "file": "menu.enhancements.spec.ts:196",
+        "title": "enhancements › moving the highlight changes only two elements"
+      },
+      {
+        "project": "react",
+        "file": "radio.field.spec.ts:85",
+        "title": "a disabled radio › disabling the first radio after it renders moves the tab stop to the next"
+      },
+      {
+        "project": "react",
+        "file": "radio.field.spec.ts:99",
+        "title": "a disabled radio › enabling the first radio again gives it back the tab stop"
+      },
+      {
+        "project": "react-ssr",
+        "file": "radio.field.spec.ts:85",
+        "title": "a disabled radio › disabling the first radio after it renders moves the tab stop to the next"
+      },
+      {
+        "project": "react-ssr",
+        "file": "radio.field.spec.ts:99",
+        "title": "a disabled radio › enabling the first radio again gives it back the tab stop"
+      },
+      {
+        "project": "react-ssr",
+        "file": "scroll-area.rtl.spec.ts:206",
+        "title": "the thumb follows scrolling when the page turns right to left after mount"
+      },
+      {
+        "project": "react-ssr",
+        "file": "token-input.ssr.spec.ts:35",
+        "title": "text typed before hydration stays, beside the tokens"
+      }
+    ]
+  }
+}

@@ -16,6 +16,9 @@ By file:
 | `create-parts.ts` | Three index reads carry a non-null assertion, for `noUncheckedIndexedAccess`. |
 | `overlays.ts` | A toast's cancel button passes `action` only when the toast has an `onCancel`, for `exactOptionalPropertyTypes`. |
 | `create-parts.ts` | The `container` option is honoured: a `backdrop`, `content`, `viewport` or `region` part whose component or part props name a container renders inside a hidden element that stays in place, and its mount moves the part into the container and back (see `portal.ts`). The base ignored the option. |
+| `drawer.ts` | The drawer stays in place whatever its `container` (`staysInPlace`): moved, its backdrop ended above its content in the top layer. |
+| `create-parts.ts` | New option `staysInPlace`: the component's parts ignore `container`. |
+| `portal.ts` | A `content` part whose place is inside a `viewport` part (a sheet) stays a child of that viewport, which is what moves. |
 | `portal.ts` | New file, written here: moves a popup part into its container, and relays the events inside it to the element that holds its place, so that Effect UI's handlers of the view still run. |
 
 ## `test/base/`, from `@gaganref/ui-sdk-effect` 0.1.0-beta.24-fork.4 `test/`
@@ -51,3 +54,5 @@ Changes to upstream's conformance specs (every other spec file is byte-identical
 | --- | --- |
 | `e2e/tests/specs/{avatar,collapsible,dialog,popover,progress,scroll-area}.kitchen-sink.spec.ts` | The list of adapters the test runs for (`["react", "vue", "web"]`) also names `"effect"`. Upstream skips every other adapter there; these six pages have an Effect fixture. |
 | `e2e/tests/playwright.config.ts` | Written here. It runs the suite for the Effect and the React adapter only, and runs the six kitchen-sink specs above for the Effect adapter. |
+
+Other files written here: `scripts/readme-example.test.ts` and `scripts/readme-example/` (the test that compiles and runs the README's example against the built package), `examples/collapsible.ts`, `laws/container.oracle.test.ts`, `oracle/`, `demo/` and `bench/` (the comparison against the React original), `test/container.test.ts`.

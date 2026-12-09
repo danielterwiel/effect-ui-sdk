@@ -1,6 +1,6 @@
-import { Schema } from "effect"
-import { Html } from "effect/ui/html"
-import { Collapsible } from "@danielterwiel/effect-ui-sdk/collapsible"
+import { Effect, Layer, Schema } from "effect"
+import { BrowserHost, Html } from "effect/ui/html"
+import { Collapsible } from "@danielterwiel/effect-ui-sdk"
 
 export const Details = Html.component({
   name: "Details",
@@ -21,3 +21,8 @@ export const Details = Html.component({
           )
     })
 })
+
+const root = document.getElementById("root")
+if (root !== null) {
+  Effect.runFork(Layer.launch(BrowserHost.mount(Details, {}, root)))
+}

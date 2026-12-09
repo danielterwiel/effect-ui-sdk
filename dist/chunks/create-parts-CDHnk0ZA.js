@@ -133,6 +133,15 @@ function relayFrom(el, home) {
 		for (const name of relayNames) el.removeEventListener(name, forward, true);
 	};
 }
+var viewportPart = "[data-slot$=\"-viewport\"]";
+function besideItsPlace(el, home, viewport) {
+	home.after(el);
+	return () => {
+		if (el.parentNode !== viewport) return;
+		if (home.isConnected) home.append(el);
+		else el.remove();
+	};
+}
 function shownInPlace(home) {
 	home.hidden = false;
 	home.style.display = "contents";
@@ -144,7 +153,9 @@ function shownInPlace(home) {
 function placeIn(el, target) {
 	const home = el.parentElement;
 	if (!home?.hasAttribute("data-ui-sdk-home")) return;
-	if (target.contains(el) || home.parentElement?.closest(`[data-ui-sdk-home]`)) return shownInPlace(home);
+	const around = home.parentElement;
+	if (around?.matches(viewportPart)) return besideItsPlace(el, home, around);
+	if (target.contains(el) || around?.closest(`[data-ui-sdk-home]`)) return shownInPlace(home);
 	target.append(el);
 	const unrelay = relayFrom(el, home);
 	return () => {
@@ -965,7 +976,7 @@ function createParts(primitive, tags, options = {}) {
 				const content = options.serverContent?.[slot];
 				const text = options.textValue?.includes(slot);
 				const shown = {};
-				const target = targetOf(slot, own, p.props);
+				const target = options.staysInPlace ? void 0 : targetOf(slot, own, p.props);
 				const bound = builder.forward((node) => {
 					const author = node.elementAttrs;
 					takeOwnId(part, author.id);

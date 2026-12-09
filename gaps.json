@@ -1,5 +1,5 @@
 {
-  "run": "e8d8d337cb00",
+  "run": "c021d00232ae",
   "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 0 authored mutants, seed 1, pool threads",
   "seed": 1,
   "sources": [
@@ -14,11 +14,11 @@
       "skipped": 0
     }
   ],
-  "total": 88,
-  "killed": 49,
+  "total": 94,
+  "killed": 51,
   "outcomes": {
-    "killed": 49,
-    "survived": 33,
+    "killed": 51,
+    "survived": 37,
     "unreached": 5,
     "timeout": 1
   },
@@ -354,9 +354,42 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M62",
+      "id": "portal.ts:M57",
       "source": "src/portal.ts",
       "line": 157,
+      "function": "shownInPlace",
+      "operator": "return-undefined",
+      "original": "() => {\n    home.hidden = true\n    home.style.display = \"\"\n  }",
+      "replacement": "undefined",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M58",
+      "source": "src/portal.ts",
+      "line": 158,
+      "function": "shownInPlace",
+      "operator": "bool-flip",
+      "original": "true",
+      "replacement": "false",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M60",
+      "source": "src/portal.ts",
+      "line": 165,
+      "function": "placeIn",
+      "operator": "if-false",
+      "original": "!home?.hasAttribute(homeAttr)",
+      "replacement": "false",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M63",
+      "source": "src/portal.ts",
+      "line": 165,
       "function": "placeIn",
       "operator": "optional-chain",
       "original": "?.",
@@ -365,9 +398,9 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M64",
+      "id": "portal.ts:M68",
       "source": "src/portal.ts",
-      "line": 159,
+      "line": 168,
       "function": "placeIn",
       "operator": "value-undefined",
       "original": "home.parentElement?.closest(`[${homeAttr}]`)",
@@ -376,9 +409,9 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M65",
+      "id": "portal.ts:M69",
       "source": "src/portal.ts",
-      "line": 159,
+      "line": 168,
       "function": "placeIn",
       "operator": "optional-chain",
       "original": "?.",
@@ -387,9 +420,20 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M69",
+      "id": "portal.ts:M70",
       "source": "src/portal.ts",
-      "line": 166,
+      "line": 169,
+      "function": "placeIn",
+      "operator": "return-undefined",
+      "original": "shownInPlace(home)",
+      "replacement": "undefined",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "portal.ts:M75",
+      "source": "src/portal.ts",
+      "line": 174,
       "function": "placeIn",
       "operator": "delete-call",
       "original": "unrelay()",
@@ -398,9 +442,9 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M71",
+      "id": "portal.ts:M77",
       "source": "src/portal.ts",
-      "line": 167,
+      "line": 175,
       "function": "placeIn",
       "operator": "if-false",
       "original": "el.parentNode !== target",
@@ -409,9 +453,9 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M73",
+      "id": "portal.ts:M79",
       "source": "src/portal.ts",
-      "line": 170,
+      "line": 178,
       "function": "placeIn",
       "operator": "if-true",
       "original": "home.isConnected",
@@ -420,9 +464,9 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M74",
+      "id": "portal.ts:M80",
       "source": "src/portal.ts",
-      "line": 170,
+      "line": 178,
       "function": "placeIn",
       "operator": "if-false",
       "original": "home.isConnected",
@@ -431,9 +475,9 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M76",
+      "id": "portal.ts:M82",
       "source": "src/portal.ts",
-      "line": 173,
+      "line": 181,
       "function": "placeIn",
       "operator": "delete-call",
       "original": "el.remove()",
@@ -442,9 +486,9 @@
       "detail": null
     },
     {
-      "id": "portal.ts:M86",
+      "id": "portal.ts:M92",
       "source": "src/portal.ts",
-      "line": 191,
+      "line": 199,
       "function": "targetOf",
       "operator": "binary-swap",
       "original": "&&",

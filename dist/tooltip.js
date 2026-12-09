@@ -1,4 +1,4 @@
-import { i as createParts, r as createConnected } from "./chunks/create-parts-j0wLUCyp.js";
+import { i as createParts, r as createConnected } from "./chunks/create-parts-CDHnk0ZA.js";
 import { createTooltipController, tooltip } from "@ui-sdk/core/tooltip";
 // src/tooltip.ts
 var Tooltip = /* @__PURE__ */ createParts(tooltip, {

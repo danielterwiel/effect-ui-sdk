@@ -20,7 +20,7 @@ Result: **PASS**
 | Entries in known-failing.json that match no original test | 0 |
 | Of the ported and adapted: skipped or todo in the original too | 0 |
 | Fewer expect calls than the original, reason recorded | 0 |
-| Tests only in the port | 258 |
+| Tests only in the port | 259 |
 | Original lines unchanged, files with a counterpart | 42.6% (201 of 472) |
 | Problems | 0 |
 
@@ -125,5 +125,5 @@ The test was rewritten to run on Effect UI; its premise must be the same as the 
 | `test/base/tree.test.ts` | 2 |
 | `test/base/virtualizer-find.test.ts` | 1 |
 | `test/base/with-features.test.ts` | 2 |
-| `test/container.test.ts` | 8 |
+| `test/container.test.ts` | 9 |
 | `test/readme.example.test.ts` | 2 |

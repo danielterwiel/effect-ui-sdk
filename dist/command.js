@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-j0wLUCyp.js";
+import { i as createParts } from "./chunks/create-parts-CDHnk0ZA.js";
 import { command, createCommandController } from "@ui-sdk/core/command";
 // src/command.ts
 var Command = /* @__PURE__ */ createParts(command, {

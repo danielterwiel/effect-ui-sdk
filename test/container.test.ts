@@ -4,10 +4,18 @@ import { Html } from "effect/ui/html"
 import { mountProduction } from "effect-ui-harness/production.ts"
 import { afterEach, describe, expect, it } from "vitest"
 import { Dialog } from "../src/dialog.ts"
+import { Drawer } from "../src/drawer.ts"
 import { contents } from "../src/primitive.ts"
 
 const withoutAnimations = (): Array<Animation> => []
 Element.prototype.getAnimations ??= withoutAnimations
+
+class NoResizes {
+  observe(): void {}
+  unobserve(): void {}
+  disconnect(): void {}
+}
+globalThis.ResizeObserver ??= NoResizes
 
 const settled = () => new Promise<void>((resolve) => setTimeout(resolve, 40))
 
@@ -155,6 +163,34 @@ describe("the container option", () => {
     await open()
     await mounted!.unmount()
     mounted = undefined
+    expect(target.childNodes.length).toBe(0)
+  })
+
+  it("leaves a drawer in place, whatever its container: moved, its backdrop ends above its content", async () => {
+    target = document.body.appendChild(document.createElement("div"))
+    const Sheet = Html.component({ name: "ContainerDrawer", model: Schema.Null, message: Schema.Never }).make({
+      init: () => null,
+      update: ($) => $.model,
+      view: (h) =>
+        Drawer(h, {
+          props: { container: target, defaultOpen: true },
+          view: (drawer) =>
+            contents(h).children(
+              drawer.trigger(h.button).children("Open"),
+              drawer.present("backdrop") ? drawer.backdrop(h.div) : null,
+              drawer.present("viewport")
+                ? drawer
+                    .viewport(h.div)
+                    .children(drawer.present("content") ? drawer.content(h.div).children(drawer.title(h.h2).children("Title")) : null)
+                : null
+            )
+        })
+    })
+    mounted = await mountProduction(Sheet, {})
+    await settled()
+    expect(mounted.container.querySelector("[data-slot=drawer-viewport] > [data-slot=drawer-content]")).not.toBeNull()
+    expect(mounted.container.querySelector("[data-slot=drawer-backdrop]")).not.toBeNull()
+    expect(mounted.container.querySelector("[data-ui-sdk-home]")).toBeNull()
     expect(target.childNodes.length).toBe(0)
   })
 })

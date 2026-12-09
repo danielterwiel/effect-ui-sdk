@@ -1,4 +1,4 @@
-import { i as createParts, r as createConnected } from "./chunks/create-parts-j0wLUCyp.js";
+import { i as createParts, r as createConnected } from "./chunks/create-parts-CDHnk0ZA.js";
 import { createDrawerController, drawer, sheetPhysics } from "@ui-sdk/core/drawer";
 // src/drawer.ts
 var Drawer = /* @__PURE__ */ createParts(drawer, {
@@ -12,7 +12,10 @@ var Drawer = /* @__PURE__ */ createParts(drawer, {
 	content: "div",
 	handle: "button",
 	outlet: "div"
-}, { ownKey: ["viewport"] });
+}, {
+	ownKey: ["viewport"],
+	staysInPlace: true
+});
 var ConnectedDrawer = /* @__PURE__ */ createConnected(drawer, {
 	trigger: { type: "button" },
 	shortcut: {},

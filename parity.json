@@ -16,7 +16,7 @@
     "knownFailingOutsideOriginals": 0,
     "skippedUpstream": 0,
     "fewerExpectsWithReason": 0,
-    "extraPortTests": 258,
+    "extraPortTests": 259,
     "pairedUpstreamLines": 472,
     "pairedUnchangedLines": 201,
     "problems": 0
@@ -755,7 +755,7 @@
     },
     {
       "file": "test/container.test.ts",
-      "tests": 8
+      "tests": 9
     },
     {
       "file": "test/readme.example.test.ts",

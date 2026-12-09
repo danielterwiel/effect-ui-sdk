@@ -1124,6 +1124,7 @@ type PartsOptions = {
   readonly textValue?: ReadonlyArray<string>
   readonly madeValue?: ReadonlyArray<string>
   readonly ownKey?: ReadonlyArray<string>
+  readonly staysInPlace?: boolean
   readonly native?: {
     readonly [slot: string]: (
       props: Record<string, unknown>,
@@ -1639,11 +1640,9 @@ function createParts<
             const content = options.serverContent?.[slot]
             const text = options.textValue?.includes(slot)
             const shown = {} as Shown
-            const target = targetOf(
-              slot,
-              own,
-              p.props as Record<string, unknown>
-            )
+            const target = options.staysInPlace
+              ? undefined
+              : targetOf(slot, own, p.props as Record<string, unknown>)
             const bound = builder
               .forward((node) => {
                 const author = node.elementAttrs

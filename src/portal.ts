@@ -151,6 +151,22 @@ function relayFrom(el: Element, home: Element) {
   }
 }
 
+const viewportPart = '[data-slot$="-viewport"]'
+
+function besideItsPlace(el: Element, home: HTMLElement, viewport: Element) {
+  home.after(el)
+  return () => {
+    if (el.parentNode !== viewport) {
+      return
+    }
+    if (home.isConnected) {
+      home.append(el)
+    } else {
+      el.remove()
+    }
+  }
+}
+
 function shownInPlace(home: HTMLElement) {
   home.hidden = false
   home.style.display = "contents"
@@ -165,7 +181,11 @@ function placeIn(el: Element, target: PopupTarget) {
   if (!home?.hasAttribute(homeAttr)) {
     return undefined
   }
-  if (target.contains(el) || home.parentElement?.closest(`[${homeAttr}]`)) {
+  const around = home.parentElement
+  if (around?.matches(viewportPart)) {
+    return besideItsPlace(el, home, around)
+  }
+  if (target.contains(el) || around?.closest(`[${homeAttr}]`)) {
     return shownInPlace(home)
   }
   target.append(el)

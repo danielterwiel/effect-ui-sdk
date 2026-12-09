@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-j0wLUCyp.js";
+import { i as createParts } from "./chunks/create-parts-CDHnk0ZA.js";
 import { createToaster, toast, toastRegion } from "@ui-sdk/core/toast";
 // src/toast.ts
 var ToastRegion = /* @__PURE__ */ createParts(toastRegion, {
