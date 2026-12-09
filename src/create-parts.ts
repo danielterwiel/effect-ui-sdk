@@ -67,6 +67,16 @@ class Core {
   recording: Recording | undefined = undefined
 }
 
+type Pass = { round: number }
+
+type Placed = {
+  round: number
+  first: Map<string, number>
+  next: Map<string, number>
+}
+
+let rendering: Pass | undefined = undefined
+
 type Recording = {
   parts: Map<
     Part,
@@ -1431,6 +1441,7 @@ function createParts<
     ],
     parts: (p, model) => {
       startRender(model.core)
+      rendering = model.core
       const instance = instanceOf(
         model.core,
         p.props,
@@ -1451,7 +1462,33 @@ function createParts<
           slotProps(instance, slot, props, unique, model.core, nth) as never
         )
       }
-      const placed = new Map<string, number>()
+      const highest = new Map<string, number>()
+      const passes = new Map<Pass, Placed>()
+      const placedNow = () => {
+        const pass = rendering ?? model.core
+        let found = passes.get(pass)
+        if (!found) {
+          passes.set(
+            pass,
+            (found = { round: pass.round, first: new Map(), next: new Map() })
+          )
+        } else if (found.round !== pass.round) {
+          found.round = pass.round
+          found.next = new Map(found.first)
+        }
+        return found
+      }
+      const place = (slot: string, by: number) => {
+        const placed = placedNow()
+        let before = placed.next.get(slot)
+        if (before === undefined) {
+          before = highest.get(slot) ?? 0
+          placed.first.set(slot, before)
+        }
+        placed.next.set(slot, before + by)
+        highest.set(slot, Math.max(highest.get(slot) ?? 0, before + by))
+        return before
+      }
       const placeOf = (slot: string, props?: Record<string, unknown>) => {
         if (
           (!ids[slot]?.length && !madeValue.has(slot)) ||
@@ -1460,8 +1497,7 @@ function createParts<
         ) {
           return undefined
         }
-        const before = placed.get(slot) ?? 0
-        placed.set(slot, before + 1)
+        const before = place(slot, 1)
         model.core.recording?.placed.push(slot)
         return before === 0 ? undefined : `~${before}`
       }
@@ -1531,7 +1567,7 @@ function createParts<
             rendered.set(renderKey, props)
           }
           for (const slot of used.placed) {
-            placed.set(slot, (placed.get(slot) ?? 0) + 1)
+            place(slot, 1)
           }
           before.round = core.round
           const outer = core.recording
@@ -1567,7 +1603,7 @@ function createParts<
             return node
           }
           for (const slot of used.placed) {
-            placed.set(slot, placed.get(slot)! - 1)
+            place(slot, -1)
           }
           refreshing = true
         }
@@ -1688,7 +1724,7 @@ function createParts<
               ? bound.forward((node) =>
                   builder
                     .attrs({ [homeAttr]: slot, hidden: "" })
-                    .key(`${homeAttr}:${slot}`)
+                    .key(`${homeAttr}:${model.core.id}:${slot}`)
                     .on(relayed, () => undefined)
                     .children(node)
                 )
@@ -1706,6 +1742,7 @@ function createParts<
 
 class Connection {
   version = 0
+  round = 0
   controller: object | undefined = undefined
   mounted = false
 }
@@ -1834,6 +1871,8 @@ function createConnected<
     ],
     parts: (p, model) => {
       const connection = model.connection
+      connection.round++
+      rendering = connection
       const given = p.props as {
         controller?: object
         instance?: PrimitiveInstance

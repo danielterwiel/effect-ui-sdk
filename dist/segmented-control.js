@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-CDHnk0ZA.js";
+import { i as createParts } from "./chunks/create-parts-CP85aLCZ.js";
 import { createSegmentedControlController, segmentedControl } from "@ui-sdk/core/segmented-control";
 // src/segmented-control.ts
 var SegmentedControl = /* @__PURE__ */ createParts(segmentedControl, {

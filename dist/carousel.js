@@ -1,4 +1,4 @@
-import { i as createParts, r as createConnected } from "./chunks/create-parts-CDHnk0ZA.js";
+import { i as createParts, r as createConnected } from "./chunks/create-parts-CP85aLCZ.js";
 import { carousel, createCarouselController } from "@ui-sdk/core/carousel";
 // src/carousel.ts
 var Carousel = /* @__PURE__ */ createParts(carousel, {

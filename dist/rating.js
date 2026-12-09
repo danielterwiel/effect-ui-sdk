@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-CDHnk0ZA.js";
+import { i as createParts } from "./chunks/create-parts-CP85aLCZ.js";
 import { createRatingController, rating } from "@ui-sdk/core/rating";
 // src/rating.ts
 var Rating = /* @__PURE__ */ createParts(rating, {

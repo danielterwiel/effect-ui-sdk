@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-CDHnk0ZA.js";
+import { i as createParts } from "./chunks/create-parts-CP85aLCZ.js";
 import { autocomplete, createAutocompleteController } from "@ui-sdk/core/autocomplete";
 // src/autocomplete.ts
 var Autocomplete = /* @__PURE__ */ createParts(autocomplete, {

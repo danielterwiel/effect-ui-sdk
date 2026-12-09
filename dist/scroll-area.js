@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-CDHnk0ZA.js";
+import { i as createParts } from "./chunks/create-parts-CP85aLCZ.js";
 import { createScrollAreaController, scrollArea } from "@ui-sdk/core/scroll-area";
 // src/scroll-area.ts
 var ScrollArea = /* @__PURE__ */ createParts(scrollArea, {

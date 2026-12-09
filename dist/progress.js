@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-CDHnk0ZA.js";
+import { i as createParts } from "./chunks/create-parts-CP85aLCZ.js";
 import { progress } from "@ui-sdk/core/progress";
 // src/progress.ts
 var Progress = /* @__PURE__ */ createParts(progress, {

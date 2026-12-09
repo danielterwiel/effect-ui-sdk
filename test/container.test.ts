@@ -166,6 +166,48 @@ describe("the container option", () => {
     expect(target.childNodes.length).toBe(0)
   })
 
+  it("renders the parts of two dialogs that are siblings in one element into the container, each in its own place", async () => {
+    target = document.body.appendChild(document.createElement("div"))
+    const Pair = Html.component({ name: "ContainerPair", model: Schema.Null, message: Schema.Never }).make({
+      init: () => null,
+      update: ($) => $.model,
+      view: (h) =>
+        Dialog(h, {
+          key: "first",
+          props: { container: target, defaultOpen: true },
+          view: (first) =>
+            Dialog(h, {
+              key: "second",
+              props: { container: target, defaultOpen: true },
+              view: (second) =>
+                h.section.children(
+                  first.trigger(h.button).children("First"),
+                  first.present("backdrop") ? first.backdrop(h.div).class("first-backdrop") : null,
+                  first.present("content")
+                    ? first.content(h.div).class("first-panel").children(first.title(h.h2).children("First title"))
+                    : null,
+                  second.trigger(h.button).children("Second"),
+                  second.present("backdrop") ? second.backdrop(h.div).class("second-backdrop") : null,
+                  second.present("content")
+                    ? second.content(h.div).class("second-panel").children(second.title(h.h2).children("Second title"))
+                    : null
+                )
+            })
+        })
+    })
+    mounted = await mountProduction(Pair, {})
+    await settled()
+    expect([...target.children].map((child) => child.className).sort()).toEqual([
+      "first-backdrop",
+      "first-panel",
+      "second-backdrop",
+      "second-panel"
+    ])
+    const homes = [...mounted.container.querySelectorAll<HTMLElement>("section > [data-ui-sdk-home]")]
+    expect(homes.map((home) => home.getAttribute("data-ui-sdk-home"))).toEqual(["backdrop", "content", "backdrop", "content"])
+    expect(homes.every((home) => home.hidden && home.childNodes.length === 0)).toBe(true)
+  })
+
   it("leaves a drawer in place, whatever its container: moved, its backdrop ends above its content", async () => {
     target = document.body.appendChild(document.createElement("div"))
     const Sheet = Html.component({ name: "ContainerDrawer", model: Schema.Null, message: Schema.Never }).make({

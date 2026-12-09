@@ -188,6 +188,7 @@ var Core = class {
 	lazies = /* @__PURE__ */ new Map();
 	recording = void 0;
 };
+var rendering = void 0;
 function tracked(ask, state) {
 	if (!state || typeof state !== "object" || Array.isArray(state)) return state;
 	const keys = ask.keys = /* @__PURE__ */ new Set();
@@ -822,6 +823,7 @@ function createParts(primitive, tags, options = {}) {
 		}), Subscription.direct("ui-sdk-controller", keyOf(props.controller), model.core, () => model.core.instance ? register(props.controller, model.core.instance) : () => {})],
 		parts: (p, model) => {
 			startRender(model.core);
+			rendering = model.core;
 			const instance = instanceOf(model.core, p.props, `ui-sdk-${p.id("root")}`);
 			const unique = (slot, key) => p.id(slot, key);
 			const partOf = (slot, props, nth) => {
@@ -829,11 +831,36 @@ function createParts(primitive, tags, options = {}) {
 				if (feature) instance.use(feature);
 				return instance.part(slot, slotProps(instance, slot, props, unique, model.core, nth));
 			};
-			const placed = /* @__PURE__ */ new Map();
+			const highest = /* @__PURE__ */ new Map();
+			const passes = /* @__PURE__ */ new Map();
+			const placedNow = () => {
+				const pass = rendering ?? model.core;
+				let found = passes.get(pass);
+				if (!found) passes.set(pass, found = {
+					round: pass.round,
+					first: /* @__PURE__ */ new Map(),
+					next: /* @__PURE__ */ new Map()
+				});
+				else if (found.round !== pass.round) {
+					found.round = pass.round;
+					found.next = new Map(found.first);
+				}
+				return found;
+			};
+			const place = (slot, by) => {
+				const placed = placedNow();
+				let before = placed.next.get(slot);
+				if (before === void 0) {
+					before = highest.get(slot) ?? 0;
+					placed.first.set(slot, before);
+				}
+				placed.next.set(slot, before + by);
+				highest.set(slot, Math.max(highest.get(slot) ?? 0, before + by));
+				return before;
+			};
 			const placeOf = (slot, props) => {
 				if (!ids[slot]?.length && !madeValue.has(slot) || props?.id != null || props?.value != null) return;
-				const before = placed.get(slot) ?? 0;
-				placed.set(slot, before + 1);
+				const before = place(slot, 1);
 				model.core.recording?.placed.push(slot);
 				return before === 0 ? void 0 : `~${before}`;
 			};
@@ -879,7 +906,7 @@ function createParts(primitive, tags, options = {}) {
 						watch.asks.push(...use.asks);
 					}
 					for (const [renderKey, props] of used.rendered) rendered.set(renderKey, props);
-					for (const slot of used.placed) placed.set(slot, (placed.get(slot) ?? 0) + 1);
+					for (const slot of used.placed) place(slot, 1);
 					before.round = core.round;
 					const outer = core.recording;
 					const inner = [];
@@ -909,7 +936,7 @@ function createParts(primitive, tags, options = {}) {
 						};
 						return node;
 					}
-					for (const slot of used.placed) placed.set(slot, placed.get(slot) - 1);
+					for (const slot of used.placed) place(slot, -1);
 					refreshing = true;
 				}
 				const outer = core.recording;
@@ -1014,7 +1041,7 @@ function createParts(primitive, tags, options = {}) {
 				return target ? bound.forward((node) => builder.attrs({
 					[homeAttr]: slot,
 					hidden: ""
-				}).key(`${homeAttr}:${slot}`).on(relayed, () => void 0).children(node)) : bound;
+				}).key(`${homeAttr}:${model.core.id}:${slot}`).on(relayed, () => void 0).children(node)) : bound;
 			});
 			return parts;
 		}
@@ -1023,6 +1050,7 @@ function createParts(primitive, tags, options = {}) {
 }
 var Connection = class {
 	version = 0;
+	round = 0;
 	controller = void 0;
 	mounted = false;
 };
@@ -1082,6 +1110,8 @@ function createConnected(primitive, tags) {
 		})],
 		parts: (p, model) => {
 			const connection = model.connection;
+			connection.round++;
+			rendering = connection;
 			const given = p.props;
 			connection.controller = given.controller;
 			const instance = !connection.mounted ? void 0 : given.instance ?? (connection.controller ? controlled.get(connection.controller)?.instance : void 0);
