@@ -32,6 +32,11 @@ By file:
 | `portal.ts` | New file, written here: moves a popup part into its container, and relays the events inside it to the element that holds its place, so that Effect UI's handlers of the view still run. |
 | `create-parts.ts` | The element that holds the place of a moved part is keyed by its component instance as well as its slot. With the slot alone, the moved parts of two components that are siblings in one element shared a key, and the view failed. |
 | `create-parts.ts` | A part without an id or a value is numbered per render pass (`rendering`, `Placed`, `passFor`): the component that is rendering when the part is placed, known by a small token so that the last component that rendered is not kept alive (`leaks.spec.ts`). The base counted per render of the part's own component, so a part placed in the view of a component inside its own became a second part (no id, the closed state) when only the inner component rendered again. |
+| `create-parts.ts` | The element that holds the place of a moved part is keyed by its container too: when the `container` of an open popup changes, the popup is drawn again in the new one. Before, its element was moved, which took it out of the top layer, and the page behind it stayed inert. |
+| `own-parts.ts` | New file, written here: the rules for the hidden form controls that `@ui-sdk/react` draws itself. |
+| `create-parts.ts` and the files of the components with a `name` | `ownParts`: a hidden form control that the view did not place is drawn by the package, so a form submits what it submits with `@ui-sdk/react`. `startsWithValue`: the input of a number input, an OTP input and a date picker keeps its first value as its default, as React's `defaultValue` does, for a form reset. |
+| `select.ts` | The parts `scroll-up-arrow` and `scroll-down-arrow`, which the base left out. |
+| `menu.ts` | A radio group is found again by its `name`, not by its value: with a `name`, a controlled value that changed made another group and no item was checked. |
 
 ## `test/base/`, from `@gaganref/ui-sdk-effect` 0.1.0-beta.24-fork.4 `test/`
 
@@ -86,6 +91,6 @@ Upstream's test files for `@ui-sdk/react` (`upstream/*.test.tsx`) run unchanged:
 | --- | --- |
 | `react`, `react/jsx-runtime` | Elements, the state, ref, memo and effect hooks and `act`, without React. `StrictMode` draws its children once. |
 | `react-dom/client`, `react-dom/server` | `createRoot`, `hydrateRoot` and `renderToString` over Effect UI's `BrowserHost`, `HtmlHydrate` and `HtmlServer`. Server markup is respelled as React writes it: `hidden=""` for `hidden`, `autoComplete` for `autocomplete`, and without hydration comments where there is no DOM. |
-| `../src/<name>` | This package's `src/<name>.ts`, with the component names of `@ui-sdk/react` (`DialogTrigger`) drawn as parts of this package's component (`dialog.trigger(h.button)`). `compat/families.ts` adds what `@ui-sdk/react` composes by itself and a view composes here: hidden form inputs, the sheet's viewport, a field joined by its control, the content of a data list. |
+| `../src/<name>` | This package's `src/<name>.ts`, with the component names of `@ui-sdk/react` (`DialogTrigger`) drawn as parts of this package's component (`dialog.trigger(h.button)`). `compat/families.ts` adds what `@ui-sdk/react` composes by itself and a view composes here: the sheet's viewport, default content of a rating, a tree item and a date picker, the input of an OTP input or a slider thumb inside a field, a field joined by its control, the content of a data list. |
 
 Nothing in `src/` imports `compat/`, and it is not published.

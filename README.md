@@ -50,6 +50,82 @@ if (root !== null) {
 - `view` gets one function per part, named as the core names its slots (`trigger`, `panel`, `content`, `item`, ...). A part takes the element to decorate and the part's props, and returns the element with the part's attributes, `data-slot`, `data-*` state attributes and listeners.
 - `present(part)` says whether a part is in the page now (a closed popup is not, a closing one still is), and `stateOf(part)` gives the part's state for class names.
 
+### Parts that need a feature
+
+Some parts belong to an optional feature of the core, which is in a program only when it is used. `Component.with(feature)` gives the component with those parts. Without the feature the part does not exist: a type error, and in untyped code `TypeError: menu.radioGroup is not a function`.
+
+| Parts | Component |
+| --- | --- |
+| menu `checkboxItem`, `radioGroup`, `radioItem`, `itemIndicator` | `Menu.with(menuCheckable)` |
+| menu `contextTrigger` (a context menu) | `Menu.with(menuContextTrigger)` |
+| menu `itemIcon` | `Menu.with(menuItemIcons)` |
+| select `itemIcon`, `valueIcon` | `Select.with(selectItemIcons)` |
+| select `selectAll` | `Select.with(selectSelectAll)` |
+| combobox `chips`, `chip`, `chipRemove`, `chipsOverflow` | `Combobox.with(comboboxChips)` |
+| combobox `create` | `Combobox.with(comboboxCreate)` |
+| combobox `itemIcon`, `valueIcon` | `Combobox.with(comboboxItemIcons)` |
+| combobox `selectAll` | `Combobox.with(comboboxSelectAll)` |
+
+Make the component once, outside the view, and pass several features in one call (`Menu.with(menuCheckable, menuContextTrigger)`). A radio item names its group in `group`:
+
+```ts
+import { Schema } from "effect"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { Menu, menuCheckable } from "@danielterwiel/effect-ui-sdk"
+
+const CheckableMenu = Menu.with(menuCheckable)
+
+const Message = UiSchema.TaggedEnum({
+  Wrapped: { wrapped: Schema.Boolean },
+  Aligned: { align: Schema.String }
+})
+
+export const ViewMenu = Html.component({
+  name: "ViewMenu",
+  model: Schema.Struct({ wrapped: Schema.Boolean, align: Schema.String }),
+  message: Message
+}).make({
+  init: () => ({ wrapped: true, align: "left" }),
+  update: ($, message) =>
+    message._tag === "Wrapped" ? { ...$.model, wrapped: message.wrapped } : { ...$.model, align: message.align },
+  view: (h, { wrapped, align }) => {
+    const check = { item: "checkbox-item", itemKey: "wrap" } as const
+    return CheckableMenu(h, {
+      props: {},
+      onEmit: (event) =>
+        event._tag === "CheckboxItemCheckedChange"
+          ? Message.Wrapped({ wrapped: event.args[0] })
+          : event._tag === "RadioGroupValueChange"
+            ? Message.Aligned({ align: event.args[0] })
+            : undefined,
+      view: (menu) =>
+        h.div.children(
+          menu.trigger(h.button).children("View"),
+          menu.present("content")
+            ? menu.content(h.div).children(
+                menu
+                  .checkboxItem(h.div, { value: "wrap", checked: wrapped })
+                  .children("Wrap lines", menu.present("item-indicator", check) ? menu.itemIndicator(h.span, check).children("*") : null),
+                menu
+                  .radioGroup(h.div, { name: "align", value: align })
+                  .children(
+                    ...["left", "right"].map((value) =>
+                      menu.radioItem(h.div.key(value), { group: "align", value }).children(value)
+                    )
+                  )
+              )
+            : null
+        )
+    })
+  }
+})
+```
+
+### Forms
+
+A component with a `name` submits what the same component of `@ui-sdk/react` submits when the view draws its visible parts only: the package adds the hidden form control itself (checkbox, checkbox group, switch, radio group, segmented control, rating, number, date and time input, OTP input, slider, select, combobox, listbox, color picker, date picker, token input, file input). A view that places the part itself (`checkbox.input(h.input)`, `...formInputs(h, select)`) gets no second one. When the part it belongs beside is itself the root of the view, both are put in a `<span role="none" style="display: contents">`, as a view returns one element.
+
 ## Exposed surface
 
 One entry per entry of `@ui-sdk/react`, under the same name, and a root entry that exports them all.
@@ -61,8 +137,6 @@ One entry per entry of `@ui-sdk/react`, under the same name, and a root entry th
 
 ## Known differences from the original
 
-This list is not final: the comparison against the React original is still being built (see "How it was verified").
-
 - The API has another shape, as Effect UI has no JSX and no hooks: parts are functions that decorate the caller's elements, and a part that is not in the page is left out by the caller (`present`).
 - Effect UI has no fragment: a view returns one element. Where React puts the parts of two components side by side in one parent, place the parts of the outer component in the view of the inner one (`Dialog(h, { view: (d) => AlertDialog(h, { view: (alert) => h.div.children(d.trigger(...), alert.trigger(...)) }) })`); a wrapper element with `display: contents` changes which element is the parts' parent.
 - A view is not a pure function of its Model here: a component's first render creates its core instance, and later renders hand new props to that instance.
@@ -73,7 +147,16 @@ This list is not final: the comparison against the React original is still being
 - A closed select or combobox with composed items shows the selected item's label, in server markup too. `@ui-sdk/react` reads the labels from its children; here the view is run once ahead with every part present, until every selected value has a label, and again when a value without a label is selected or the author draws the view again. So while a list is closed its view runs twice for each time the author draws it, and a view that throws when read ahead falls back to the value.
 - A data menu (`items`) does not render its content by itself, as `Menu` of `@ui-sdk/react` does when it has no `MenuContent`: the view composes the parts from the same data.
 - A navigation menu's content does not move into the viewport by itself, as `NavigationMenuContent` of `@ui-sdk/react` does: the view renders it inside the viewport part while `menu.api.internal.inViewport(value)` holds, and in its item otherwise. A view that does so reads `menu.state.viewport` too: an item that is open from the start (`defaultValue`) moves when the viewport binds, and no other state the view asked for changes then (without the read, three tests of the navigation-menu kitchen sink failed: the open panel stayed in its item and was never positioned).
-- A control inside a `Field` does not find its field: `@ui-sdk/react` reads the field's `name`, `disabled` and control id from context. Here the view passes them: an `Input` or a `Textarea` takes `field.control(h.input)` as its element, a `PasswordInput` or a `NumberInput` takes `controlId: fieldControlId(field)`, a `Slider` takes `thumbInputId: fieldControlId(field)`, and `name` and `disabled` are props of the control.
+- A control inside a `Field` does not find its field: `@ui-sdk/react` reads the field's `name`, `disabled` and control id from context. Here the view passes them: an `Input` or a `Textarea` takes `field.control(h.input)` as its element, a `PasswordInput` or a `NumberInput` takes `controlId: fieldControlId(field)`, a `Slider` takes `thumbInputId: fieldControlId(field)`, and `name` and `disabled` are props of the control. For the same reason the view places the element that `field.control` decorates itself: the OTP input's `control` and the slider thumb's `input` inside a `Field`.
+- A popup whose `container` changes while it is open is drawn again in the new container, as in `@ui-sdk/react`: its elements are new, so what its inputs held that no Model holds is lost.
+- Ids come from a component's path in the page, which is what makes them the same on the server. One node placed twice in a view, or the same component mounted as two roots, therefore gives two elements one id, and a click on the second label focuses the first input, where React gives each copy its own. Call the component once for each place with another `key`, and give each mount a `key` (`BrowserHost.mount(App, {}, root, { key: "left" })`).
+- A menu's radio item must name its group (`{ group: "align", value: "left" }`): without it, it is never checked and calls nothing, where React finds the group it stands in.
+- The combobox's `empty` part is in the page whatever the list holds: give it its text only while `combobox.stateOf("empty").empty`, where `ComboboxEmpty` of `@ui-sdk/react` hides its children by itself.
+- `autofocus` on an input that a render adds after the page has focus does nothing, where React focuses it; in a dialog the input with `autofocus` gets the focus, and in React the first one.
+- After a change of `key` that removes the focused element, the next Tab skips the new component, where React's goes into it (measured with a dialog and a tab list).
+- An ancestor's `keydown` handler runs before the part handles the key, in React after it, and two triggers on one button call back in the opposite order.
+- A popup that is made ready when the pointer comes over its trigger is made at once, in React a moment later. With a select's scroll arrows this shows as the browser's harmless `ResizeObserver loop` notice on a press in that same moment, which React gives only after a normal pause between the two.
+- For a select and a combobox, an `onValueChange` whose own parameter type is wrong (`(plan: Plan) => void`, which does not accept `null`) compiles here and is an error in React; an inline `(value) => ...` has the right type.
 
 ## Upstream tests that fail
 

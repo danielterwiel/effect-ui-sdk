@@ -3,6 +3,12 @@ import path from "node:path"
 import { mountProduction } from "effect-ui-harness/production.ts"
 import { describe, expect, it } from "vitest"
 import { Details } from "../examples/collapsible.ts"
+import { ViewMenu } from "../examples/menu-checkable.ts"
+
+const readmeHolds = (example: string) => {
+  const readme = readFileSync(path.join(root, "README.md"), "utf8")
+  expect(readme).toContain(readFileSync(path.join(root, example), "utf8").trim())
+}
 
 const root = path.join(import.meta.dirname, "..")
 const withoutAnimations = (): Array<Animation> => []
@@ -29,6 +35,38 @@ describe("the README example", () => {
     const panel = mounted.container.querySelector(".details-panel")
     expect(panel?.getAttribute("data-slot")).toBe("collapsible-panel")
     expect(trigger?.getAttribute("aria-controls")).toBe(panel?.id)
+    await mounted.unmount()
+  })
+})
+
+describe("the README example of a component with a feature", () => {
+  it("is the text of examples/menu-checkable.ts", () => {
+    readmeHolds("examples/menu-checkable.ts")
+  })
+
+  it("shows what is checked, and the Model follows a choice", async () => {
+    const mounted = await mountProduction(ViewMenu, {})
+    await settled()
+    const trigger = mounted.container.querySelector("button")!
+    const checked = () =>
+      [...document.querySelectorAll('[aria-checked="true"]')].map((item) => item.textContent)
+    const choose = async (text: string) => {
+      const item = [...document.querySelectorAll<HTMLElement>("[aria-checked]")].find((each) => each.textContent?.startsWith(text))!
+      item.click()
+      await settled()
+    }
+    const open = async () => {
+      trigger.click()
+      await settled()
+    }
+    await open()
+    expect(checked()).toEqual(["Wrap lines*", "left"])
+    await choose("right")
+    if (checked().length === 0) await open()
+    expect(checked()).toEqual(["Wrap lines*", "right"])
+    await choose("Wrap lines")
+    if (checked().length === 0) await open()
+    expect(checked()).toEqual(["right"])
     await mounted.unmount()
   })
 })
