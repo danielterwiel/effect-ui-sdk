@@ -22,6 +22,7 @@ By file:
 | `create-parts.ts`, `combobox.ts`, `autocomplete.ts` | `settlesText`: text typed before hydration opened the list even when the field had lost focus, since Effect UI replays `input` for text the core has settled already. That one replay is skipped. |
 | `create-parts.ts` | A component that derives state gets its options applied once more when it is made, as `@ui-sdk/react` does: a checkbox group's value is in the order of `allValues` in server markup and before its checkboxes are there. |
 | `menu.ts`, `create-parts.ts` | `ConnectedMenu` has a `contextTrigger` part, as `MenuContextTrigger` takes a `controller` in `@ui-sdk/react`. `createConnected` takes the features its parts come from. |
+| `create-parts.ts`, `color-picker.ts` | `numbered`: the inputs of a color picker that have no id each get their own part. Two inputs shared one, and a color typed in the first was not taken. |
 | `toolbar.ts` | `claimsInPageOrder`: on the server a toolbar item's attributes are made when its element is placed, so the single tab stop goes to the first item in the page. |
 | `create-parts.ts` | A moved part is placed by its place holder's own mount (`PlacePart`, `beforeCommit`), before any part binds: a content that was shown before its viewport moved left the top layer and came back under its backdrop (the drawer). |
 | `portal.ts` | A `content` part whose place is inside a `viewport` part (a sheet) stays a child of that viewport, which is what moves. |

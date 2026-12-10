@@ -1236,6 +1236,7 @@ type PartsOptions = {
   readonly given?: ReadonlyArray<string>
   readonly textValue?: ReadonlyArray<string>
   readonly settlesText?: ReadonlyArray<string>
+  readonly numbered?: ReadonlyArray<string>
   readonly madeValue?: ReadonlyArray<string>
   readonly ownKey?: ReadonlyArray<string>
   readonly claimsInPageOrder?: boolean
@@ -1448,6 +1449,9 @@ function createParts<
     const key =
       (props.id as string | undefined) ??
       (props.value == null ? nth : String(props.value))
+    if (nth !== undefined && options.numbered?.includes(slot)) {
+      props.id = nth
+    }
     for (const prop of ids[slot] ?? []) {
       if (props[prop] === undefined) {
         props[prop] = unique(slot, key)
@@ -1608,7 +1612,9 @@ function createParts<
       }
       const placeOf = (slot: string, props?: Record<string, unknown>) => {
         if (
-          (!ids[slot]?.length && !madeValue.has(slot)) ||
+          (!ids[slot]?.length &&
+            !madeValue.has(slot) &&
+            !options.numbered?.includes(slot)) ||
           props?.id != null ||
           props?.value != null
         ) {

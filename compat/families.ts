@@ -32,6 +32,7 @@ export const aliases: Readonly<Record<string, readonly [family: string, slot: st
   Radio: ["RadioGroup", "root"],
   RadioIndicator: ["RadioGroup", "indicator"],
   FieldLegend: ["FieldSet", "legend"],
+  InputClear: ["InputGroup", "clear"],
   TreeItemLabel: ["Tree", "label"],
   TreeItemIndicator: ["Tree", "indicator"],
   MenuSubTrigger: ["Menu", "trigger", "div"],
@@ -102,7 +103,10 @@ const segments = (state: State, _own: Props, _made: Made, slot: SlotType) =>
 
 const segmented: Glue = {
   control: "root",
-  content: { root: segments },
+  content: {
+    root: segments,
+    segment: (_state, own) => (own.segment.editable ? undefined : own.segment.text)
+  },
   inside: { root: (h, made) => [made.hiddenInput(h.input)] }
 }
 
@@ -154,10 +158,10 @@ export const glue: Readonly<Record<string, Glue>> = {
     siblings: { root: (h, made, own) => [made.input(h.input, { value: own.value, disabled: own.disabled })] }
   },
   Select: { ...picker, fallback: { value: nothingSelected, trigger: { placeholder: true } } },
-  Combobox: { ...picker, control: "input", content: { ...picker.content, trigger: () => undefined } },
+  Combobox: { ...picker, control: "input", content: { ...picker.content, chip: (state) => state.label, trigger: () => undefined } },
   Autocomplete: { control: "input", sheet: true, fillsContent: true, content: { content: body, list: listed, "item-text": marked } },
   Command: { content: { list: listed, "item-text": marked } },
-  Listbox: { control: "root", content: { root: body } },
+  Listbox: { after: (h, made) => formInputs(h, made), control: "root", content: { root: body } },
   Slider: {
     control: "root",
     controlId: "thumbInputId",
@@ -177,7 +181,18 @@ export const glue: Readonly<Record<string, Glue>> = {
   Field: { content: { error: (state) => state.message } },
   FieldSet: { tags: { set: "fieldset" } },
   DateInput: segmented,
-  OTPInput: { control: "control", inside: { root: (h, made) => [made.control(h.input)] } },
+  OTPInput: {
+    control: "control",
+    content: { slot: (state) => state.char },
+    inside: {
+      root: (h, made, _own, rest, field) => {
+        const moved = Object.keys(rest).filter((name) => name.startsWith("aria-"))
+        const attrs = Object.fromEntries(moved.map((name) => [name, String(rest[name])]))
+        for (const name of moved) delete rest[name]
+        return [made.control((field ? field.control(h.input) : h.input).attrs(attrs))]
+      }
+    }
+  },
   Tree: {
     parts: { item: (own, children, tree, holds) => ({ branch: own.branch ?? (holds("group", children) || undefined), parent: own.parent ?? tree.value }) }
   },
@@ -189,7 +204,8 @@ export const glue: Readonly<Record<string, Glue>> = {
   Textarea: { control: "root" },
   NumberInput: { control: "control", controlId: "controlId", siblings: { control: (h, made) => [made.hiddenInput(h.input)] } },
   PasswordInput: { control: "control", controlId: "controlId" },
-  Pagination: { tags: { root: "nav" } },
+  Pagination: { tags: { root: "nav" }, content: { link: (state) => String(state.page), ellipsis: () => "\u2026" } },
+  TokenInput: { control: "editor", after: (h, made) => (made.state.name === undefined ? [] : [made.formInput(h.textarea)]) },
   Toggle: { joins: { group: "ToggleGroup", toolbar: "Toolbar" } },
   ToggleGroup: { joins: { toolbar: "Toolbar" } }
 }

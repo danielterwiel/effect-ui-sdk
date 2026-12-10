@@ -4,12 +4,12 @@ import { pageOf } from "./render.ts"
 
 let lastState: unknown
 
-const reactSpelling: Readonly<Record<string, string>> = { autocomplete: "autoComplete", contenteditable: "contentEditable" }
+const reactSpelling: Readonly<Record<string, string>> = { autocomplete: "autoComplete", contenteditable: "contentEditable", spellcheck: "spellCheck" }
 
 const asReactWrites = (html: string): string => {
   const written = html.replace(/<[a-z](?:"[^"]*"|[^">])*>/g, (tag) =>
     tag.replace(/(\s)([^\s=>"/]+)(="[^"]*")?/g, (_all, space: string, name: string, value: string | undefined) =>
-      `${space}${reactSpelling[name] ?? name}${value ?? '=""'}`
+      `${space}${reactSpelling[name] ?? name}${name === "style" ? value?.replace(/(: |; )/g, (mark) => mark[0]!).replace(/;"$/, '"') : (value ?? '=""')}`
     )
   )
   return typeof document === "undefined" ? written.replace(/<!--(?:(?!-->)[\s\S])*-->/g, "") : written

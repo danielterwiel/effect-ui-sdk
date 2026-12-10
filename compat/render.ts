@@ -117,10 +117,12 @@ const Listen = Mount.make(
     ).pipe(Effect.as(Component.noop))
 )
 
+const unitless = new Set(["opacity", "zIndex", "flex", "flexGrow", "flexShrink", "fontWeight", "lineHeight", "order", "scale"])
+
 const cssText = (style: Readonly<Record<string, unknown>>) =>
   Object.entries(style)
     .filter(([, value]) => value !== undefined && value !== null)
-    .map(([name, value]) => `${name.startsWith("--") ? name : kebab(name)}:${typeof value === "number" && value !== 0 ? `${value}px` : value}`)
+    .map(([name, value]) => `${name.startsWith("--") ? name : kebab(name)}:${typeof value === "number" && value !== 0 && !unitless.has(name) ? `${value}px` : value}`)
     .join(";")
 
 const decorated = (builder: Builder, tag: string, props: Props): Builder => {
@@ -132,7 +134,8 @@ const decorated = (builder: Builder, tag: string, props: Props): Builder => {
     if (/^on[A-Z]/.test(name)) {
       const type = name.slice(2).toLowerCase()
       const event = type === "change" && ["input", "textarea"].includes(tag) ? "input" : (eventNames[type] ?? type)
-      const heard = (at: Event) => {
+      const heard = (given: Event) => {
+        const at = globalThis.event ?? given
         value(Object.assign(at, { nativeEvent: at }))
         return undefined
       }
@@ -145,6 +148,10 @@ const decorated = (builder: Builder, tag: string, props: Props): Builder => {
     }
     if (name === "value" && ["input", "textarea", "select"].includes(tag)) {
       made = made.prop("value", String(value))
+      continue
+    }
+    if (name === "defaultValue" && tag === "textarea") {
+      made = made.prop(typeof document === "undefined" ? "value" : "defaultValue", String(value))
       continue
     }
     const attribute = name === "defaultValue" ? "value" : (attributeNames[name] ?? name)
@@ -215,7 +222,7 @@ const dress = (h: H, tag: string, props: Props, scope: Scope, key: string | unde
   if (typeof inner.type === "string") return element(h, inner.type, all, scope, key, decorate)
   const part = parts.get(inner.type)
   if (part) return one(h, drawPart(h, part, all, scope, key, decorate))
-  return dress(h, tag, { ...settled, render: undefined, ...merged(inner.type(inner.props).props, settled) }, scope, key, decorate, state)
+  return dress(h, tag, { render: inner.type(all) }, scope, key, decorate, state)
 }
 
 const optionsOf = (family: Family): ReadonlySet<string> => new Set(Object.keys(schemaOf(family.primitive).options))
@@ -297,8 +304,9 @@ const drawPart = (h: H, part: Part, props: Props, scope: Scope, key: string | un
     if (names.has(name) && own[name] === undefined && holder?.[name] !== undefined && slot !== "item") own[name] = holder[name]
   }
   if (slot === "item-text" && own.id === undefined) own.id = holder?.value
+  if (names.has("item") && own.item === undefined && slot !== "item" && holder?.value !== undefined) own.item = holder.value
   if (props.segment) own.id = props.segment.key
-  if (/^(description|error)$/.test(slot) && names.has("value") && own.value === undefined) own.value = key ?? slot
+  if ((/^(description|error)$/.test(slot) || (family.name === "ColorPicker" && slot === "input")) && names.has("value") && own.value === undefined) own.value = key ?? slot
   if (family.name === "Field" && slot === "control") {
     const outer = scope["Field:props"] as Props
     rest.name ??= outer.name
@@ -320,7 +328,8 @@ const drawPart = (h: H, part: Part, props: Props, scope: Scope, key: string | un
   if (wrap && typeof rest.children !== "function") rest.children = wrap(rest.children, own, around, slotTypes(family))
   const inside = extras?.inside?.[slot]?.(h, around, own, rest, scope.Field)
   if (inside) rest[extra as never] = inside as never
-  const { id } = free
+  const id = (isTree(rest.render) ? rest.render.props.id : undefined) ?? free.id
+  if (id !== undefined && names.has("id") && id !== free.id) own.id = id
   const join = joined(family, slot, scope, rest)
   const placed = around[camel(slot)] as ((builder: Builder, own: Props) => Builder) | undefined
   if (!placed) throw new Error(`${family.name} has no "${slot}" part.`)

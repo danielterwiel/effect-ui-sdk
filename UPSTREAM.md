@@ -33,6 +33,30 @@
 | gaganref/ui-sdk-effect `src/` | `src/` | changed: see [CHANGES.md](CHANGES.md) |
 | gaganref/ui-sdk-effect `test/` | `test/base/` | changed: import paths only |
 
+## Test files of `@ui-sdk/react` that are not carried
+
+39 of 147. The count in brackets is how many of a file's tests pass, unchanged, over the test-only layer in `compat/`; a file is carried only when all of its tests pass or have a reason in `parity.overrides.json`.
+
+| File | Why it is not done |
+| --- | --- |
+| `after-mount` | Its cases come from a fixture of `packages/core`. The base carries that check in its own form (`test/base/after-mount*`). |
+| `agent-menu-item-action` (4 of 5) | The layer does not draw a menu item's element as a `Button` component. |
+| `agent-own-run`, `part-key-trade` | They build a component with React's `createParts`; the layer has no counterpart for it. |
+| `button` | `@ui-sdk/react` hands the press details to `onClick`. Here a press is the view's own `click` handler, without the details. |
+| `command-ssr` (2 of 3) | A data command whose list is left out: the view draws the list here. |
+| `date-picker-input-text` (2 of 3) | The layer writes the input's start value as an attribute only. A date picker drawn in a view passes the same steps (checked by hand, no test kept). |
+| `date-picker-reopen` | The layer does not draw a calendar grid by itself. Not checked. |
+| `field-autofocus` | React focuses an `autoFocus` control when it mounts, and `Activity` hides a tree. Effect UI writes the attribute. |
+| `input-clear-initial` | The layer reads the clear button before its group knows the input. The same page in a view shows the button in the first markup (checked by hand, no test kept). |
+| `outside-trigger` (11 of 13) | A file input with no parts of its own, which the layer leaves empty, and server markup compared with Effect UI's comments in it. |
+| `placed-content-late-items` (1 of 6) | React draws a data list's content when the author drew none, and looks for one in the author's components. Here the view draws it. |
+| `preferences` | `usePreference` is a hook. `test/early-window.test.ts` covers one case of this package's own preferences; the rest is not checked. |
+| `select-value-icon-items` (1 of 2) | The value's icon of a select with root `items`, before it opens. A select drawn in a view shows it (checked by hand, no test kept). |
+| `toast-without-resize-observer`, `toast.ssr` (2 of 3) | The layer does not draw a toast region from a function child. |
+| `token-input` (4 of 6), `token-input-trigger-menu-aria`, `trigger-menu-kept-empty` | `renderToken` and a trigger menu around another component's editor are not in the layer. Not checked. |
+| `typed-before-hydration` (10 of 12) | Two tests of a token input. The conformance test of the same behaviour (`token-input.ssr.spec.ts:35`) fails for `@ui-sdk/react` too. Not checked further. |
+| 19 type tests (`*.test-d.ts`, `*.test-d.tsx`) | They check JSX types. The types of this package's components are not covered by a counterpart. |
+
 ## How to check the copy
 
 ```sh

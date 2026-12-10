@@ -8,29 +8,31 @@ Result: **PASS**
 
 | Measure | Count |
 | --- | --- |
-| Original test files | 68 |
-| Original tests | 177 |
-| ported (nothing but imports changed) | 160 |
-| adapted (reason recorded) | 17 |
-| not-applicable (reason recorded) | 0 |
-| not-exposed (API named) | 0 |
+| Original test files | 108 |
+| Original tests | 348 |
+| ported (nothing but imports changed) | 235 |
+| adapted (reason recorded) | 23 |
+| not-applicable (reason recorded) | 24 |
+| not-exposed (API named) | 66 |
 | missing | 0 |
 | failing (listed in known-failing.json) | 0 |
 | Entries in known-failing.json | 0 |
 | Entries in known-failing.json that match no original test | 0 |
 | Of the ported and adapted: skipped or todo in the original too | 0 |
 | Fewer expect calls than the original, reason recorded | 0 |
-| Tests only in the port | 286 |
-| Original lines unchanged, files with a counterpart | 95.4% (5,602 of 5,873) |
+| Tests only in the port | 287 |
+| Original lines unchanged, files with a counterpart | 95.5% (7,614 of 7,974) |
 | Problems | 0 |
 
 ## Files
 
 | Original file | Tests | ported | adapted | not-applicable | not-exposed | missing | failing (listed) | Only in the port | Lines unchanged | Code outside the tests |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `upstream/accordion-ssr.test.tsx` | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 98.3% (57 of 58) | same |
 | `upstream/act-mount.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (127 of 127) | same |
 | `upstream/agent-checkbox-group-items.test.tsx` | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (159 of 159) | same |
 | `upstream/agent-command-run.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (114 of 114) | same |
+| `upstream/agent-expand-nowhere.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (116 of 116) | same |
 | `upstream/agent-input-read-only.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (70 of 70) | same |
 | `upstream/agent-nested-page-order.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (65 of 65) | same |
 | `upstream/agent-open-disabled-trigger.test.tsx` | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (178 of 178) | same |
@@ -41,42 +43,68 @@ Result: **PASS**
 | `upstream/agent-toggle-group-disabled.test.tsx` | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (274 of 274) | same |
 | `upstream/agent-toggle-own-callback.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (80 of 80) | same |
 | `upstream/agent-trigger-menu-editor-name.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (58 of 58) | same |
+| `upstream/agent-trigger-menu-read-only.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (121 of 121) | same |
 | `upstream/author-attributes-ssr.test.tsx` | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 1 | 53.5% (23 of 43) | changed |
 | `upstream/author-attributes.test.tsx` | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (129 of 129) | same |
+| `upstream/author-ids-ssr.test.tsx` | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (128 of 128) | same |
+| `upstream/author-ids.test.tsx` | 7 | 6 | 0 | 1 | 0 | 0 | 0 | 0 | 83.2% (158 of 190) | same |
 | `upstream/calendar-ssr.test.tsx` | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 1 | 73.9% (17 of 23) | changed |
 | `upstream/carousel-ssr.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (61 of 61) | same |
 | `upstream/checkbox-group-set-all.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (42 of 42) | same |
+| `upstream/checkbox-group-value-order.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (68 of 68) | same |
 | `upstream/close-actions.test.tsx` | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 27.1% (23 of 85) | changed |
 | `upstream/close-by-prop.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (110 of 110) | same |
+| `upstream/collapsible-ssr.test.tsx` | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 98.0% (50 of 51) | same |
 | `upstream/color-picker-presets-popover.test.tsx` | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 32.4% (23 of 71) | changed |
+| `upstream/color-picker-two-inputs.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (55 of 55) | same |
 | `upstream/combobox-text-match.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (81 of 81) | same |
 | `upstream/command-default-reveal.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (89 of 89) | same |
 | `upstream/command-empty-announced-once.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (58 of 58) | same |
 | `upstream/command-group-ssr.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (29 of 29) | same |
+| `upstream/compose-popover.test.tsx` | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | no counterpart | no counterpart |
+| `upstream/concurrent.test.tsx` | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | no counterpart | no counterpart |
 | `upstream/date-input-form-events.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (109 of 109) | same |
+| `upstream/date-input.test.tsx` | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (150 of 150) | same |
 | `upstream/dialog-removed-opener.test.tsx` | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (186 of 186) | same |
 | `upstream/dialog.ssr.test.tsx` | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (93 of 93) | same |
+| `upstream/display-ssr.test.tsx` | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (89 of 89) | same |
+| `upstream/docs-walkthrough.test.tsx` | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | no counterpart | no counterpart |
 | `upstream/drawer.ssr.test.tsx` | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (122 of 122) | same |
 | `upstream/exports.test.ts` | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 80.4% (41 of 51) | changed |
 | `upstream/field-description-ids.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (77 of 77) | same |
+| `upstream/field-error-ids.test.tsx` | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | no counterpart | no counterpart |
 | `upstream/field-set-group-name.test.tsx` | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (111 of 111) | same |
 | `upstream/field.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (114 of 114) | same |
 | `upstream/file-input-ssr.test.tsx` | 5 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 45.8% (49 of 107) | changed |
+| `upstream/form-ssr.test.tsx` | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (112 of 112) | same |
 | `upstream/forms-ssr.test.tsx` | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (316 of 316) | same |
 | `upstream/hidden-until-found.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (178 of 178) | same |
 | `upstream/input-cancel-types.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (52 of 52) | same |
 | `upstream/input-reset.test.tsx` | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (125 of 125) | same |
 | `upstream/key-prop-default-key.test.tsx` | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 43.6% (17 of 39) | changed |
+| `upstream/lazy-render.test.tsx` | 5 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | no counterpart | no counterpart |
+| `upstream/lifecycle.test.tsx` | 22 | 0 | 0 | 0 | 22 | 0 | 0 | 0 | no counterpart | no counterpart |
+| `upstream/listbox-ssr.test.tsx` | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (46 of 46) | same |
+| `upstream/live-presence.test.tsx` | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | no counterpart | no counterpart |
+| `upstream/memo-part-reuse.test.tsx` | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | no counterpart | no counterpart |
+| `upstream/menu-asleep.test.tsx` | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | no counterpart | no counterpart |
 | `upstream/menu-final-focus.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (72 of 72) | same |
+| `upstream/menu-router-links.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (73 of 73) | same |
 | `upstream/menu-shortcut-platform.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (43 of 43) | same |
 | `upstream/menu-unnamed-radio.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (52 of 52) | same |
 | `upstream/menubar-ssr.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (63 of 63) | same |
+| `upstream/merge.test.tsx` | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | no counterpart | no counterpart |
 | `upstream/navigation-menu-ssr.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (67 of 67) | same |
 | `upstream/number-input.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (136 of 136) | same |
+| `upstream/otp-input-aria.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (27 of 27) | same |
+| `upstream/parts.test.tsx` | 4 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 81.3% (117 of 144) | same |
+| `upstream/password-pagination-ssr.test.tsx` | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (96 of 96) | same |
 | `upstream/popover-nested-open-shows.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (48 of 48) | same |
 | `upstream/popover-suspense-trigger.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (50 of 50) | same |
 | `upstream/popover.ssr.test.tsx` | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (109 of 109) | same |
 | `upstream/presentation.ssr.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (108 of 108) | same |
+| `upstream/preview.test.tsx` | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | no counterpart | no counterpart |
+| `upstream/prompt-input-ssr.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (41 of 41) | same |
 | `upstream/rename-focused-option.test.tsx` | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 15.1% (8 of 53) | changed |
 | `upstream/rename-focused.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (76 of 76) | same |
 | `upstream/resizable-ssr.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (27 of 27) | same |
@@ -86,14 +114,26 @@ Result: **PASS**
 | `upstream/select-item-own-disabled.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (59 of 59) | same |
 | `upstream/select-items-search.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (63 of 63) | same |
 | `upstream/select-resting-pointer.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (70 of 70) | same |
+| `upstream/select-search-flush-sync.test.tsx` | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | no counterpart | no counterpart |
+| `upstream/select-ssr.test.tsx` | 10 | 9 | 0 | 1 | 0 | 0 | 0 | 0 | 91.2% (187 of 205) | same |
+| `upstream/select-value-ssr.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (84 of 84) | same |
 | `upstream/select-value.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (95 of 95) | same |
+| `upstream/separator.test.tsx` | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 97.0% (32 of 33) | same |
 | `upstream/slider-field.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (57 of 57) | same |
 | `upstream/slider-ssr.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (56 of 56) | same |
+| `upstream/slot-events.test.tsx` | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | no counterpart | no counterpart |
+| `upstream/slot-state.test.tsx` | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | no counterpart | no counterpart |
+| `upstream/ssr.test.tsx` | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (99 of 99) | same |
+| `upstream/switch-async-agent.test.tsx` | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | no counterpart | no counterpart |
+| `upstream/tabs-late-default.test.tsx` | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | no counterpart | no counterpart |
 | `upstream/tabs-ssr.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (44 of 44) | same |
 | `upstream/toggle-group-controller-values.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (60 of 60) | same |
 | `upstream/toggle-ssr.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (39 of 39) | same |
 | `upstream/tooltip.ssr.test.tsx` | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (94 of 94) | same |
+| `upstream/tree-current-parts.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (59 of 59) | same |
+| `upstream/tree-hydration.test.tsx` | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | no counterpart | no counterpart |
 | `upstream/tree-items-build.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (52 of 52) | same |
+| `upstream/tree-wrapped-group.test.tsx` | 3 | 1 | 0 | 2 | 0 | 0 | 0 | 0 | 83.9% (47 of 56) | same |
 | `upstream/trigger-focusable-when-disabled.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (78 of 78) | same |
 | `upstream/value-wrapper-strict-mode.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (60 of 60) | same |
 
@@ -103,14 +143,53 @@ The test was rewritten to run on Effect UI; its premise must be the same as the 
 
 | Original file | Tests | Reason |
 | --- | --- | --- |
+| `upstream/accordion-ssr.test.tsx` | all 2 | React writes `hidden` as a boolean, so its server markup has no `until-found`. Effect UI writes the value, so the expectation is hidden="until-found". |
 | `upstream/author-attributes-ssr.test.tsx` | all 2 | The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and renderToString becomes HtmlServer.renderToHtml. The markup it asserts is the original's. |
 | `upstream/calendar-ssr.test.tsx` | all 2 | The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and renderToString becomes HtmlServer.renderToHtml. The markup it asserts is the original's. |
 | `upstream/close-actions.test.tsx` | all 2 | The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's. |
+| `upstream/collapsible-ssr.test.tsx` | all 3 | React writes `hidden` as a boolean, so its server markup has no `until-found`. Effect UI writes the value, so the expectation is hidden="until-found". |
 | `upstream/color-picker-presets-popover.test.tsx` | all 2 | The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's. |
 | `upstream/exports.test.ts` | all 2 | This package has a root entry and one export map that points into dist, so the test maps the root key to index, checks both files of each entry and compares the keys with the export map of @ui-sdk/react instead of with publishConfig. |
 | `upstream/file-input-ssr.test.tsx` | all 5 | The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and renderToString becomes HtmlServer.renderToHtml. The markup it asserts is the original's. |
 | `upstream/key-prop-default-key.test.tsx` | all 1 | The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's. |
 | `upstream/rename-focused-option.test.tsx` | all 1 | The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's. |
+| `upstream/separator.test.tsx` | all 1 | The markup has the same attributes in another order: the view's own come first. |
+
+## not-applicable
+
+Allowed only for a concept that cannot exist outside React. Hard to port is not a reason.
+
+| Original file | Tests | Concept | Reason |
+| --- | --- | --- | --- |
+| `upstream/author-ids.test.tsx` | 1: a tab and its panel in one Suspense boundary that hydrates late match the server HTML | react-only | Suspense boundaries that hydrate late do not exist in Effect UI. |
+| `upstream/docs-walkthrough.test.tsx` | all 2 | react-only | The test compiles the React samples of the project's documentation. |
+| `upstream/field-error-ids.test.tsx` | all 1 | react-only | The test hides an error with React.Activity, which keeps a hidden tree mounted. |
+| `upstream/lazy-render.test.tsx` | all 5 | react-only | The tests render parts with React.lazy elements inside Suspense. Effect UI has neither: a view is a plain function and its elements are there when it returns. |
+| `upstream/memo-part-reuse.test.tsx` | all 4 | react-only | The tests count how often React.memo components around a part render. Effect UI has no memo components. |
+| `upstream/parts.test.tsx` | 1: a collapsible that Suspense hid and showed again opens and points at its panel | react-only | Suspense hides a mounted tree and shows it again. Effect UI has no such state. |
+| `upstream/parts.test.tsx` | 1: a part keeps its committed props when a transition with new ones suspends | react-only | startTransition and a suspended render do not exist in Effect UI. |
+| `upstream/select-search-flush-sync.test.tsx` | all 1 | react-only | The test calls ReactDOM.flushSync in an input handler. Effect UI draws after its update and has no such call. |
+| `upstream/select-ssr.test.tsx` | 1: server rendering a select with composed items, before they mount › items in a component of your own show their label when it takes the value and label | react-only | React's select reads `value` and `label` from the JSX props of an author's component. A component call in an Effect UI view has no props that a parent can read; the item takes `label` itself, or is drawn by a plain function. |
+| `upstream/switch-async-agent.test.tsx` | all 1 | react-only | The test runs the React example component of the project's documentation. |
+| `upstream/tabs-late-default.test.tsx` | all 3 | react-only | The tests load tabs with React.lazy inside Suspense, so that they bind late. |
+| `upstream/tree-hydration.test.tsx` | all 1 | react-only | The test makes hydration yield inside a branch with Suspense and startTransition. Effect UI hydrates a page without yielding inside a component. |
+| `upstream/tree-wrapped-group.test.tsx` | 2: a group inside a component of your own makes its item a branch; a collapsed wrapped group makes its item a collapsed branch | react-only | React's tree learns from context that a component of the author's drew a group. Here the view says so with the item's `branch` prop. |
+
+## not-exposed
+
+Tests of an API this adapter does not expose.
+
+| Original file | Tests | API |
+| --- | --- | --- |
+| `upstream/compose-popover.test.tsx` | all 2 | `usePrimitive, usePart` |
+| `upstream/concurrent.test.tsx` | all 12 | `usePrimitive, usePart` |
+| `upstream/lifecycle.test.tsx` | all 22 | `usePrimitive, usePart` |
+| `upstream/live-presence.test.tsx` | all 1 | `usePrimitive, usePart` |
+| `upstream/menu-asleep.test.tsx` | all 1 | `usePrimitive, usePart` |
+| `upstream/merge.test.tsx` | all 8 | `mergeProps, mergeRefs, renderElement` |
+| `upstream/preview.test.tsx` | all 16 | `usePrimitive, usePart` |
+| `upstream/slot-events.test.tsx` | all 1 | `usePrimitive, usePart` |
+| `upstream/slot-state.test.tsx` | all 3 | `usePrimitive, usePart` |
 
 ## Test files only in the port
 
@@ -185,6 +264,7 @@ The test was rewritten to run on Effect UI; its premise must be the same as the 
 | `test/base/tree.test.ts` | 2 |
 | `test/base/virtualizer-find.test.ts` | 1 |
 | `test/base/with-features.test.ts` | 2 |
+| `test/color-picker-input-keys.test.ts` | 1 |
 | `test/connected-context-trigger.test.ts` | 1 |
 | `test/container.test.ts` | 10 |
 | `test/controlled-reset.test.ts` | 1 |

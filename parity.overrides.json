@@ -39,6 +39,159 @@
       "kind": "adapted",
       "file": "upstream/rename-focused-option.test.tsx",
       "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lazy-render.test.tsx",
+      "concept": "react-only",
+      "reason": "The tests render parts with React.lazy elements inside Suspense. Effect UI has neither: a view is a plain function and its elements are there when it returns."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/memo-part-reuse.test.tsx",
+      "concept": "react-only",
+      "reason": "The tests count how often React.memo components around a part render. Effect UI has no memo components."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/select-search-flush-sync.test.tsx",
+      "concept": "react-only",
+      "reason": "The test calls ReactDOM.flushSync in an input handler. Effect UI draws after its update and has no such call."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/tabs-late-default.test.tsx",
+      "concept": "react-only",
+      "reason": "The tests load tabs with React.lazy inside Suspense, so that they bind late."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/tree-hydration.test.tsx",
+      "concept": "react-only",
+      "reason": "The test makes hydration yield inside a branch with Suspense and startTransition. Effect UI hydrates a page without yielding inside a component."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/field-error-ids.test.tsx",
+      "concept": "react-only",
+      "reason": "The test hides an error with React.Activity, which keeps a hidden tree mounted."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/switch-async-agent.test.tsx",
+      "concept": "react-only",
+      "reason": "The test runs the React example component of the project's documentation."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/docs-walkthrough.test.tsx",
+      "concept": "react-only",
+      "reason": "The test compiles the React samples of the project's documentation."
+    },
+    {
+      "kind": "not-exposed",
+      "file": "upstream/compose-popover.test.tsx",
+      "api": "usePrimitive, usePart"
+    },
+    {
+      "kind": "not-exposed",
+      "file": "upstream/concurrent.test.tsx",
+      "api": "usePrimitive, usePart"
+    },
+    {
+      "kind": "not-exposed",
+      "file": "upstream/lifecycle.test.tsx",
+      "api": "usePrimitive, usePart"
+    },
+    {
+      "kind": "not-exposed",
+      "file": "upstream/live-presence.test.tsx",
+      "api": "usePrimitive, usePart"
+    },
+    {
+      "kind": "not-exposed",
+      "file": "upstream/menu-asleep.test.tsx",
+      "api": "usePrimitive, usePart"
+    },
+    {
+      "kind": "not-exposed",
+      "file": "upstream/preview.test.tsx",
+      "api": "usePrimitive, usePart"
+    },
+    {
+      "kind": "not-exposed",
+      "file": "upstream/slot-events.test.tsx",
+      "api": "usePrimitive, usePart"
+    },
+    {
+      "kind": "not-exposed",
+      "file": "upstream/slot-state.test.tsx",
+      "api": "usePrimitive, usePart"
+    },
+    {
+      "kind": "not-exposed",
+      "file": "upstream/merge.test.tsx",
+      "api": "mergeProps, mergeRefs, renderElement"
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/author-ids.test.tsx",
+      "test": "a tab and its panel in one Suspense boundary that hydrates late match the server HTML",
+      "concept": "react-only",
+      "reason": "Suspense boundaries that hydrate late do not exist in Effect UI."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/parts.test.tsx",
+      "test": "a collapsible that Suspense hid and showed again opens and points at its panel",
+      "concept": "react-only",
+      "reason": "Suspense hides a mounted tree and shows it again. Effect UI has no such state."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/parts.test.tsx",
+      "test": "a part keeps its committed props when a transition with new ones suspends",
+      "concept": "react-only",
+      "reason": "startTransition and a suspended render do not exist in Effect UI."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/tree-wrapped-group.test.tsx",
+      "test": "a group inside a component of your own makes its item a branch",
+      "concept": "react-only",
+      "reason": "React's tree learns from context that a component of the author's drew a group. Here the view says so with the item's `branch` prop."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/tree-wrapped-group.test.tsx",
+      "test": "a collapsed wrapped group makes its item a collapsed branch",
+      "concept": "react-only",
+      "reason": "React's tree learns from context that a component of the author's drew a group. Here the view says so with the item's `branch` prop."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/select-ssr.test.tsx",
+      "describe": [
+        "server rendering a select with composed items, before they mount"
+      ],
+      "test": "items in a component of your own show their label when it takes the value and label",
+      "concept": "react-only",
+      "reason": "React's select reads `value` and `label` from the JSX props of an author's component. A component call in an Effect UI view has no props that a parent can read; the item takes `label` itself, or is drawn by a plain function."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/collapsible-ssr.test.tsx",
+      "reason": "React writes `hidden` as a boolean, so its server markup has no `until-found`. Effect UI writes the value, so the expectation is hidden=\"until-found\"."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/accordion-ssr.test.tsx",
+      "reason": "React writes `hidden` as a boolean, so its server markup has no `until-found`. Effect UI writes the value, so the expectation is hidden=\"until-found\"."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/separator.test.tsx",
+      "reason": "The markup has the same attributes in another order: the view's own come first."
     }
   ]
 }

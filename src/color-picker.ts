@@ -15,7 +15,7 @@ const ColorPicker = /* @__PURE__ */ createParts(colorPicker, {
   swatches: "div",
   "swatch-item": "button",
   "hidden-input": "input",
-})
+}, { numbered: ["input"] })
 
 export { createColorPickerController } from "@ui-sdk/core/color-picker"
 export type {
