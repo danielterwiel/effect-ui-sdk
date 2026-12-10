@@ -68,6 +68,24 @@ const forms = submitting.map(
   })
 )
 
+const hover = (id: string): Step => ({ type: "hover", target: `[data-testid=${id}]` })
+const wait = (ms: number): Step => ({ type: "wait", ms })
+
+const openedByHand = [hover("trigger"), wait(300), click("trigger")]
+
+const scrollArrows: ReadonlyArray<Scenario> = [
+  {
+    name: "select scroll arrows hide where the list ends",
+    subject: "selectScrollArrows",
+    steps: [...openedByHand, call("arrows"), call("middle"), call("arrows"), key("End"), call("arrows"), key("Home"), call("arrows")]
+  },
+  {
+    name: "select scroll arrows scroll the list while the pointer is on them",
+    subject: "selectScrollArrows",
+    steps: [...openedByHand, hover("down"), wait(2500), call("arrows"), hover("up"), wait(2500), call("arrows"), key("Escape")]
+  }
+]
+
 export const suite: OracleSuite = {
   scenarios: [
     { name: "collapsible opens and closes", subject: "collapsible", steps: [click("trigger"), click("trigger")] },
@@ -105,7 +123,8 @@ export const suite: OracleSuite = {
     { name: "switch by pointer and keyboard", subject: "switch", steps: [click("switch"), ...keys("Space", "Enter")] },
     { name: "tooltip by focus, closed with Escape", subject: "tooltip", steps: [key("Tab"), key("Escape"), key("Tab")] },
     ...containers,
-    ...forms
+    ...forms,
+    ...scrollArrows
   ],
   generated: [
     {

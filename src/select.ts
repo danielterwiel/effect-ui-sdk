@@ -28,6 +28,8 @@ const Select = /* @__PURE__ */ createParts(
     status: "div",
     clear: "button",
     arrow: "div",
+    "scroll-up-arrow": "div",
+    "scroll-down-arrow": "div",
     "form-input": "input",
     "value-input": "input",
   },
