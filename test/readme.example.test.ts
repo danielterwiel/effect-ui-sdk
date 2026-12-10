@@ -13,6 +13,7 @@ const readmeHolds = (example: string) => {
 const root = path.join(import.meta.dirname, "..")
 const withoutAnimations = (): Array<Animation> => []
 Element.prototype.getAnimations ??= withoutAnimations
+Element.prototype.scrollIntoView ??= () => {}
 const settled = () => new Promise<void>((resolve) => setTimeout(resolve, 30))
 
 describe("the README example", () => {

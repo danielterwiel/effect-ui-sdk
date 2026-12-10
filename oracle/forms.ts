@@ -1,4 +1,4 @@
-import type { MountedSubject } from "./kit/types.ts"
+import type { MountedSubject, SubjectContext } from "./kit/types.ts"
 import { plans } from "./samples.ts"
 
 export const submitting = [
@@ -30,6 +30,14 @@ export const submitting = [
 export type Submitting = (typeof submitting)[number]
 
 export const choices = plans.filter((plan) => !plan.disabled)
+
+export const reportSubmits = ({ root, callback }: SubjectContext) => {
+  const submitted = callback("submit")
+  root.addEventListener("submit", (event) => {
+    event.preventDefault()
+    submitted()
+  })
+}
 
 export const commands = (root: HTMLElement): NonNullable<MountedSubject["commands"]> => ({
   submitted: () =>

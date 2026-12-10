@@ -18,7 +18,7 @@ import { fromText, TokenInput, TokenInputEditor } from "@ui-sdk/react/token-inpu
 import type { ReactNode } from "react"
 import { flushSync } from "react-dom"
 import { createRoot } from "react-dom/client"
-import { choices, commands, type Submitting, submitting } from "./forms.ts"
+import { choices, commands, reportSubmits, type Submitting, submitting } from "./forms.ts"
 import type { Subject, Subjects } from "./kit/types.ts"
 
 const selectParts = [
@@ -175,7 +175,9 @@ const views: Record<Submitting, () => ReactNode> = {
 
 const subject =
   (name: Submitting): Subject =>
-  ({ root }) => {
+  (context) => {
+    const { root } = context
+    reportSubmits(context)
     const reactRoot = createRoot(root)
     flushSync(() => {
       reactRoot.render(

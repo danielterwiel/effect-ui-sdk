@@ -18,7 +18,7 @@ import { Slider } from "../src/slider.ts"
 import { Switch } from "../src/switch.ts"
 import { TimeInput } from "../src/time-input.ts"
 import { fromText, TokenInput } from "../src/token-input.ts"
-import { choices, commands, type Submitting, submitting } from "./forms.ts"
+import { choices, commands, reportSubmits, type Submitting, submitting } from "./forms.ts"
 import type { Subject, Subjects } from "./kit/types.ts"
 
 type H = Html.H<never>
@@ -268,7 +268,9 @@ const views: Record<Submitting, (h: H) => Drawn> = {
 
 const subject =
   (name: Submitting): Subject =>
-  async ({ root }) => {
+  async (context) => {
+    const { root } = context
+    reportSubmits(context)
     const App = Html.component({ name: `Form-${name}`, model: Schema.Null, message: Schema.Never }).make({
       init: () => null,
       update: ($) => $.model,

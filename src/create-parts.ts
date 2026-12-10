@@ -134,15 +134,21 @@ const withOwnParts = (h: unknown, view: AuthorView): AuthorView => {
   }
   const complete: AuthorView = (parts) => {
     const pass = rendering
-    const content = view(parts)
-    return pass && pass.drawn.length > 0
-      ? addOwnParts(
-          pass,
-          pass.drawn,
-          h as Helpers,
-          content as View.Content<never>
-        )
-      : content
+    try {
+      const content = view(parts)
+      return pass && pass.drawn.length > 0
+        ? addOwnParts(
+            pass,
+            pass.drawn,
+            h as Helpers,
+            content as View.Content<never>
+          )
+        : content
+    } finally {
+      if (pass) {
+        pass.drawn = []
+      }
+    }
   }
   viewsWithOwnParts.set(view, { h, view: complete })
   return complete
