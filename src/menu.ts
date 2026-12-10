@@ -21,6 +21,7 @@ const Menu = /* @__PURE__ */ createParts(
   },
   {
     ownKey: ["viewport"],
+    keyBy: { "radio-group": "name" },
     optional: {
       "context-trigger": "div",
       "checkbox-item": "div",
