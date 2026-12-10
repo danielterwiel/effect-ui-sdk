@@ -16,7 +16,7 @@
     "knownFailingOutsideOriginals": 0,
     "skippedUpstream": 0,
     "fewerExpectsWithReason": 0,
-    "extraPortTests": 271,
+    "extraPortTests": 277,
     "pairedUpstreamLines": 472,
     "pairedUnchangedLines": 201,
     "problems": 0
@@ -756,6 +756,10 @@
     {
       "file": "test/container.test.ts",
       "tests": 10
+    },
+    {
+      "file": "test/early-window.test.ts",
+      "tests": 6
     },
     {
       "file": "test/item-labels-ssr.test.ts",

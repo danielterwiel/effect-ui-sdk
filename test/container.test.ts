@@ -208,7 +208,7 @@ describe("the container option", () => {
     expect(homes.every((home) => home.hidden && home.childNodes.length === 0)).toBe(true)
   })
 
-  it("leaves a drawer in place, whatever its container: moved, its backdrop ends above its content", async () => {
+  it("renders a drawer's backdrop and viewport into the container, in that order, with the content inside the viewport", async () => {
     target = document.body.appendChild(document.createElement("div"))
     const Sheet = Html.component({ name: "ContainerDrawer", model: Schema.Null, message: Schema.Never }).make({
       init: () => null,
@@ -230,9 +230,14 @@ describe("the container option", () => {
     })
     mounted = await mountProduction(Sheet, {})
     await settled()
-    expect(mounted.container.querySelector("[data-slot=drawer-viewport] > [data-slot=drawer-content]")).not.toBeNull()
-    expect(mounted.container.querySelector("[data-slot=drawer-backdrop]")).not.toBeNull()
-    expect(mounted.container.querySelector("[data-ui-sdk-home]")).toBeNull()
+    expect([...target.children].map((child) => child.getAttribute("data-slot"))).toEqual([
+      "drawer-backdrop",
+      "drawer-viewport"
+    ])
+    expect(target.querySelector("[data-slot=drawer-viewport] > [data-slot=drawer-content] h2")?.textContent).toBe("Title")
+    expect(mounted.container.querySelectorAll("[data-ui-sdk-home]").length).toBe(2)
+    await mounted.unmount()
+    mounted = undefined
     expect(target.childNodes.length).toBe(0)
   })
 })

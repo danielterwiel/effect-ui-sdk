@@ -613,6 +613,25 @@ function withText<B extends View.ElementBuilder<any, any, any, any>>(
   return typeof document === "undefined" ? filled.prop("value", value) : filled
 }
 
+function attrsWhenPlaced<Msg, R>(
+  element: View.Element<Msg, R>,
+  make: () => Record<string, string | undefined>
+): View.Element<Msg, R> {
+  let made: Record<string, string | undefined> | undefined
+  const now = () => (made ??= { ...element.attrs, ...make() })
+  const attrs = new Proxy({} as Record<string, string>, {
+    get: (_target, name) => now()[name as string],
+    has: (_target, name) => name in now(),
+    ownKeys: () => Object.keys(now()),
+    getOwnPropertyDescriptor: (_target, name) => ({
+      value: now()[name as string],
+      enumerable: true,
+      configurable: true,
+    }),
+  })
+  return { ...element, attrs }
+}
+
 function keepAttrs(el: HTMLElement, part: Part, shown: Shown) {
   let current = { part, shown }
   let onElement: Record<string, unknown> = { ...shown.attrs }
@@ -774,6 +793,25 @@ function unbindFrom(part: Part, el: HTMLElement) {
   }
 }
 
+const placements = new WeakMap<Element, () => void>()
+
+const PlacePart = Mount.make(
+  "PlacePart",
+  { args: { target: Schema.Any }, beforeCommit: true },
+  (home: unknown, { target }) =>
+    Effect.sync(() => {
+      const el = (home as HTMLElement).firstElementChild
+      const unplace =
+        el?.isConnected && !served.has(el)
+          ? placeIn(el, target as PopupTarget)
+          : undefined
+      if (el && unplace) {
+        placements.set(el, unplace)
+      }
+      return Component.noop
+    })
+)
+
 const BindPart = Mount.makeStream(
   "BindPart",
   { args: BindArgs },
@@ -806,7 +844,8 @@ const BindPart = Mount.makeStream(
             }
             if (el.isConnected) {
               placed = true
-              unplace = target && placeIn(el, target)
+              unplace = placements.get(el) ?? (target && placeIn(el, target))
+              placements.delete(el)
               bindTo(current, el)
             } else {
               waiting = requestAnimationFrame(place)
@@ -1170,7 +1209,7 @@ type PartsOptions = {
   readonly textValue?: ReadonlyArray<string>
   readonly madeValue?: ReadonlyArray<string>
   readonly ownKey?: ReadonlyArray<string>
-  readonly staysInPlace?: boolean
+  readonly claimsInPageOrder?: boolean
   readonly itemLabels?: {
     readonly item: string
     readonly besides: ReadonlyArray<string>
@@ -1906,13 +1945,24 @@ function createParts<
             const content = options.serverContent?.[slot]
             const text = options.textValue?.includes(slot)
             const shown = {} as Shown
-            const target = options.staysInPlace
-              ? undefined
-              : targetOf(slot, own, p.props as Record<string, unknown>)
+            const target = targetOf(
+              slot,
+              own,
+              p.props as Record<string, unknown>
+            )
             const bound = builder
               .forward((node) => {
                 const author = node.elementAttrs
                 takeOwnId(part, author.id)
+                if (
+                  options.claimsInPageOrder &&
+                  typeof document === "undefined" &&
+                  node.hooks === undefined
+                ) {
+                  return attrsWhenPlaced(View.build(node, []), () =>
+                    mergeAttrs(author, partAttrs(part, own), yielded)
+                  )
+                }
                 const given =
                   native && nativeAttrs(author, native(own, p.props, node.tag))
                 const attrs: Record<string, string | undefined> = {
@@ -1956,6 +2006,7 @@ function createParts<
                     .attrs({ [homeAttr]: slot, hidden: "" })
                     .key(`${homeAttr}:${model.core.id}:${slot}`)
                     .on(relayed, () => undefined)
+                    .onMount(PlacePart({ target }))
                     .children(node)
                 )
               : bound

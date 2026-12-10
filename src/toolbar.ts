@@ -11,7 +11,10 @@ const Toolbar = /* @__PURE__ */ createParts(
     group: "div",
     separator: "div",
   },
-  { yieldTo: { button: ["data-slot"], input: ["data-slot"] } }
+  {
+    yieldTo: { button: ["data-slot"], input: ["data-slot"] },
+    claimsInPageOrder: true,
+  }
 )
 
 export { createToolbarController } from "@ui-sdk/core/toolbar"

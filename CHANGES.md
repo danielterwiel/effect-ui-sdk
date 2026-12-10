@@ -16,8 +16,8 @@ By file:
 | `create-parts.ts` | Three index reads carry a non-null assertion, for `noUncheckedIndexedAccess`. |
 | `overlays.ts` | A toast's cancel button passes `action` only when the toast has an `onCancel`, for `exactOptionalPropertyTypes`. |
 | `create-parts.ts` | The `container` option is honoured: a `backdrop`, `content`, `viewport` or `region` part whose component or part props name a container renders inside a hidden element that stays in place, and its mount moves the part into the container and back (see `portal.ts`). The base ignored the option. |
-| `drawer.ts` | The drawer stays in place whatever its `container` (`staysInPlace`): moved, its backdrop ended above its content in the top layer. |
-| `create-parts.ts` | New option `staysInPlace`: the component's parts ignore `container`. |
+| `toolbar.ts` | `claimsInPageOrder`: on the server a toolbar item's attributes are made when its element is placed, so the single tab stop goes to the first item in the page. |
+| `create-parts.ts` | A moved part is placed by its place holder's own mount (`PlacePart`, `beforeCommit`), before any part binds: a content that was shown before its viewport moved left the top layer and came back under its backdrop (the drawer). |
 | `portal.ts` | A `content` part whose place is inside a `viewport` part (a sheet) stays a child of that viewport, which is what moves. |
 | `create-parts.ts`, `select.ts`, `combobox.ts` | New option `itemLabels`, set for the select and the combobox: before the author's view runs, the items of a closed list are read ahead from that view (called once more with every part present and parts that only mark the elements), and the labels of the selected values are handed to the core's `learnLabels`, as `@ui-sdk/react` does from its children. The server markup then shows the label; the base showed the raw value until the items mounted. In the page the view is read ahead only while a selected value has no label yet. |
 | `portal.ts` | New file, written here: moves a popup part into its container, and relays the events inside it to the element that holds its place, so that Effect UI's handlers of the view still run. |

@@ -15,7 +15,7 @@ const Drawer = /* @__PURE__ */ createParts(
     handle: "button",
     outlet: "div",
   },
-  { ownKey: ["viewport"], staysInPlace: true }
+  { ownKey: ["viewport"] }
 )
 
 const ConnectedDrawer = /* @__PURE__ */ createConnected(drawer, {
