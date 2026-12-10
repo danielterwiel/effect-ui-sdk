@@ -35,6 +35,7 @@ By file:
 | `create-parts.ts` | The element that holds the place of a moved part is keyed by its container too: when the `container` of an open popup changes, the popup is drawn again in the new one. Before, its element was moved, which took it out of the top layer, and the page behind it stayed inert. |
 | `own-parts.ts` | New file, written here: the rules for the hidden form controls that `@ui-sdk/react` draws itself. |
 | `create-parts.ts` and the files of the components with a `name` | `ownParts`: a hidden form control that the view did not place is drawn by the package, so a form submits what it submits with `@ui-sdk/react`. `startsWithValue`: the input of a number input, an OTP input and a date picker keeps its first value as its default, as React's `defaultValue` does, for a form reset. |
+| `create-parts.ts`, `field.ts` and the files of the components with a `name` | `joinsField`, `ownsControl`: the component whose element `field.control` decorates takes the field's `name` and `disabled`, and the field does not name the visible input of a component that names its own. Before, a combobox, a number input or a date picker in a named field submitted its text too. |
 | `select.ts` | The parts `scroll-up-arrow` and `scroll-down-arrow`, which the base left out. |
 | `menu.ts` | A radio group is found again by its `name`, not by its value: with a `name`, a controlled value that changed made another group and no item was checked. |
 
