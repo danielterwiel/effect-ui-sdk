@@ -48,24 +48,6 @@
     },
     {
       "kind": "not-applicable",
-      "file": "upstream/memo-part-reuse.test.tsx",
-      "concept": "react-only",
-      "reason": "The tests count how often React.memo components around a part render. Effect UI has no memo components."
-    },
-    {
-      "kind": "not-applicable",
-      "file": "upstream/select-search-flush-sync.test.tsx",
-      "concept": "react-only",
-      "reason": "The test calls ReactDOM.flushSync in an input handler. Effect UI draws after its update and has no such call."
-    },
-    {
-      "kind": "not-applicable",
-      "file": "upstream/tabs-late-default.test.tsx",
-      "concept": "react-only",
-      "reason": "The tests load tabs with React.lazy inside Suspense, so that they bind late."
-    },
-    {
-      "kind": "not-applicable",
       "file": "upstream/tree-hydration.test.tsx",
       "concept": "react-only",
       "reason": "The test makes hydration yield inside a branch with Suspense and startTransition. Effect UI hydrates a page without yielding inside a component."
@@ -75,58 +57,6 @@
       "file": "upstream/field-error-ids.test.tsx",
       "concept": "react-only",
       "reason": "The test hides an error with React.Activity, which keeps a hidden tree mounted."
-    },
-    {
-      "kind": "not-applicable",
-      "file": "upstream/switch-async-agent.test.tsx",
-      "concept": "react-only",
-      "reason": "The test runs the React example component of the project's documentation."
-    },
-    {
-      "kind": "not-applicable",
-      "file": "upstream/docs-walkthrough.test.tsx",
-      "concept": "react-only",
-      "reason": "The test compiles the React samples of the project's documentation."
-    },
-    {
-      "kind": "not-exposed",
-      "file": "upstream/compose-popover.test.tsx",
-      "api": "usePrimitive, usePart"
-    },
-    {
-      "kind": "not-exposed",
-      "file": "upstream/concurrent.test.tsx",
-      "api": "usePrimitive, usePart"
-    },
-    {
-      "kind": "not-exposed",
-      "file": "upstream/lifecycle.test.tsx",
-      "api": "usePrimitive, usePart"
-    },
-    {
-      "kind": "not-exposed",
-      "file": "upstream/live-presence.test.tsx",
-      "api": "usePrimitive, usePart"
-    },
-    {
-      "kind": "not-exposed",
-      "file": "upstream/menu-asleep.test.tsx",
-      "api": "usePrimitive, usePart"
-    },
-    {
-      "kind": "not-exposed",
-      "file": "upstream/preview.test.tsx",
-      "api": "usePrimitive, usePart"
-    },
-    {
-      "kind": "not-exposed",
-      "file": "upstream/slot-events.test.tsx",
-      "api": "usePrimitive, usePart"
-    },
-    {
-      "kind": "not-exposed",
-      "file": "upstream/slot-state.test.tsx",
-      "api": "usePrimitive, usePart"
     },
     {
       "kind": "not-exposed",
@@ -155,30 +85,6 @@
       "reason": "startTransition and a suspended render do not exist in Effect UI."
     },
     {
-      "kind": "not-applicable",
-      "file": "upstream/tree-wrapped-group.test.tsx",
-      "test": "a group inside a component of your own makes its item a branch",
-      "concept": "react-only",
-      "reason": "React's tree learns from context that a component of the author's drew a group. Here the view says so with the item's `branch` prop."
-    },
-    {
-      "kind": "not-applicable",
-      "file": "upstream/tree-wrapped-group.test.tsx",
-      "test": "a collapsed wrapped group makes its item a collapsed branch",
-      "concept": "react-only",
-      "reason": "React's tree learns from context that a component of the author's drew a group. Here the view says so with the item's `branch` prop."
-    },
-    {
-      "kind": "not-applicable",
-      "file": "upstream/select-ssr.test.tsx",
-      "describe": [
-        "server rendering a select with composed items, before they mount"
-      ],
-      "test": "items in a component of your own show their label when it takes the value and label",
-      "concept": "react-only",
-      "reason": "React's select reads `value` and `label` from the JSX props of an author's component. A component call in an Effect UI view has no props that a parent can read; the item takes `label` itself, or is drawn by a plain function."
-    },
-    {
       "kind": "adapted",
       "file": "upstream/collapsible-ssr.test.tsx",
       "reason": "React writes `hidden` as a boolean, so its server markup has no `until-found`. Effect UI writes the value, so the expectation is hidden=\"until-found\"."
@@ -192,6 +98,326 @@
       "kind": "adapted",
       "file": "upstream/separator.test.tsx",
       "reason": "The markup has the same attributes in another order: the view's own come first."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/compose-popover.test.tsx",
+      "reason": "The test is written for Effect UI: a component made with React's hooks (usePrimitive, usePart) becomes one made with this package's createParts over the same primitive. What it asserts is the original's."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/live-presence.test.tsx",
+      "reason": "The test is written for Effect UI: a component made with React's hooks (usePrimitive, usePart) becomes one made with this package's createParts over the same primitive. What it asserts is the original's."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/slot-events.test.tsx",
+      "reason": "The test is written for Effect UI: a component made with React's hooks (usePrimitive, usePart) becomes one made with this package's createParts over the same primitive. What it asserts is the original's."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/slot-state.test.tsx",
+      "reason": "The test is written for Effect UI: a component made with React's hooks (usePrimitive, usePart) becomes one made with this package's createParts over the same primitive. What it asserts is the original's."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/menu-asleep.test.tsx",
+      "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's. The menu is this package's Menu, where the original calls usePrimitive with the menu's primitive."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/tabs-late-default.test.tsx",
+      "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's. The default tab comes late because the page's Model shows it later; the original loads it with React.lazy inside Suspense."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/select-search-flush-sync.test.tsx",
+      "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's. The filter is drawn by the page's update; the original calls ReactDOM.flushSync in the input handler."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/switch-async-agent.test.tsx",
+      "reason": "The test is written for Effect UI: React's components and JSX become one component call whose view decorates its own elements, and createRoot with act becomes a mount in a container followed by a wait for the scheduler. What it asserts is the original's. The example page of the project's documentation is written in the test file, with the same steps."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/docs-walkthrough.test.tsx",
+      "reason": "The test is written for Effect UI: the primitive of the documentation page is written in the test file, and its React component becomes one made with this package's createParts. What it asserts is the original's."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/memo-part-reuse.test.tsx",
+      "test": "a memoized part whose className reads state renders again when only that state changes",
+      "reason": "The test is written for Effect UI: a component made with React's hooks (usePrimitive, usePart) becomes one made with this package's createParts over the same primitive. What it asserts is the original's. The memoized item is a lazy piece of the view (`parts.lazy`)."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/memo-part-reuse.test.tsx",
+      "test": "a part given another tag renders that tag",
+      "reason": "The test is written for Effect UI: a component made with React's hooks (usePrimitive, usePart) becomes one made with this package's createParts over the same primitive. What it asserts is the original's."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/memo-part-reuse.test.tsx",
+      "test": "a changed option renders only the memoized parts whose attributes changed",
+      "concept": "react-only",
+      "reason": "It counts the renders of React.memo components. Here a part whose attributes change is written in the page without running the view again."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/memo-part-reuse.test.tsx",
+      "test": "under StrictMode, a changed option still renders only the parts whose attributes changed",
+      "concept": "react-only",
+      "reason": "It counts the renders of React.memo components under StrictMode."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/tree-wrapped-group.test.tsx",
+      "test": "a group inside a component of your own makes its item a branch",
+      "reason": "The item says with its `branch` prop that it has a group. The original's item learns it from React context, through a component of the author's."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/tree-wrapped-group.test.tsx",
+      "test": "a collapsed wrapped group makes its item a collapsed branch",
+      "reason": "The item says with its `branch` prop that it has a group. The original's item learns it from React context, through a component of the author's."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/select-ssr.test.tsx",
+      "test": "items in a component of your own show their label when it takes the value and label",
+      "describe": [
+        "server rendering a select with composed items, before they mount"
+      ],
+      "reason": "The author's component that draws an item is a plain function the view calls, as a component call in an Effect UI view has no props that a parent can read."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "a part subscribes again when the prop it selects on changes",
+      "reason": "The test is written for Effect UI: a component made with React's hooks (usePrimitive, usePart) becomes one made with this package's createParts over the same primitive. What it asserts is the original's."
+    },
+    {
+      "kind": "adapted",
+      "file": "upstream/preview.test.tsx",
+      "test": "a render shows its controlled value over live state that moved on while it rendered",
+      "reason": "The test is written for Effect UI: a component made with React's hooks (usePrimitive, usePart) becomes one made with this package's createParts over the same primitive. What it asserts is the original's."
+    },
+    {
+      "kind": "not-exposed",
+      "file": "upstream/preview.test.tsx",
+      "test": "a handle extended with a context's keys shows what its render shows and follows live state",
+      "api": "extendHandle"
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/preview.test.tsx",
+      "test": "a date picker shows the months of a deferred render as it commits",
+      "concept": "react-only",
+      "reason": "useDeferredValue does not exist in Effect UI."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/concurrent.test.tsx",
+      "test": "a transition to a tab whose panel suspends keeps showing the old tab, like plain state",
+      "concept": "react-only",
+      "reason": "It renders in a transition that suspends (startTransition, Suspense). Effect UI has no render that can be thrown away."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/concurrent.test.tsx",
+      "test": "a tab acts on what's on the page, not on a transition that never committed",
+      "concept": "react-only",
+      "reason": "It renders in a transition that suspends (startTransition, Suspense). Effect UI has no render that can be thrown away."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/concurrent.test.tsx",
+      "test": "tabs Suspense hid and showed again keep their instance, and the agent still reaches them",
+      "concept": "react-only",
+      "reason": "Suspense hides a mounted tree and shows it again. Effect UI has no such state."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/concurrent.test.tsx",
+      "test": "tabs <Activity> hid and showed again start where they were, and keep working",
+      "concept": "react-only",
+      "reason": "<Activity> keeps a hidden tree mounted. Effect UI has no such state."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/concurrent.test.tsx",
+      "test": "a controller stays with the tabs on the page while their replacement suspends",
+      "concept": "react-only",
+      "reason": "It renders in a transition that suspends (startTransition, Suspense). Effect UI has no render that can be thrown away."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/concurrent.test.tsx",
+      "test": "a TriggerMenu from a render React threw away never follows the editor",
+      "concept": "react-only",
+      "reason": "It renders in a transition that suspends (startTransition, Suspense). Effect UI has no render that can be thrown away."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/concurrent.test.tsx",
+      "test": "parts from a render React threw away don't stay with the instance",
+      "concept": "react-only",
+      "reason": "It renders in a transition that suspends (startTransition, Suspense). Effect UI has no render that can be thrown away."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/concurrent.test.tsx",
+      "test": "usePart keeps committed props in event handlers while a transition suspends",
+      "concept": "react-only",
+      "reason": "It renders in a transition that suspends (startTransition, Suspense). Effect UI has no render that can be thrown away."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/concurrent.test.tsx",
+      "test": "a tree item from a render React threw away isn't checked with its folder",
+      "concept": "react-only",
+      "reason": "It renders in a transition that suspends (startTransition, Suspense). Effect UI has no render that can be thrown away."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/concurrent.test.tsx",
+      "test": "a panel stays labelled by its tab's id on the page, not one from a transition that never committed",
+      "concept": "react-only",
+      "reason": "It renders in a transition that suspends (startTransition, Suspense). Effect UI has no render that can be thrown away."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "StrictMode's thrown-away instance is never observed, so scope and secrets hold",
+      "concept": "react-only",
+      "reason": "StrictMode mounts a component twice and throws one instance away. Effect UI mounts once."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "StrictMode's thrown-away TriggerMenu never follows the editor",
+      "concept": "react-only",
+      "reason": "StrictMode mounts a component twice and throws one instance away. Effect UI mounts once."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "<Activity> hid and showed again keeps state that has no default option",
+      "concept": "react-only",
+      "reason": "<Activity> keeps a hidden tree mounted. Effect UI has no such state."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "<Activity> hid and showed again keeps the state of a primitive that binds no element",
+      "concept": "react-only",
+      "reason": "<Activity> keeps a hidden tree mounted. Effect UI has no such state."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "a primitive that binds no element lets its controller go while hidden, and when it leaves",
+      "concept": "react-only",
+      "reason": "<Activity> keeps a hidden tree mounted. Effect UI has no such state."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "<Activity> hid and showed again keeps a field's shown errors",
+      "concept": "react-only",
+      "reason": "<Activity> keeps a hidden tree mounted. Effect UI has no such state."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "an instance hidden and then removed with its elements is destroyed",
+      "concept": "react-only",
+      "reason": "<Activity> keeps a hidden tree mounted. Effect UI has no such state."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "an open dialog rendered $placement leaves the top layer while its <Activity> hides, and comes back",
+      "concept": "react-only",
+      "reason": "<Activity> keeps a hidden tree mounted. Effect UI has no such state."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "a dialog rendered $placement that opens while its <Activity> is hidden shows once it's visible",
+      "concept": "react-only",
+      "reason": "<Activity> keeps a hidden tree mounted. Effect UI has no such state."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "an open dialog rendered $placement that mounts in a hidden <Activity> shows once it's visible",
+      "concept": "react-only",
+      "reason": "<Activity> keeps a hidden tree mounted. Effect UI has no such state."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "a hidden dialog whose content renders nothing yet leaves an open popover in the same container shown",
+      "concept": "react-only",
+      "reason": "<Activity> keeps a hidden tree mounted. Effect UI has no such state."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "a hidden dialog in the body whose content renders nothing yet leaves the page shown",
+      "concept": "react-only",
+      "reason": "<Activity> keeps a hidden tree mounted. Effect UI has no such state."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "an open dialog in the body whose content renders an element after it hides both with its <Activity>",
+      "concept": "react-only",
+      "reason": "<Activity> keeps a hidden tree mounted. Effect UI has no such state."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "an open dialog in a container whose content changes element while its <Activity> hides stays hidden",
+      "concept": "react-only",
+      "reason": "<Activity> keeps a hidden tree mounted. Effect UI has no such state."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "an open dialog in a container keeps the display React gives it while its <Activity> hides",
+      "concept": "react-only",
+      "reason": "<Activity> keeps a hidden tree mounted. Effect UI has no such state."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "an open dialog rendered into a container hides while a Suspense boundary shows its fallback again",
+      "concept": "react-only",
+      "reason": "Suspense hides a mounted tree and shows it again. Effect UI has no such state."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "an open dialog rendered into a container stays shown through StrictMode's second run of its effects",
+      "concept": "react-only",
+      "reason": "StrictMode mounts a component twice and throws one instance away. Effect UI mounts once."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "useAsyncOptions loads once React mounts, not while rendering, and cancels on unmount",
+      "concept": "react-only",
+      "reason": "It mounts the hook under StrictMode, which runs its effects twice. `createAsyncOptions` has its own tests in test/base."
+    },
+    {
+      "kind": "not-applicable",
+      "file": "upstream/lifecycle.test.tsx",
+      "test": "unmounting an open dialog lets the page go in the same commit",
+      "concept": "react-only",
+      "reason": "It takes the dialog away with ReactDOM.flushSync and reads the page inside that commit. Effect UI draws after its update."
     }
   ]
 }

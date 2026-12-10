@@ -110,6 +110,21 @@ describe("server rendering a select with composed items, before they mount", () 
   })
 
 
+  test("items in a component of your own show their label when it takes the value and label", () => {
+    const Plan = ({ value, label }: { value: string; label: string }) => (
+      <SelectItem key={value} value={value}>
+        <SelectItemText>{label}</SelectItemText>
+      </SelectItem>
+    )
+    const html = renderToString(
+      <Select multiple defaultValue={["basic", "pro"]}>
+        <SelectTrigger />
+        <SelectContent>{plans.map((plan) => Plan(plan))}</SelectContent>
+      </Select>
+    )
+    expect(html).toContain("Basic, Pro")
+  })
+
   test("an element with its own value, like an input, isn't taken for an item", () => {
     const objects = plans.map((plan) => ({ id: plan.value, name: plan.label }))
     const html = renderToString(

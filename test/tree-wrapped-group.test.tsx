@@ -39,6 +39,46 @@ async function render(expanded: string[], show = true) {
   return document.querySelector('[role="treeitem"]')!
 }
 
+test("a group inside a component of your own makes its item a branch", async () => {
+  root = createRoot(document.body.appendChild(document.createElement("div")))
+  await React.act(async () =>
+    root!.render(
+      <Tree aria-label="Files" defaultExpanded={["src"]}>
+        <TreeItem value="src" branch>
+          <TreeItemLabel>src</TreeItemLabel>
+          <StyledGroup>
+            <TreeItem value="index">
+              <TreeItemLabel>index.ts</TreeItemLabel>
+            </TreeItem>
+          </StyledGroup>
+        </TreeItem>
+      </Tree>
+    )
+  )
+  const item = document.querySelector('[role="treeitem"]')!
+  expect(item.getAttribute("aria-expanded")).toBe("true")
+})
+
+test("a collapsed wrapped group makes its item a collapsed branch", async () => {
+  root = createRoot(document.body.appendChild(document.createElement("div")))
+  await React.act(async () =>
+    root!.render(
+      <Tree aria-label="Files" defaultExpanded={[]}>
+        <TreeItem value="src" branch>
+          <TreeItemLabel>src</TreeItemLabel>
+          <StyledGroup>
+            <TreeItem value="index">
+              <TreeItemLabel>index.ts</TreeItemLabel>
+            </TreeItem>
+          </StyledGroup>
+        </TreeItem>
+      </Tree>
+    )
+  )
+  const item = document.querySelector('[role="treeitem"]')!
+  expect(item.getAttribute("aria-expanded")).toBe("false")
+  expect(document.querySelectorAll('[role="treeitem"]')).toHaveLength(1)
+})
 
 test("an item whose wrapped group goes away is a leaf again", async () => {
   await render(["src"])
