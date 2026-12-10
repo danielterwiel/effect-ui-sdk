@@ -26,3 +26,19 @@ export const plans = [
   { value: "team", label: "Team", disabled: true },
   { value: "scale", label: "Scale", disabled: false }
 ]
+
+export const shown = [
+  ...names,
+  "alertDialog",
+  "avatar",
+  "checkboxes",
+  "combobox",
+  "contextMenu",
+  "drawer",
+  "menu",
+  "radios",
+  "scrollArea",
+  "select",
+  "switch",
+  "tooltip"
+] as const
