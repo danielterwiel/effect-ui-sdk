@@ -12,6 +12,7 @@ const RadioGroup = /* @__PURE__ */ createParts(
   },
   {
     name: "RadioGroup",
+    joinsField: ["group"],
     ownParts: { root: after("input", ["value", "disabled"]) },
   }
 )

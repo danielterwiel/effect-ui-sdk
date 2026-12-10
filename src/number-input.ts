@@ -18,6 +18,7 @@ const NumberInput = /* @__PURE__ */ createParts(numberInField, {
   "hidden-input": "input",
 }, {
   startsWithValue: ["control"],
+  joinsField: ["control"],
   ownParts: { root: inside("hidden-input"), control: after("hidden-input") },
 })
 

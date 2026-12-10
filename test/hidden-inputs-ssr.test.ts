@@ -4,6 +4,7 @@ import type { View } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { expect, it } from "vitest"
 import { Checkbox } from "../src/checkbox.ts"
+import { Field } from "../src/field.ts"
 import { NumberInput } from "../src/number-input.ts"
 import { OTPInput } from "../src/otp-input.ts"
 import { Select } from "../src/select.ts"
@@ -55,4 +56,22 @@ it("the server markup holds the hidden inputs, so a form works before the page i
   expect(html.match(/aria-label="Code"/g)).toHaveLength(1)
   expect(named(html, "plan")).toHaveLength(1)
   expect(html).toMatch(/<textarea[^>]*name="plan"[^>]*>pro<\/textarea>/)
+})
+
+it("the server markup of a control in a named field names its hidden input only", async () => {
+  const html = await render((h) =>
+    Field(h, {
+      props: { name: "amount" },
+      view: (field) =>
+        field.root(h.div).children(
+          NumberInput(h, {
+            props: { defaultValue: 12.5 },
+            view: (number) => number.root(h.div).children(number.control(field.control(h.input)))
+          })
+        )
+    })
+  )
+  expect(named(html, "amount")).toHaveLength(1)
+  expect(named(html, "amount")[0]).toContain('value="12.5"')
+  expect(named(html, "amount")[0]).toContain('data-slot="number-input-hidden-input"')
 })

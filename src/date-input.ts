@@ -6,7 +6,7 @@ const DateInput = /* @__PURE__ */ createParts(dateInput, {
   root: "div",
   segment: "span",
   "hidden-input": "input",
-}, { ownParts: { root: inside("hidden-input") } })
+}, { joinsField: ["root"], ownParts: { root: inside("hidden-input") } })
 
 export { createDateInputController } from "@ui-sdk/core/date-input"
 export type {

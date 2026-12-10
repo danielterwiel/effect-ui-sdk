@@ -13,7 +13,7 @@ const PasswordInput = /* @__PURE__ */ createParts(
     control: "input",
     toggle: "button",
   },
-  { textValue: ["control"] }
+  { joinsField: ["control"], textValue: ["control"] }
 )
 
 export { createPasswordInputController } from "@ui-sdk/core/password-input"

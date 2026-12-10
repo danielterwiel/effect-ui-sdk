@@ -6,7 +6,7 @@ const TimeInput = /* @__PURE__ */ createParts(timeInput, {
   root: "div",
   segment: "span",
   "hidden-input": "input",
-}, { ownParts: { root: inside("hidden-input") } })
+}, { joinsField: ["root"], ownParts: { root: inside("hidden-input") } })
 
 export { createTimeInputController } from "@ui-sdk/core/time-input"
 export type {

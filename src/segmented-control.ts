@@ -7,7 +7,7 @@ const SegmentedControl = /* @__PURE__ */ createParts(segmentedControl, {
   item: "div",
   input: "input",
   indicator: "span",
-}, { ownParts: { item: after("input", ["value", "disabled"]) } })
+}, { joinsField: ["root"], ownParts: { item: after("input", ["value", "disabled"]) } })
 
 export { createSegmentedControlController } from "@ui-sdk/core/segmented-control"
 export type {

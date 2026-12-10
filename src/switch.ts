@@ -6,7 +6,7 @@ const Switch = /* @__PURE__ */ createParts(switchPrimitive, {
   root: "button",
   input: "input",
   thumb: "span",
-}, { ownParts: { root: after("input") } })
+}, { joinsField: ["root"], ownParts: { root: after("input") } })
 
 export { createSwitchController } from "@ui-sdk/core/switch"
 export type {

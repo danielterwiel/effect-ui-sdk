@@ -21,6 +21,7 @@ const Field = /* @__PURE__ */ createParts(
     control: "input",
   },
   {
+    ownsControl: "control",
     yieldTo: { control: ["data-slot"] },
     madeValue: ["description", "error"],
     native: {

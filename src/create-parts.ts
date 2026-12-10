@@ -71,9 +71,24 @@ class Core {
   lazies = new Map<unknown, Lazy>()
   recording: Recording | undefined = undefined
   firstValues = new Map<string, string>()
+  field: FieldProps | undefined = undefined
 }
 
-type Pass = { round: number; drawn: Array<Drawn> }
+type FieldProps = {
+  readonly name?: string | undefined
+  readonly disabled?: boolean | undefined
+}
+const fieldOf = new WeakMap<object, FieldProps>()
+const namedByComponent = new WeakSet<object>()
+const ownedBy = (node: { readonly owned: ReadonlyArray<View.Owned> }) =>
+  node.owned.flatMap((layer) => (layer.mount ? [layer.mount as object] : []))
+
+type Pass = {
+  round: number
+  run: number
+  drawn: Array<Drawn>
+  joinField: (() => boolean) | undefined
+}
 
 const learn: unique symbol = Symbol("ui-sdk.learn-labels")
 const readAhead = "data-ui-sdk-read-ahead"
@@ -101,7 +116,7 @@ type Ahead = {
 }
 
 type Placed = {
-  round: number
+  run: number
   first: Map<string, number>
   next: Map<string, number>
 }
@@ -113,10 +128,12 @@ const passOf = new WeakMap<object, Pass>()
 const passFor = (owner: { round: number }): Pass => {
   let pass = passOf.get(owner)
   if (!pass) {
-    passOf.set(owner, (pass = { round: owner.round, drawn: [] }))
+    pass = { round: owner.round, run: 0, drawn: [], joinField: undefined }
+    passOf.set(owner, pass)
   }
   if (pass.round !== owner.round) {
     pass.drawn = []
+    pass.run++
   }
   pass.round = owner.round
   return pass
@@ -134,19 +151,26 @@ const withOwnParts = (h: unknown, view: AuthorView): AuthorView => {
   }
   const complete: AuthorView = (parts) => {
     const pass = rendering
+    const drawnBefore = pass?.drawn.slice() ?? []
     try {
-      const content = view(parts)
+      let content = View.toNode(view(parts) as View.Content<never>)
+      if (pass?.joinField?.()) {
+        pass.drawn = drawnBefore
+        pass.run++
+        content = View.toNode(view(parts) as View.Content<never>)
+      }
       return pass && pass.drawn.length > 0
         ? addOwnParts(
             pass,
             pass.drawn,
             h as Helpers,
-            content as View.Content<never>
+            content
           )
         : content
     } finally {
       if (pass) {
         pass.drawn = []
+        pass.joinField = undefined
       }
     }
   }
@@ -1312,6 +1336,8 @@ type PartsOptions = {
     readonly [slot: string]: ReadonlyArray<string>
   }
   readonly startsWithValue?: ReadonlyArray<string>
+  readonly ownsControl?: string
+  readonly joinsField?: ReadonlyArray<string>
   readonly ownParts?: {
     readonly [slot: string]: OwnPartsRule
   }
@@ -1397,7 +1423,11 @@ function createParts<
         )
 
   function optionsOf(core: Core) {
-    const options: Record<string, unknown> = { ...core.props, id: core.id }
+    const options: Record<string, unknown> = {
+      ...core.props,
+      ...inField(core),
+      id: core.id,
+    }
     for (const key of callbacks) {
       if (onlyGiven.has(key) && typeof core.props?.[key] !== "function") {
         delete options[key]
@@ -1412,6 +1442,15 @@ function createParts<
       }
     }
     return options as OptionsOf<P>
+  }
+
+  function inField({ props, field }: Core): FieldProps {
+    return {
+      ...(props?.name === undefined && field?.name !== undefined && !props?.group
+        ? { name: field.name }
+        : {}),
+      ...(field?.disabled ? { disabled: true } : {}),
+    }
   }
 
   function applyOptions(core: Core, options: OptionsOf<P>) {
@@ -1644,10 +1683,10 @@ function createParts<
         if (!found) {
           passes.set(
             pass,
-            (found = { round: pass.round, first: new Map(), next: new Map() })
+            (found = { run: pass.run, first: new Map(), next: new Map() })
           )
-        } else if (found.round !== pass.round) {
-          found.round = pass.round
+        } else if (found.run !== pass.run) {
+          found.run = pass.run
           found.next = new Map(found.first)
         }
         return found
@@ -1704,7 +1743,7 @@ function createParts<
         claim: (view, claimed) =>
           rule
             .parts(props, {
-              options: p.props as Record<string, unknown>,
+              options: { ...p.props, ...inField(model.core) },
               get state() {
                 return (parts as { readonly state: unknown }).state
               },
@@ -1745,6 +1784,41 @@ function createParts<
           }
         },
       })
+
+      const { joinsField } = options
+      const join = (field: FieldProps | undefined) => {
+        const before = inField(model.core)
+        model.core.field = field
+        const now = inField(model.core)
+        if (before.name === now.name && before.disabled === now.disabled) {
+          return false
+        }
+        applyOptions(model.core, optionsOf(model.core))
+        return true
+      }
+      let viewDone = false
+      let controlDrawn = false
+      let fieldAround: FieldProps | undefined
+      const controlIn = (field: FieldProps | undefined) => {
+        if (viewDone) {
+          if (field) {
+            join(field)
+          }
+          return
+        }
+        controlDrawn = true
+        fieldAround = field ?? fieldAround
+      }
+      if (joinsField) {
+        ;(rendering ?? passFor(model.core)).joinField = () => {
+          viewDone = true
+          const joined = controlDrawn && join(fieldAround)
+          if (joined) {
+            model.core.lazies.clear()
+          }
+          return joined
+        }
+      }
 
       const wholeRule = options.ownParts?.[wholeView]
       if (wholeRule) {
@@ -2127,6 +2201,13 @@ function createParts<
               p.props as Record<string, unknown>
             )
             const mount = BindPart({ part, shown, target })
+            const joins = joinsField?.includes(slot)
+            if (joins) {
+              namedByComponent.add(mount)
+            }
+            if (options.ownsControl === slot) {
+              fieldOf.set(mount, p.props)
+            }
             const rule = options.ownParts?.[slot]
             if (rule) {
               const drawn = ownPartsOf(mount, rule, props ?? {})
@@ -2137,6 +2218,13 @@ function createParts<
               .forward((node) => {
                 const author = node.elementAttrs
                 takeOwnId(part, author.id)
+                if (joins) {
+                  controlIn(
+                    ownedBy(node)
+                      .map((layer) => fieldOf.get(layer))
+                      .find((field) => field !== undefined)
+                  )
+                }
                 if (
                   options.claimsInPageOrder &&
                   typeof document === "undefined" &&
@@ -2146,8 +2234,13 @@ function createParts<
                     mergeAttrs(author, partAttrs(part, own), yielded)
                   )
                 }
+                const namesItself =
+                  options.ownsControl === slot &&
+                  ownedBy(node).some((layer) => namedByComponent.has(layer))
                 const given =
-                  native && nativeAttrs(author, native(own, p.props, node.tag))
+                  native && !namesItself
+                    ? nativeAttrs(author, native(own, p.props, node.tag))
+                    : undefined
                 const attrs: Record<string, string | undefined> = {
                   ...given,
                   ...mergeAttrs(author, partAttrs(part, own), yielded),

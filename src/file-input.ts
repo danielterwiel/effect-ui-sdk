@@ -10,7 +10,7 @@ const FileInput = /* @__PURE__ */ createParts(fileInput, {
   list: "div",
   item: "div",
   "item-remove": "button",
-}, { ownParts: { root: inside("input"), trigger: after("input") } })
+}, { joinsField: ["trigger"], ownParts: { root: inside("input"), trigger: after("input") } })
 
 const ConnectedFileInput = /* @__PURE__ */ createConnected(fileInput, {
   trigger: { type: "button" },

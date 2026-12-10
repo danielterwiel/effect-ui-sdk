@@ -36,6 +36,7 @@ const Select = /* @__PURE__ */ createParts(
   {
     itemLabels: { item: "item", besides: ["item-indicator", "item-icon"] },
     ownKey: ["viewport"],
+    joinsField: ["trigger"],
     ownParts: pickerParts,
     optional: {
       "item-icon": "span",

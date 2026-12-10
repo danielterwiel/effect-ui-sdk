@@ -45,6 +45,7 @@ const DatePicker = /* @__PURE__ */ createParts(
     },
     ownKey: ["viewport"],
     startsWithValue: ["input"],
+    joinsField: ["input"],
     ownParts: {
       root: { at: "inside", parts: submitted },
       trigger: { at: "after", parts: submitted },

@@ -18,6 +18,7 @@ const ColorPicker = /* @__PURE__ */ createParts(colorPicker, {
   "hidden-input": "input",
 }, {
   numbered: ["input"],
+  joinsField: ["root"],
   ownParts: { root: inside("hidden-input") },
 })
 

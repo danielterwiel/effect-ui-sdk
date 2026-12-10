@@ -1,5 +1,5 @@
 import { moving } from "./containers.ts"
-import { type Submitting, submitting } from "./forms.ts"
+import { type Control, controls, placesOfTheName, submitting } from "./forms.ts"
 import { defaultCompareOptions, type OracleSuite, type Scenario, type Step } from "./kit/types.ts"
 
 const click = (id: string): Step => ({ type: "click", target: `[data-testid=${id}]` })
@@ -34,7 +34,7 @@ const containers = moving.flatMap((name): ReadonlyArray<Scenario> => [
   }
 ])
 
-const changing: Record<Submitting, ReadonlyArray<Step>> = {
+const changing: Record<Control, ReadonlyArray<Step>> = {
   checkbox: [click("main")],
   checkboxGroup: [click("main"), click("choice-scale")],
   switch: [click("main")],
@@ -57,7 +57,11 @@ const changing: Record<Submitting, ReadonlyArray<Step>> = {
   datePicker: [click("main"), key("End"), key("Backspace"), { type: "type", text: "7" }, key("Enter")],
   datePickerRange: [click("main"), key("End"), key("Backspace"), { type: "type", text: "7" }, key("Enter")],
   tokenInput: [click("main"), { type: "type", text: "!" }],
-  fileInput: [key("Tab")]
+  fileInput: [key("Tab")],
+  autocomplete: [click("main"), { type: "type", text: "!" }],
+  passwordInput: [click("main"), { type: "type", text: "!" }],
+  input: [click("main"), { type: "type", text: "!" }],
+  textarea: [click("main"), { type: "type", text: "!" }]
 }
 
 const forms = submitting.map(
@@ -67,6 +71,21 @@ const forms = submitting.map(
     steps: [call("submitted"), ...changing[name], call("submitted"), call("reset"), call("submitted")]
   })
 )
+
+const fields = controls.flatMap((name): ReadonlyArray<Scenario> => [
+  ...Object.entries(placesOfTheName).map(([place, names]) => ({
+    name: `field around ${name}: the name ${place}`,
+    subject: `field:${name}`,
+    params: names,
+    steps: [call("submitted"), ...changing[name], call("submitted"), call("reset"), call("submitted")]
+  })),
+  {
+    name: `field around ${name}: a disabled field`,
+    subject: `field:${name}`,
+    params: { field: "around", disabled: true },
+    steps: [call("submitted"), key("Tab")]
+  }
+])
 
 const hover = (id: string): Step => ({ type: "hover", target: `[data-testid=${id}]` })
 const wait = (ms: number): Step => ({ type: "wait", ms })
@@ -124,6 +143,7 @@ export const suite: OracleSuite = {
     { name: "tooltip by focus, closed with Escape", subject: "tooltip", steps: [key("Tab"), key("Escape"), key("Tab")] },
     ...containers,
     ...forms,
+    ...fields,
     ...scrollArrows
   ],
   generated: [

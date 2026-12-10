@@ -44,10 +44,19 @@ type Drawn = {
   readonly draw: (part: OwnPart, element: Builder) => Node
 }
 
-const holds = (node: Node, drawn: Drawn) =>
-  node._tag === "Element" &&
-  drawn.mount !== undefined &&
-  !!node.owned?.some((layer) => layer.mount === drawn.mount)
+type ByMount = ReadonlyMap<unknown, Drawn>
+
+const byMountOf = (drawn: Iterable<Drawn>): ByMount =>
+  new Map([...drawn].map((each) => [each.mount, each]))
+
+const heldBy = (node: Element, byMount: ByMount) =>
+  (node.owned ?? []).flatMap((layer) => {
+    const each = layer.mount && byMount.get(layer.mount)
+    return each ? [each] : []
+  })
+
+const byPlace = (a: Drawn, b: Drawn) =>
+  order.indexOf(a.rule.at) - order.indexOf(b.rule.at)
 
 const around = (h: Helpers, nodes: ReadonlyArray<Node>): Element =>
   View.build(
@@ -112,6 +121,7 @@ const pickerParts: Readonly<Record<string, OwnPartsRule>> = {
 
 function placedIn(root: Node, drawn: ReadonlyArray<Drawn>) {
   const placed = new Set<Drawn>()
+  const byMount = byMountOf(drawn)
   let holdsComponents = false
   const visit = (node: Node) => {
     if (placed.size === drawn.length) {
@@ -123,11 +133,7 @@ function placedIn(root: Node, drawn: ReadonlyArray<Drawn>) {
         View.children([node.slots[name]]).forEach(visit)
       }
     } else if (node._tag === "Element") {
-      for (const each of drawn) {
-        if (holds(node, each)) {
-          placed.add(each)
-        }
-      }
+      heldBy(node, byMount).forEach((each) => placed.add(each))
       node.children.forEach(visit)
     }
   }
@@ -150,9 +156,7 @@ function addOwnParts(
   const placed = placedIn(root, drawn)
   const claimed = new Set<string>()
   const wanted = new Map<Drawn, ReadonlyArray<OwnPart>>()
-  for (const each of [...placed].sort(
-    (a, b) => order.indexOf(a.rule.at) - order.indexOf(b.rule.at)
-  )) {
+  for (const each of [...placed].sort(byPlace)) {
     const parts = each.claim(view, claimed)
     if (parts.length > 0) {
       wanted.set(each, parts)
@@ -180,7 +184,10 @@ function addOwnParts(
   }
 
   const atEnd: Array<Node> = []
-  if (root._tag === "Element" && !drawn.some((each) => holds(root, each))) {
+  if (
+    root._tag === "Element" &&
+    heldBy(root, byMountOf(drawn)).length === 0
+  ) {
     for (const each of [...wanted.keys()]) {
       if (each.rule.at === "end") {
         atEnd.push(...draw(each, undefined).nodes)
@@ -188,6 +195,8 @@ function addOwnParts(
       }
     }
   }
+
+  const wantedByMount = byMountOf(wanted.keys())
 
   const beside = (node: Node): ReadonlyArray<Node> => {
     if (node._tag === "Child") {
@@ -198,10 +207,7 @@ function addOwnParts(
     }
     const after: Array<Node> = []
     let element = inChildren(node)
-    for (const each of wanted.keys()) {
-      if (!holds(node, each)) {
-        continue
-      }
+    for (const each of heldBy(node, wantedByMount).sort(byPlace)) {
       const { nodes, taken } = draw(each, element)
       if (taken.size > 0) {
         element = {

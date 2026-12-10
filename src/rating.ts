@@ -8,6 +8,7 @@ const Rating = /* @__PURE__ */ createParts(rating, {
   radio: "input",
   input: "input",
 }, {
+  joinsField: ["root"],
   ownParts: {
     radio: after("input", ["value"]),
     item: {

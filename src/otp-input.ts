@@ -27,6 +27,7 @@ const OTPInput = /* @__PURE__ */ createParts(
     name: "OTPInput",
     keyBy: { slot: "index" },
     startsWithValue: ["control"],
+    joinsField: ["control"],
     ownParts: {
       root: {
         at: "inside",

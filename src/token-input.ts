@@ -75,6 +75,7 @@ const TokenInput = /* @__PURE__ */ createParts(
   },
   {
     given: ["onSubmit"],
+    joinsField: ["editor"],
     ownParts: { root: submitted, editor: submitted },
     serverContent: {
       editor: (instance) => {

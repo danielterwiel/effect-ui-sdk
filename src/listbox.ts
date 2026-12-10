@@ -12,7 +12,7 @@ const Listbox = /* @__PURE__ */ createParts(listbox, {
   separator: "div",
   "form-input": "input",
   "value-input": "input",
-}, { ownParts: { root: formParts } })
+}, { joinsField: ["root"], ownParts: { root: formParts } })
 
 export { createListboxController } from "@ui-sdk/core/listbox"
 export type {

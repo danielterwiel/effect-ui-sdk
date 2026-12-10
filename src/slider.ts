@@ -21,6 +21,7 @@ const Slider = /* @__PURE__ */ createParts(
   },
   {
     keyBy: { thumb: "index", "thumb-input": "index" },
+    joinsField: ["root", "thumb-input"],
     ownParts: {
       root: inside("input"),
       control: after("input"),

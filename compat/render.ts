@@ -367,11 +367,8 @@ const drawRoot = (h: H, { family, nested }: Root, props: Props, scope: Scope, ke
   }
   if (nested) options.parent = scope[family.name].api
   if (family.name === "Menu" && !nested && scope.Menubar) options.menubar = () => scope.Menubar.api
-  const fieldProps = scope["Field:props"] as Props | undefined
   if (scope.Field && extras?.control) {
-    if (names.has("name") && !(family.name === "Checkbox" && scope.CheckboxGroup)) options.name ??= fieldProps?.name
     if (extras.controlId) options[extras.controlId] = fieldControlId(scope.Field)
-    if (names.has("disabled")) options.disabled ||= scope.Field.state.disabled
   }
   for (const name of Object.keys(options)) if (options[name] === undefined) delete options[name]
   const component = family.features.length > 0 ? family.component.with(...family.features) : family.component

@@ -6,7 +6,7 @@ const Checkbox = /* @__PURE__ */ createParts(checkbox, {
   root: "button",
   input: "input",
   indicator: "span",
-}, { ownParts: { root: after("input") } })
+}, { joinsField: ["root"], ownParts: { root: after("input") } })
 
 const CheckboxGroup = /* @__PURE__ */ createParts(
   checkboxGroup,
@@ -14,7 +14,7 @@ const CheckboxGroup = /* @__PURE__ */ createParts(
     group: "div",
     "group-input": "input",
   },
-  { name: "CheckboxGroup", ownParts: { group: after("group-input") } }
+  { name: "CheckboxGroup", joinsField: ["group"], ownParts: { group: after("group-input") } }
 )
 
 export {
