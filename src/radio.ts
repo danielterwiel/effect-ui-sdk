@@ -1,5 +1,6 @@
 import { radioGroup } from "@ui-sdk/core/radio"
 import { createParts } from "./create-parts.ts"
+import { after } from "./own-parts.ts"
 
 const RadioGroup = /* @__PURE__ */ createParts(
   radioGroup,
@@ -9,7 +10,10 @@ const RadioGroup = /* @__PURE__ */ createParts(
     input: "input",
     indicator: "span",
   },
-  { name: "RadioGroup" }
+  {
+    name: "RadioGroup",
+    ownParts: { root: after("input", ["value", "disabled"]) },
+  }
 )
 
 export { createRadioGroupController } from "@ui-sdk/core/radio"

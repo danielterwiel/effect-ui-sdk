@@ -1,5 +1,6 @@
 import { slider } from "@ui-sdk/core/slider"
 import { createParts, type WithOptions } from "./create-parts.ts"
+import { after, inside } from "./own-parts.ts"
 
 const sliderInField = slider as WithOptions<
   typeof slider,
@@ -18,7 +19,23 @@ const Slider = /* @__PURE__ */ createParts(
     value: "span",
     input: "input",
   },
-  { keyBy: { thumb: "index", "thumb-input": "index" } }
+  {
+    keyBy: { thumb: "index", "thumb-input": "index" },
+    ownParts: {
+      root: inside("input"),
+      control: after("input"),
+      thumb: {
+        at: "inside",
+        parts: ({ index, id }) => [
+          {
+            slot: "thumb-input",
+            props: { index, ...(id === undefined ? {} : { id }) },
+            takes: ["aria-label", "aria-labelledby", "aria-describedby"],
+          },
+        ],
+      },
+    },
+  }
 )
 
 export { createSliderController } from "@ui-sdk/core/slider"

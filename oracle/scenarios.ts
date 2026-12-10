@@ -1,4 +1,5 @@
 import { moving } from "./containers.ts"
+import { type Submitting, submitting } from "./forms.ts"
 import { defaultCompareOptions, type OracleSuite, type Scenario, type Step } from "./kit/types.ts"
 
 const click = (id: string): Step => ({ type: "click", target: `[data-testid=${id}]` })
@@ -32,6 +33,40 @@ const containers = moving.flatMap((name): ReadonlyArray<Scenario> => [
     steps: [...opening(name), call("removeAndMove", "one", "two"), call("shown"), key("Escape"), call("shown")]
   }
 ])
+
+const changing: Record<Submitting, ReadonlyArray<Step>> = {
+  checkbox: [click("main")],
+  checkboxGroup: [click("main"), click("choice-scale")],
+  switch: [click("main")],
+  radioGroup: [click("choice-scale")],
+  segmentedControl: [click("choice-scale")],
+  rating: keys("Tab", "ArrowRight"),
+  numberInput: [click("main"), ...keys("ArrowUp", "Tab")],
+  dateInput: keys("Tab", "ArrowUp"),
+  timeInput: keys("Tab", "ArrowUp"),
+  otpInput: [key("Tab"), { type: "type", text: "34" }],
+  slider: keys("Tab", "ArrowRight"),
+  sliderRange: keys("Tab", "ArrowRight", "Tab", "ArrowLeft"),
+  select: [click("main"), click("choice-scale")],
+  selectMultiple: [click("main"), click("choice-scale"), key("Escape")],
+  combobox: [click("main"), click("choice-scale")],
+  comboboxMultiple: [click("main"), click("choice-scale"), key("Escape")],
+  listbox: [click("choice-scale")],
+  listboxMultiple: [click("choice-scale")],
+  colorPicker: [click("main"), key("End"), key("Backspace"), { type: "type", text: "0" }, key("Enter")],
+  datePicker: [click("main"), key("End"), key("Backspace"), { type: "type", text: "7" }, key("Enter")],
+  datePickerRange: [click("main"), key("End"), key("Backspace"), { type: "type", text: "7" }, key("Enter")],
+  tokenInput: [click("main"), { type: "type", text: "!" }],
+  fileInput: [key("Tab")]
+}
+
+const forms = submitting.map(
+  (name): Scenario => ({
+    name: `form with ${name}: what it submits with the main part only`,
+    subject: `form:${name}`,
+    steps: [call("submitted"), ...changing[name], call("submitted"), call("reset"), call("submitted")]
+  })
+)
 
 export const suite: OracleSuite = {
   scenarios: [
@@ -69,7 +104,8 @@ export const suite: OracleSuite = {
     { name: "select by keyboard", subject: "select", steps: [focus("select-trigger"), ...keys("ArrowDown", "ArrowDown", "Enter", "b", "Enter", "Home", "Escape")] },
     { name: "switch by pointer and keyboard", subject: "switch", steps: [click("switch"), ...keys("Space", "Enter")] },
     { name: "tooltip by focus, closed with Escape", subject: "tooltip", steps: [key("Tab"), key("Escape"), key("Tab")] },
-    ...containers
+    ...containers,
+    ...forms
   ],
   generated: [
     {

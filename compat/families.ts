@@ -1,4 +1,3 @@
-import { formInputs } from "../src/form-inputs.ts"
 import { formatShortcut } from "@ui-sdk/core"
 import { jsx, type Tree } from "./react.ts"
 
@@ -10,8 +9,6 @@ export interface Glue {
   readonly control?: string
   readonly controlId?: string
   readonly only?: (made: Made) => boolean
-  readonly after?: (h: any, made: Made) => ReadonlyArray<any>
-  readonly siblings?: Readonly<Record<string, (h: any, made: Made, own: Props) => ReadonlyArray<any>>>
   readonly inside?: Readonly<Record<string, (h: any, made: Made, own: Props, rest: Props, field?: any) => ReadonlyArray<any>>>
   readonly content?: Readonly<Record<string, (state: State, own: Props, made: Made, slot: SlotType) => unknown>>
   readonly fallback?: Readonly<Record<string, State>>
@@ -106,13 +103,11 @@ const segmented: Glue = {
   content: {
     root: segments,
     segment: (_state, own) => (own.segment.editable ? undefined : own.segment.text)
-  },
-  inside: { root: (h, made) => [made.hiddenInput(h.input)] }
+  }
 }
 
 const picker: Glue = {
   control: "trigger",
-  after: (h, made) => formInputs(h, made),
   sheet: true,
   fillsContent: true,
   content: {
@@ -125,6 +120,44 @@ const picker: Glue = {
     "chips-overflow": (state) => `+${state.count} more`
   }
 }
+
+const stars = (_state: State, _own: Props, made: Made, slot: SlotType) =>
+  Array.from({ length: givenOptions.get(made.api)?.max ?? 5 }, (_, at) => jsx(slot("item"), { index: at + 1 }, at))
+
+const branches = (slot: SlotType, checkable: boolean, items: ReadonlyArray<any>): ReadonlyArray<Tree> =>
+  items.map((item) =>
+    jsx(
+      slot("item"),
+      {
+        value: item.value,
+        branch: item.children !== undefined,
+        disabled: item.disabled,
+        children: [
+          checkable && jsx(slot("checkbox"), {}, "checkbox"),
+          jsx(slot("label"), { render: item.href ? jsx("a", { href: item.href }) : undefined, children: item.label }, "label"),
+          item.children && jsx(slot("group"), { children: branches(slot, checkable, item.children) }, "group")
+        ]
+      },
+      item.value
+    )
+  )
+
+const treeItems = (_state: State, _own: Props, made: Made, slot: SlotType) => {
+  const items = made.api.internal.items()
+  return items && branches(slot, made.state.checkable, items)
+}
+
+const datePickerParts = (state: State, _own: Props, _made: Made, slot: SlotType) => [
+  jsx(slot("input"), {}, "input"),
+  state.mode === "range" && jsx(slot("input"), { end: true }, "end"),
+  jsx(slot("trigger"), {}, "trigger"),
+  jsx(slot("content"), {}, "content")
+]
+
+const months = (_state: State, _own: Props, made: Made, slot: SlotType) => [
+  jsx("div", { children: ["previous", "heading", "next"].map((name) => jsx(slot(name), {}, name)) }, "steps"),
+  ...Array.from({ length: made.state.months }, (_, offset) => jsx(slot("grid"), { offset }, `grid-${offset}`))
+]
 
 const nothingSelected = { value: null, label: "", labels: [], placeholder: true }
 
@@ -143,6 +176,13 @@ export const glue: Readonly<Record<string, Glue>> = {
       content: (_state, _own, made, slot) => menuEntries(made, slot, givenOptions.get(made.api)?.items ?? [])
     },
     items: menuEntries,
+    parts: {
+      "item-indicator": (_own, _children, around) => ({
+        item: around.group === undefined ? "checkbox-item" : "radio-item",
+        itemKey: around.value,
+        group: around.group
+      })
+    },
     wrap: {
       item: (children, own, made, slot) =>
         own.shortcut
@@ -150,32 +190,33 @@ export const glue: Readonly<Record<string, Glue>> = {
           : children
     }
   },
-  Checkbox: { control: "root", joins: { group: "CheckboxGroup" }, siblings: { root: (h, made) => [made.input(h.input)] } },
-  CheckboxGroup: { control: "group", siblings: { group: (h, made) => [made.groupInput(h.input)] } },
-  Switch: { control: "root", siblings: { root: (h, made) => [made.input(h.input)] } },
-  RadioGroup: {
-    control: "group",
-    siblings: { root: (h, made, own) => [made.input(h.input, { value: own.value, disabled: own.disabled })] }
-  },
+  Checkbox: { control: "root", joins: { group: "CheckboxGroup" } },
+  CheckboxGroup: { control: "group" },
+  Switch: { control: "root" },
+  RadioGroup: { control: "group" },
   Select: { ...picker, fallback: { value: nothingSelected, trigger: { placeholder: true } } },
   Combobox: { ...picker, control: "input", content: { ...picker.content, chip: (state) => state.label, trigger: () => undefined } },
   Autocomplete: { control: "input", sheet: true, fillsContent: true, content: { content: body, list: listed, "item-text": marked } },
   Command: { content: { list: listed, "item-text": marked } },
-  Listbox: { after: (h, made) => formInputs(h, made), control: "root", content: { root: body } },
+  Listbox: { control: "root", content: { root: body } },
   Slider: {
     control: "root",
     controlId: "thumbInputId",
     only: (made) => Array.isArray(made.state.value),
-    after: (h, made) => [made.input(h.input)],
     content: { value: textOf },
     inside: {
-      thumb: (h, made, own, rest, field) => [
-        made.thumbInput(field ? field.control(h.input) : h.input, own).attrs(
-          Object.fromEntries(
-            ["aria-label", "aria-labelledby", "aria-describedby"].flatMap((name) => (rest[name] === undefined ? [] : [[name, rest[name]]]))
-          )
-        )
-      ]
+      thumb: (h, made, own, rest, field) =>
+        field
+          ? [
+              made.thumbInput(field.control(h.input), own).attrs(
+                Object.fromEntries(
+                  ["aria-label", "aria-labelledby", "aria-describedby"].flatMap((name) =>
+                    rest[name] === undefined ? [] : [[name, rest[name]]]
+                  )
+                )
+              )
+            ]
+          : []
     }
   },
   Field: { content: { error: (state) => state.message } },
@@ -186,26 +227,29 @@ export const glue: Readonly<Record<string, Glue>> = {
     content: { slot: (state) => state.char },
     inside: {
       root: (h, made, _own, rest, field) => {
+        if (!field) return []
         const moved = Object.keys(rest).filter((name) => name.startsWith("aria-"))
         const attrs = Object.fromEntries(moved.map((name) => [name, String(rest[name])]))
         for (const name of moved) delete rest[name]
-        return [made.control((field ? field.control(h.input) : h.input).attrs(attrs))]
+        return [made.control(field.control(h.input).attrs(attrs))]
       }
     }
   },
+  Rating: { content: { root: stars } },
   Tree: {
+    content: { root: treeItems },
     parts: { item: (own, children, tree, holds) => ({ branch: own.branch ?? (holds("group", children) || undefined), parent: own.parent ?? tree.value }) }
   },
-  DatePicker: { control: "input", sheet: true },
+  DatePicker: { control: "input", sheet: true, content: { root: datePickerParts, content: months, heading: (state) => state.label } },
   TimeInput: segmented,
   Progress: { content: { value: textOf } },
   Meter: { content: { value: textOf } },
   Input: { control: "root" },
   Textarea: { control: "root" },
-  NumberInput: { control: "control", controlId: "controlId", siblings: { control: (h, made) => [made.hiddenInput(h.input)] } },
+  NumberInput: { control: "control", controlId: "controlId" },
   PasswordInput: { control: "control", controlId: "controlId" },
   Pagination: { tags: { root: "nav" }, content: { link: (state) => String(state.page), ellipsis: () => "\u2026" } },
-  TokenInput: { control: "editor", after: (h, made) => (made.state.name === undefined ? [] : [made.formInput(h.textarea)]) },
+  TokenInput: { control: "editor" },
   Toggle: { joins: { group: "ToggleGroup", toolbar: "Toolbar" } },
   ToggleGroup: { joins: { toolbar: "Toolbar" } }
 }

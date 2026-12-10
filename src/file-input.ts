@@ -1,5 +1,6 @@
 import { fileInput } from "@ui-sdk/core/file-input"
 import { createConnected, createParts } from "./create-parts.ts"
+import { after, inside } from "./own-parts.ts"
 
 const FileInput = /* @__PURE__ */ createParts(fileInput, {
   root: "div",
@@ -9,7 +10,7 @@ const FileInput = /* @__PURE__ */ createParts(fileInput, {
   list: "div",
   item: "div",
   "item-remove": "button",
-})
+}, { ownParts: { root: inside("input"), trigger: after("input") } })
 
 const ConnectedFileInput = /* @__PURE__ */ createConnected(fileInput, {
   trigger: { type: "button" },

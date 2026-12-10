@@ -48,7 +48,7 @@ export const componentsIn = (source: string): ReadonlyArray<Made> =>
       name: match[1]!,
       primitive: original?.split(" as ")[0] ?? primitive,
       from: imported?.[2] ?? "@ui-sdk/core",
-      tags: Object.fromEntries([...body.matchAll(/^\s*"?([\w-]+)"?:\s*"([a-z][a-z0-9]*)"/gm)].map(([, slot, tag]) => [slot, tag]))
+      tags: Object.fromEntries([...body.matchAll(/^\s*"?([\w-]+)"?:\s*"([a-z][a-z0-9]*)"/gm)].reverse().map(([, slot, tag]) => [slot, tag]))
     }
   })
 

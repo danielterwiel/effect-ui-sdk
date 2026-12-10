@@ -1,5 +1,17 @@
 import { datePicker } from "@ui-sdk/core/date-picker"
 import { createParts } from "./create-parts.ts"
+import { type OwnPartsRule } from "./own-parts.ts"
+
+const submitted: OwnPartsRule["parts"] = (_props, { options }) => {
+  const { mode, name, startName, endName } = options
+  const range = mode === "range"
+  return [
+    ...((range ? (startName ?? name) : name) ? [{ slot: "hidden-input" }] : []),
+    ...(range && (endName ?? name)
+      ? [{ slot: "hidden-input", props: { end: true } }]
+      : []),
+  ]
+}
 
 const DatePicker = /* @__PURE__ */ createParts(
   datePicker,
@@ -32,6 +44,12 @@ const DatePicker = /* @__PURE__ */ createParts(
       "hidden-input": (props) => (props.end ? "end" : "start"),
     },
     ownKey: ["viewport"],
+    startsWithValue: ["input"],
+    ownParts: {
+      root: { at: "inside", parts: submitted },
+      trigger: { at: "after", parts: submitted },
+      input: { at: "after", parts: submitted },
+    },
   }
 )
 

@@ -27,6 +27,7 @@ import type { ReactNode } from "react"
 import { flushSync } from "react-dom"
 import { createRoot } from "react-dom/client"
 import { containerSubjects } from "./containers.original.tsx"
+import { formSubjects } from "./forms.original.tsx"
 import type { Subjects } from "./kit/types.ts"
 import { plans, sections, tabs, toggles } from "./samples.ts"
 
@@ -339,7 +340,8 @@ export const mountView = (name: string, root: HTMLElement, callback: Callback): 
 
 export const subjects: Subjects = {
   ...containerSubjects,
+  ...formSubjects,
   ...Object.fromEntries(
-  Object.keys(views).map((name) => [name, ({ root, callback }) => ({ unmount: mountView(name, root, callback) })])
-)
+    Object.keys(views).map((name) => [name, ({ root, callback }) => ({ unmount: mountView(name, root, callback) })])
+  )
 }

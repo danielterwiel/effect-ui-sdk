@@ -1,5 +1,6 @@
 import { numberInput } from "@ui-sdk/core/number-input"
 import { createConnected, createParts, type WithOptions } from "./create-parts.ts"
+import { after, inside } from "./own-parts.ts"
 
 const numberInField = numberInput as WithOptions<
   typeof numberInput,
@@ -15,6 +16,9 @@ const NumberInput = /* @__PURE__ */ createParts(numberInField, {
   "scrub-area": "div",
   "scrub-area-cursor": "div",
   "hidden-input": "input",
+}, {
+  startsWithValue: ["control"],
+  ownParts: { root: inside("hidden-input"), control: after("hidden-input") },
 })
 
 const ConnectedNumberInput = /* @__PURE__ */ createConnected(numberInput, {

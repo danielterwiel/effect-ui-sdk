@@ -34,6 +34,14 @@ import {
 import type { AsyncResult } from "effect/reactivity"
 import { Component, Mount, Subscription, UiSchema, View } from "effect/ui"
 import { Html } from "effect/ui/html"
+import {
+  addOwnParts,
+  type Drawn,
+  type Helpers,
+  type OwnPart,
+  type OwnPartsRule,
+  wholeView,
+} from "./own-parts.ts"
 import { Effect, Schema, SchemaTransformation, Stream } from "effect"
 import {
   homeAttr,
@@ -62,9 +70,10 @@ class Core {
   tick = 0
   lazies = new Map<unknown, Lazy>()
   recording: Recording | undefined = undefined
+  firstValues = new Map<string, string>()
 }
 
-type Pass = { round: number }
+type Pass = { round: number; drawn: Array<Drawn> }
 
 const learn: unique symbol = Symbol("ui-sdk.learn-labels")
 const readAhead = "data-ui-sdk-read-ahead"
@@ -104,10 +113,39 @@ const passOf = new WeakMap<object, Pass>()
 const passFor = (owner: { round: number }): Pass => {
   let pass = passOf.get(owner)
   if (!pass) {
-    passOf.set(owner, (pass = { round: owner.round }))
+    passOf.set(owner, (pass = { round: owner.round, drawn: [] }))
+  }
+  if (pass.round !== owner.round) {
+    pass.drawn = []
   }
   pass.round = owner.round
   return pass
+}
+
+const viewsWithOwnParts = new WeakMap<
+  AuthorView,
+  { readonly h: unknown; readonly view: AuthorView }
+>()
+
+const withOwnParts = (h: unknown, view: AuthorView): AuthorView => {
+  const known = viewsWithOwnParts.get(view)
+  if (known && known.h === h) {
+    return known.view
+  }
+  const complete: AuthorView = (parts) => {
+    const pass = rendering
+    const content = view(parts)
+    return pass && pass.drawn.length > 0
+      ? addOwnParts(
+          pass,
+          pass.drawn,
+          h as Helpers,
+          content as View.Content<never>
+        )
+      : content
+  }
+  viewsWithOwnParts.set(view, { h, view: complete })
+  return complete
 }
 
 type Recording = {
@@ -117,6 +155,7 @@ type Recording = {
   >
   rendered: Array<[string, Record<string, unknown> | undefined]>
   placed: Array<string>
+  drawn: Array<Drawn>
   version: number | undefined
   inner: Array<{
     fn: Function
@@ -454,6 +493,7 @@ type Shown = {
   attrs: Readonly<Record<string, unknown>>
   yielded?: ReadonlyArray<string> | undefined
   settlesText?: boolean
+  value?: "first" | "default" | undefined
 }
 
 const sameRecord = (
@@ -644,13 +684,23 @@ function keepAttrs(el: HTMLElement, part: Part, shown: Shown) {
     const now = attrsNow(current.part, current.shown)
     const skip = [
       ...(directNames(current.part) ?? []),
-      ...(el.localName === "textarea" ? ["value"] : []),
+      ...(el.localName === "textarea" || current.shown.value === "first"
+        ? ["value"]
+        : []),
     ]
     for (const name of new Set([
       ...Object.keys(onElement),
       ...Object.keys(now),
     ])) {
       const value = (now as Record<string, unknown>)[name]
+      if (
+        name === "value" &&
+        el.localName === "textarea" &&
+        current.shown.value === "default" &&
+        !Object.is(value, onElement[name])
+      ) {
+        ;(el as HTMLTextAreaElement).defaultValue = String(value ?? "")
+      }
       if (skip.includes(name) || Object.is(value, onElement[name])) {
         continue
       }
@@ -1255,6 +1305,10 @@ type PartsOptions = {
   readonly yieldTo?: {
     readonly [slot: string]: ReadonlyArray<string>
   }
+  readonly startsWithValue?: ReadonlyArray<string>
+  readonly ownParts?: {
+    readonly [slot: string]: OwnPartsRule
+  }
   readonly serverContent?: {
     readonly [slot: string]: (
       instance: PrimitiveInstance
@@ -1624,6 +1678,73 @@ function createParts<
         return before ? { ...before, ...props } : props
       }
 
+      type OwnElement = Parameters<Drawn["draw"]>[1]
+      const drawnNow = (...drawn: ReadonlyArray<Drawn>) => {
+        ;(rendering ?? passFor(model.core)).drawn.push(...drawn)
+      }
+      const ownPartsIn = new Map<string, object>()
+      let drawsOwnParts = false
+      const keyOfPart = ({ slot, props }: Pick<OwnPart, "slot" | "props">) =>
+        renderedKey(slot, keyed(slot, props))
+      const ownKeyOf = (part: OwnPart) =>
+        `${model.core.id}:${keyOfPart(part)}`
+      const ownPartsOf = (
+        mount: unknown,
+        rule: OwnPartsRule,
+        props: Record<string, unknown>
+      ): Drawn => ({
+        mount,
+        rule,
+        claim: (view, claimed) =>
+          rule
+            .parts(props, {
+              options: p.props as Record<string, unknown>,
+              get state() {
+                return (parts as { readonly state: unknown }).state
+              },
+              get api() {
+                return instance.api
+              },
+            })
+            .filter((part) => {
+              const key = keyOfPart(part)
+              const inOtherView = (ownPartsIn.get(key) ?? view) !== view
+              if (
+                (mount === undefined && rendered.size > 0) ||
+                inOtherView ||
+                claimed.has(ownKeyOf(part)) ||
+                rendered.has(key) ||
+                (part.unless && rendered.has(keyOfPart(part.unless)))
+              ) {
+                return false
+              }
+              claimed.add(ownKeyOf(part))
+              ownPartsIn.set(key, view)
+              return true
+            }),
+        draw: (part, element) => {
+          const place = parts[camel(part.slot)] as (
+            element: OwnElement,
+            props?: unknown
+          ) => OwnElement
+          drawsOwnParts = true
+          try {
+            return View.toNode(
+              View.withFields(place(element, part.props), {
+                elementKey: ownKeyOf(part),
+              })
+            )
+          } finally {
+            drawsOwnParts = false
+          }
+        },
+      })
+
+      const wholeRule = options.ownParts?.[wholeView]
+      if (wholeRule) {
+        drawnNow(ownPartsOf(undefined, wholeRule, {}))
+      }
+
       const keyed = (slot: string, props?: Record<string, unknown>) => {
         const by = options.keyBy?.[slot]
         if (!by || props?.id != null) {
@@ -1685,6 +1806,7 @@ function createParts<
           for (const slot of used.placed) {
             place(slot, 1)
           }
+          drawnNow(...used.drawn)
           before.round = core.round
           const outer = core.recording
           const inner: Recording["inner"] = []
@@ -1728,6 +1850,7 @@ function createParts<
           parts: new Map(),
           rendered: [],
           placed: [],
+          drawn: [],
           version: undefined,
           inner: [],
         }
@@ -1968,11 +2091,13 @@ function createParts<
         parts[camel(slot)] = p.part(
           (builder, given?: Record<string, unknown>) => {
             const props = keyed(slot, given)
-            rendered.set(renderedKey(slot, props), props)
-            model.core.recording?.rendered.push([
-              renderedKey(slot, props),
-              props,
-            ])
+            if (!drawsOwnParts) {
+              rendered.set(renderedKey(slot, props), props)
+              model.core.recording?.rendered.push([
+                renderedKey(slot, props),
+                props,
+              ])
+            }
             const part = partOf(slot, props, placeOf(slot, props))
             const watch = watchPart(model.core, part)
             watch.rendered = true
@@ -1984,12 +2109,24 @@ function createParts<
             const text = options.textValue?.includes(slot)
             const shown = {
               settlesText: options.settlesText?.includes(slot) ?? false,
+              value: options.startsWithValue?.includes(slot)
+                ? "first"
+                : slot === "form-input"
+                  ? "default"
+                  : undefined,
             } as Shown
             const target = targetOf(
               slot,
               own,
               p.props as Record<string, unknown>
             )
+            const mount = BindPart({ part, shown, target })
+            const rule = options.ownParts?.[slot]
+            if (rule) {
+              const drawn = ownPartsOf(mount, rule, props ?? {})
+              drawnNow(drawn)
+              model.core.recording?.drawn.push(drawn)
+            }
             const bound = builder
               .forward((node) => {
                 const author = node.elementAttrs
@@ -2017,6 +2154,12 @@ function createParts<
                 if (start !== undefined) {
                   attrs.value = start
                 }
+                if (shown.value === "first" && attrs.value !== undefined) {
+                  const key = renderedKey(slot, props)
+                  const { firstValues } = model.core
+                  firstValues.set(key, firstValues.get(key) ?? attrs.value)
+                  attrs.value = firstValues.get(key)
+                }
                 shown.author = author
                 shown.native =
                   start === undefined ? given : { ...given, value: start }
@@ -2042,7 +2185,7 @@ function createParts<
                 return node.attrs(attrs)
               })
               .forward((node) => (ownKey.has(slot) ? node.key(slot) : node))
-              .onMount(BindPart({ part, shown, target }))
+              .onMount(mount)
             return target
               ? bound.forward((node) =>
                   builder
@@ -2061,21 +2204,24 @@ function createParts<
       return parts as Parts<P, Tags>
     },
   })
-  const called = options.itemLabels
-    ? new Proxy(component, {
-        apply: (target, self, args: [unknown, { view: AuthorView }]) =>
-          Reflect.apply(target, self, [
-            args[0],
-            {
-              ...args[1],
-              view: (parts: Learner) => {
-                parts[learn]?.(args[1].view)
-                return args[1].view(parts)
-              },
-            },
-          ]),
-      })
-    : component
+  const called = new Proxy(component, {
+    apply: (target, self, args: [unknown, { view: AuthorView }]) => {
+      const [h, given] = args
+      const view = withOwnParts(h, given.view)
+      return Reflect.apply(target, self, [
+        h,
+        {
+          ...given,
+          view: options.itemLabels
+            ? (parts: Learner) => {
+                parts[learn]?.(given.view)
+                return view(parts)
+              }
+            : view,
+        },
+      ])
+    },
+  })
   return Object.assign(called, {
     with: withFeatures,
   }) as unknown as PartsComponentWith<P, Tags, Optional>

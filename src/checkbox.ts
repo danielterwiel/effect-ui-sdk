@@ -1,11 +1,12 @@
 import { checkbox, checkboxGroup } from "@ui-sdk/core/checkbox"
 import { createParts } from "./create-parts.ts"
+import { after } from "./own-parts.ts"
 
 const Checkbox = /* @__PURE__ */ createParts(checkbox, {
   root: "button",
   input: "input",
   indicator: "span",
-})
+}, { ownParts: { root: after("input") } })
 
 const CheckboxGroup = /* @__PURE__ */ createParts(
   checkboxGroup,
@@ -13,7 +14,7 @@ const CheckboxGroup = /* @__PURE__ */ createParts(
     group: "div",
     "group-input": "input",
   },
-  { name: "CheckboxGroup" }
+  { name: "CheckboxGroup", ownParts: { group: after("group-input") } }
 )
 
 export {

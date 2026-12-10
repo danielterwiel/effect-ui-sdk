@@ -1,5 +1,6 @@
 import { colorPicker } from "@ui-sdk/core/color-picker"
 import { createParts } from "./create-parts.ts"
+import { inside } from "./own-parts.ts"
 
 const ColorPicker = /* @__PURE__ */ createParts(colorPicker, {
   root: "div",
@@ -15,7 +16,10 @@ const ColorPicker = /* @__PURE__ */ createParts(colorPicker, {
   swatches: "div",
   "swatch-item": "button",
   "hidden-input": "input",
-}, { numbered: ["input"] })
+}, {
+  numbered: ["input"],
+  ownParts: { root: inside("hidden-input") },
+})
 
 export { createColorPickerController } from "@ui-sdk/core/color-picker"
 export type {

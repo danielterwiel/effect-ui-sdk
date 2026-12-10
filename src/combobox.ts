@@ -1,6 +1,7 @@
 import type { PrimitiveInstance } from "@ui-sdk/core"
 import { combobox } from "@ui-sdk/core/combobox"
 import { createParts } from "./create-parts.ts"
+import { pickerParts } from "./own-parts.ts"
 
 import {
   comboboxChips as coreComboboxChips,
@@ -43,6 +44,7 @@ const Combobox = /* @__PURE__ */ createParts(
     keyBy: { chip: chipKey, "chip-remove": chipKey },
     itemLabels: { item: "item", besides: ["item-indicator", "item-icon"] },
     ownKey: ["viewport"],
+    ownParts: pickerParts,
     settlesText: ["input"],
     optional: {
       chips: "div",

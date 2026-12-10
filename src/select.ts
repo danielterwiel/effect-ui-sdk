@@ -1,5 +1,6 @@
 import { select } from "@ui-sdk/core/select"
 import { createConnected, createParts } from "./create-parts.ts"
+import { pickerParts } from "./own-parts.ts"
 
 import {
   selectItemIcons as coreSelectItemIcons,
@@ -33,6 +34,7 @@ const Select = /* @__PURE__ */ createParts(
   {
     itemLabels: { item: "item", besides: ["item-indicator", "item-icon"] },
     ownKey: ["viewport"],
+    ownParts: pickerParts,
     optional: {
       "item-icon": "span",
       "value-icon": "span",

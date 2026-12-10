@@ -12,6 +12,13 @@ import {
   createConnected,
   createParts,
 } from "./create-parts.ts"
+import { type OwnPartsRule } from "./own-parts.ts"
+
+const submitted: OwnPartsRule = {
+  at: "end",
+  parts: (_props, { options }) =>
+    options.name ? [{ slot: "form-input", tag: "textarea" }] : [],
+}
 
 type Built = {
   attrs: (a: object) => Built
@@ -68,6 +75,7 @@ const TokenInput = /* @__PURE__ */ createParts(
   },
   {
     given: ["onSubmit"],
+    ownParts: { root: submitted, editor: submitted },
     serverContent: {
       editor: (instance) => {
         const input = instance as unknown as {

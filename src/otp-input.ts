@@ -1,6 +1,19 @@
 import { otpInput } from "@ui-sdk/core/otp-input"
 import { createParts } from "./create-parts.ts"
 
+const controlAttributes = [
+  "id",
+  "autofocus",
+  "aria-label",
+  "aria-labelledby",
+  "aria-describedby",
+  "aria-invalid",
+  "aria-busy",
+  "aria-required",
+  "aria-errormessage",
+  "aria-details",
+]
+
 const OTPInput = /* @__PURE__ */ createParts(
   otpInput,
   {
@@ -10,7 +23,17 @@ const OTPInput = /* @__PURE__ */ createParts(
     slot: "div",
     separator: "div",
   },
-  { name: "OTPInput", keyBy: { slot: "index" } }
+  {
+    name: "OTPInput",
+    keyBy: { slot: "index" },
+    startsWithValue: ["control"],
+    ownParts: {
+      root: {
+        at: "inside",
+        parts: () => [{ slot: "control", takes: controlAttributes }],
+      },
+    },
+  }
 )
 
 export { createOTPInputController } from "@ui-sdk/core/otp-input"

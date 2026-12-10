@@ -21,6 +21,7 @@ import { Tabs } from "../src/tabs.ts"
 import { Toggle, ToggleGroup } from "../src/toggle.ts"
 import { Tooltip } from "../src/tooltip.ts"
 import { containerSubjects } from "./containers.port.ts"
+import { formSubjects } from "./forms.port.ts"
 import type { Subjects } from "./kit/types.ts"
 import { plans, sections, tabs, toggles } from "./samples.ts"
 
@@ -420,7 +421,8 @@ export const mountView = async (name: string, root: HTMLElement, callback: Callb
 
 export const subjects: Subjects = {
   ...containerSubjects,
+  ...formSubjects,
   ...Object.fromEntries(
-  Object.keys(views).map((name) => [name, async ({ root, callback }) => ({ unmount: await mountView(name, root, callback) })])
-)
+    Object.keys(views).map((name) => [name, async ({ root, callback }) => ({ unmount: await mountView(name, root, callback) })])
+  )
 }

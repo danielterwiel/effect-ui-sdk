@@ -1,11 +1,12 @@
 import { dateInput } from "@ui-sdk/core/date-input"
 import { createParts } from "./create-parts.ts"
+import { inside } from "./own-parts.ts"
 
 const DateInput = /* @__PURE__ */ createParts(dateInput, {
   root: "div",
   segment: "span",
   "hidden-input": "input",
-})
+}, { ownParts: { root: inside("hidden-input") } })
 
 export { createDateInputController } from "@ui-sdk/core/date-input"
 export type {

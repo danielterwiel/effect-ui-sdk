@@ -34,6 +34,7 @@ export class Hooks {
   at = 0
   render: () => void = () => {}
   queued: Array<() => void> = []
+  layout: Array<() => void> = []
   closed = false
   ids = 0
   close() {
@@ -54,7 +55,12 @@ export const withHooks = <A>(hooks: Hooks, run: () => A): A => {
   } finally {
     current = outer
     if (hooks.queued.length > 0) waiting.add(hooks)
+    if (hooks.layout.length > 0) queueMicrotask(() => runLayoutEffects(hooks))
   }
+}
+
+const runLayoutEffects = (hooks: Hooks) => {
+  for (const run of hooks.layout.splice(0)) if (!hooks.closed) run()
 }
 
 export const runEffects = (): boolean => {
@@ -105,19 +111,21 @@ export const useMemo = (make: () => unknown, deps?: ReadonlyArray<unknown>) => {
 
 export const useCallback = (fn: unknown, deps?: ReadonlyArray<unknown>) => useMemo(() => fn, deps)
 
-export const useEffect = (run: () => void | (() => void), deps?: ReadonlyArray<unknown>) => {
+const effectIn = (queue: "queued" | "layout") => (run: () => void | (() => void), deps?: ReadonlyArray<unknown>) => {
   const hooks = current!
   const effect = cell((): Effected & { ran: boolean } => ({ deps: undefined, clean: undefined, ran: false }))
   if (effect.ran && sameDeps(effect.deps, deps)) return
   effect.ran = true
   effect.deps = deps
-  hooks.queued.push(() => {
+  hooks[queue].push(() => {
     effect.clean?.()
     effect.clean = run() ?? undefined
   })
 }
 
-export const useLayoutEffect = useEffect
+export const useEffect = effectIn("queued")
+
+export const useLayoutEffect = effectIn("layout")
 
 const pause = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
 

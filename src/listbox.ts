@@ -1,5 +1,6 @@
 import { listbox } from "@ui-sdk/core/listbox"
 import { createParts } from "./create-parts.ts"
+import { formParts } from "./own-parts.ts"
 
 const Listbox = /* @__PURE__ */ createParts(listbox, {
   root: "div",
@@ -11,7 +12,7 @@ const Listbox = /* @__PURE__ */ createParts(listbox, {
   separator: "div",
   "form-input": "input",
   "value-input": "input",
-})
+}, { ownParts: { root: formParts } })
 
 export { createListboxController } from "@ui-sdk/core/listbox"
 export type {

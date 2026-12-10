@@ -303,6 +303,7 @@ const drawPart = (h: H, part: Part, props: Props, scope: Scope, key: string | un
   for (const name of inherited) {
     if (names.has(name) && own[name] === undefined && holder?.[name] !== undefined && slot !== "item") own[name] = holder[name]
   }
+  if (family.name === "Menu" && slot === "radio-group" && own.name === undefined) Object.assign(own, { name: `radio-${key}`, unnamed: true })
   if (slot === "item-text" && own.id === undefined) own.id = holder?.value
   if (names.has("item") && own.item === undefined && slot !== "item" && holder?.value !== undefined) own.item = holder.value
   if (props.segment) own.id = props.segment.key
@@ -317,7 +318,7 @@ const drawPart = (h: H, part: Part, props: Props, scope: Scope, key: string | un
   if (around.present && !around.present(slot, own)) return []
   const within =
     own.value !== undefined || own.shortcut !== undefined || (own.id !== undefined && /item|group|token|row/.test(slot))
-      ? { ...scope, [`${family.name}:item`]: { ...holder, ...own } }
+      ? { ...scope, [`${family.name}:item`]: { ...holder, ...own, ...(slot === "radio-group" ? { group: own.name } : {}) } }
       : scope
   const state = () => around.stateOf(slot, own) ?? extras?.fallback?.[slot] ?? {}
   if (rest.children === undefined) {
@@ -343,11 +344,10 @@ const drawPart = (h: H, part: Part, props: Props, scope: Scope, key: string | un
     (builder) => outer(fieldInside ? placed(join(builder), own) : join(placed(builder, own))),
     state
   )
-  const beside = extras?.siblings?.[slot]?.(h, around, own) ?? []
   const wrapped = slot === "content" && extras?.sheet && around.present?.("viewport")
     ? View.toNode(around.viewport(h.div.key("viewport"), {}).children(drawn))
     : drawn
-  return [wrapped, ...beside.map((node) => View.toNode(node))]
+  return [wrapped]
 }
 
 const holds = (tree: unknown, family: Family, slot: string): boolean =>
@@ -389,14 +389,13 @@ const drawRoot = (h: H, { family, nested }: Root, props: Props, scope: Scope, ke
         ...(family.name === "Field" ? {} : takesField ? { Field: undefined } : {})
       }
       const slot = rootSlotOf(family)
-      const after = extras?.after?.(h, made).map((node) => View.toNode(node)) ?? []
       const outsideRoot = slot === undefined || (slot === "root" && extras?.fillsContent === true)
       if (outsideRoot) {
         const children = [
           rest.children,
           extras?.fillsContent && options.items && !holds(rest.children, family, "content") ? jsx(slotTypes(family)("content"), {}) : null
         ]
-        return one(h, [...nodes(h, children, { ...scope, [family.name]: made }, ""), ...after], rest.children)
+        return one(h, [...nodes(h, children, { ...scope, [family.name]: made }, "")], rest.children)
       }
       const join = takesField ? joined(family, slot, scope, rest) : plain
       const state = () => made.stateOf(slot)
@@ -404,11 +403,10 @@ const drawRoot = (h: H, { family, nested }: Root, props: Props, scope: Scope, ke
         const filled = extras?.content?.[slot]?.(state(), {}, made, slotTypes(family))
         if (filled !== undefined) rest.children = filled
       }
-      const within = [...(extras?.inside?.[slot]?.(h, made, {}, rest) ?? []).map((node) => View.toNode(node)), ...after]
+      const within = (extras?.inside?.[slot]?.(h, made, {}, rest, scope.Field) ?? []).map((node) => View.toNode(node))
       if (within.length > 0) rest[extra as never] = within as never
       const drawn = dress(h, extras?.tags?.[slot] ?? family.tags[slot]!, rest, inside, undefined, (builder) => made[camel(slot)](join(builder), {}), state)
-      const beside = family.name === "RadioGroup" ? [] : (extras?.siblings?.[slot]?.(h, made, {}) ?? [])
-      return one(h, [drawn, ...beside.map((node) => View.toNode(node))])
+      return one(h, [drawn])
     }
   })
 }
@@ -441,10 +439,18 @@ const Called: any = (Html.component as any)({
     })
   ],
   view: (h: H, model: any) => {
-    const tree = withHooks(model.hooks, () => h.props.type(h.props.given))
+    const tree = withHooks(model.hooks, () => h.props.type(h.props.given()))
     return one(h, nodes(h, tree, h.props.scope, ""), tree)
   }
 })
+
+const readers = new WeakMap<Tree, () => Props>()
+
+const givenBy = (tree: Tree) => {
+  let given = readers.get(tree)
+  if (!given) readers.set(tree, (given = () => tree.props))
+  return given
+}
 
 const several = (tree: unknown): boolean =>
   Array.isArray(tree) ? tree.length > 1 : isTree(tree) && tree.type === Fragment && several(tree.props.children)
@@ -467,7 +473,7 @@ export const nodes = (h: H, tree: unknown, scope: Scope, path: string): Readonly
   if (part) return drawPart(h, part, props, scope, at, plain)
   const root = roots.get(type)
   if (root) return [drawRoot(h, root, props, scope, at)]
-  return [Called(h, { ...(at === undefined ? {} : { key: at }), props: { type, given: props, scope } })]
+  return [Called(h, { ...(at === undefined ? {} : { key: at }), props: { type, given: givenBy(tree), scope } })]
 }
 
 export const pageOf = (tree: () => unknown, hooks?: { render: () => void }): any =>
