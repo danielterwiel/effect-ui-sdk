@@ -19,3 +19,10 @@ export const toggles = [
 ]
 
 export const names = ["collapsible", "dialog", "popover", "tabs", "accordion", "progress", "toggles"] as const
+
+export const plans = [
+  { value: "basic", label: "Basic", disabled: false },
+  { value: "pro", label: "Pro", disabled: false },
+  { value: "team", label: "Team", disabled: true },
+  { value: "scale", label: "Scale", disabled: false }
+]

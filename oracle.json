@@ -138,6 +138,158 @@
       "steps": 7,
       "stepsCompared": 7,
       "mismatch": null
+    },
+    {
+      "name": "alert dialog opens and closes with each button",
+      "subject": "alertDialog",
+      "clock": "real",
+      "steps": 4,
+      "stepsCompared": 4,
+      "mismatch": null
+    },
+    {
+      "name": "alert dialog by keyboard",
+      "subject": "alertDialog",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "avatar shows its fallback for a broken image",
+      "subject": "avatar",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "checkbox group by pointer, with a disabled checkbox",
+      "subject": "checkboxes",
+      "clock": "real",
+      "steps": 4,
+      "stepsCompared": 4,
+      "mismatch": null
+    },
+    {
+      "name": "checkbox group by keyboard",
+      "subject": "checkboxes",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "combobox filters and picks",
+      "subject": "combobox",
+      "clock": "real",
+      "steps": 4,
+      "stepsCompared": 4,
+      "mismatch": null
+    },
+    {
+      "name": "combobox closes with Escape and opens again",
+      "subject": "combobox",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "context menu by keyboard",
+      "subject": "contextMenu",
+      "clock": "real",
+      "steps": 4,
+      "stepsCompared": 4,
+      "mismatch": null
+    },
+    {
+      "name": "drawer opens, takes text and closes with its button",
+      "subject": "drawer",
+      "clock": "real",
+      "steps": 4,
+      "stepsCompared": 4,
+      "mismatch": null
+    },
+    {
+      "name": "drawer closes with Escape and gives focus back",
+      "subject": "drawer",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "menu by pointer, with a disabled item",
+      "subject": "menu",
+      "clock": "real",
+      "steps": 3,
+      "stepsCompared": 3,
+      "mismatch": null
+    },
+    {
+      "name": "menu by keyboard",
+      "subject": "menu",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "radio group by pointer, with a disabled radio",
+      "subject": "radios",
+      "clock": "real",
+      "steps": 3,
+      "stepsCompared": 3,
+      "mismatch": null
+    },
+    {
+      "name": "radio group by keyboard",
+      "subject": "radios",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "scroll area shows its scrollbar",
+      "subject": "scrollArea",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "select by pointer, with a disabled item",
+      "subject": "select",
+      "clock": "real",
+      "steps": 3,
+      "stepsCompared": 3,
+      "mismatch": null
+    },
+    {
+      "name": "select by keyboard",
+      "subject": "select",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "switch by pointer and keyboard",
+      "subject": "switch",
+      "clock": "real",
+      "steps": 3,
+      "stepsCompared": 3,
+      "mismatch": null
+    },
+    {
+      "name": "tooltip by focus, closed with Escape",
+      "subject": "tooltip",
+      "clock": "real",
+      "steps": 3,
+      "stepsCompared": 3,
+      "mismatch": null
     }
   ],
   "generated": [
@@ -224,13 +376,125 @@
       "shrinks": 0,
       "counterexample": null,
       "mismatch": null
+    },
+    {
+      "name": "alert dialog, random clicks and keys",
+      "subject": "alertDialog",
+      "clock": "real",
+      "seed": 20261208,
+      "path": null,
+      "sequencesRequested": 10,
+      "sequencesRun": 10,
+      "longestSequence": 8,
+      "stepsCompared": 46,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
+    },
+    {
+      "name": "checkbox group, random clicks and keys",
+      "subject": "checkboxes",
+      "clock": "real",
+      "seed": 20261208,
+      "path": null,
+      "sequencesRequested": 10,
+      "sequencesRun": 10,
+      "longestSequence": 8,
+      "stepsCompared": 46,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
+    },
+    {
+      "name": "combobox, random clicks and keys",
+      "subject": "combobox",
+      "clock": "real",
+      "seed": 20261208,
+      "path": null,
+      "sequencesRequested": 10,
+      "sequencesRun": 10,
+      "longestSequence": 8,
+      "stepsCompared": 46,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
+    },
+    {
+      "name": "drawer, random clicks and keys",
+      "subject": "drawer",
+      "clock": "real",
+      "seed": 20261208,
+      "path": null,
+      "sequencesRequested": 10,
+      "sequencesRun": 10,
+      "longestSequence": 8,
+      "stepsCompared": 46,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
+    },
+    {
+      "name": "menu, random clicks and keys",
+      "subject": "menu",
+      "clock": "real",
+      "seed": 20261208,
+      "path": null,
+      "sequencesRequested": 10,
+      "sequencesRun": 10,
+      "longestSequence": 8,
+      "stepsCompared": 46,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
+    },
+    {
+      "name": "radio group, random clicks and keys",
+      "subject": "radios",
+      "clock": "real",
+      "seed": 20261208,
+      "path": null,
+      "sequencesRequested": 10,
+      "sequencesRun": 10,
+      "longestSequence": 8,
+      "stepsCompared": 46,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
+    },
+    {
+      "name": "select, random clicks and keys",
+      "subject": "select",
+      "clock": "real",
+      "seed": 20261208,
+      "path": null,
+      "sequencesRequested": 10,
+      "sequencesRun": 10,
+      "longestSequence": 8,
+      "stepsCompared": 46,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
+    },
+    {
+      "name": "switch, random clicks and keys",
+      "subject": "switch",
+      "clock": "real",
+      "seed": 20261208,
+      "path": null,
+      "sequencesRequested": 10,
+      "sequencesRun": 10,
+      "longestSequence": 8,
+      "stepsCompared": 46,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
     }
   ],
   "problems": [],
   "totals": {
-    "handWritten": 15,
-    "generatedSequences": 60,
-    "stepsCompared": 337,
+    "handWritten": 34,
+    "generatedSequences": 140,
+    "stepsCompared": 782,
     "mismatches": 0
   }
 }

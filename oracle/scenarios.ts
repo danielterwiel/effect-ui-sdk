@@ -21,7 +21,26 @@ export const suite: OracleSuite = {
     { name: "accordion by keyboard", subject: "accordion", steps: [focus("section-shipping"), ...keys("Enter", "ArrowDown", "Space", "ArrowUp", "End", "Home")] },
     { name: "progress shows its value", subject: "progress", steps: [key("Tab")] },
     { name: "toggle group by pointer, with a disabled toggle", subject: "toggles", steps: [click("toggle-bold"), click("toggle-italic"), click("toggle-underline"), click("toggle-bold")] },
-    { name: "toggle group by keyboard", subject: "toggles", steps: [focus("toggle-bold"), ...keys("Space", "ArrowRight", "Enter", "ArrowRight", "End", "Home")] }
+    { name: "toggle group by keyboard", subject: "toggles", steps: [focus("toggle-bold"), ...keys("Space", "ArrowRight", "Enter", "ArrowRight", "End", "Home")] },
+    { name: "alert dialog opens and closes with each button", subject: "alertDialog", steps: [click("alert-trigger"), click("alert-cancel"), click("alert-trigger"), click("alert-action")] },
+    { name: "alert dialog by keyboard", subject: "alertDialog", steps: [focus("alert-trigger"), ...keys("Enter", "Tab", "Tab", "Escape")] },
+    { name: "avatar shows its fallback for a broken image", subject: "avatar", steps: [key("Tab")] },
+    { name: "checkbox group by pointer, with a disabled checkbox", subject: "checkboxes", steps: [click("check-basic"), click("check-pro"), click("check-team"), click("check-basic")] },
+    { name: "checkbox group by keyboard", subject: "checkboxes", steps: [focus("check-basic"), ...keys("Space", "Tab", "Space", "Tab")] },
+    { name: "combobox filters and picks", subject: "combobox", steps: [click("combo-input"), { type: "type", text: "s" }, ...keys("ArrowDown", "Enter")] },
+    { name: "combobox closes with Escape and opens again", subject: "combobox", steps: [focus("combo-input"), ...keys("ArrowDown", "ArrowDown", "Escape", "ArrowUp", "Enter")] },
+    { name: "context menu by keyboard", subject: "contextMenu", steps: [focus("context-area"), ...keys("Shift+F10", "ArrowDown", "Enter")] },
+    { name: "drawer opens, takes text and closes with its button", subject: "drawer", steps: [click("drawer-trigger"), { type: "type", text: "Ada" }, ...keys("Tab", "Enter")] },
+    { name: "drawer closes with Escape and gives focus back", subject: "drawer", steps: [click("drawer-trigger"), key("Escape")] },
+    { name: "menu by pointer, with a disabled item", subject: "menu", steps: [click("menu-trigger"), click("menu-open"), click("menu-new")] },
+    { name: "menu by keyboard", subject: "menu", steps: [focus("menu-trigger"), ...keys("Enter", "ArrowDown", "ArrowDown", "Home", "End", "s", "Enter")] },
+    { name: "radio group by pointer, with a disabled radio", subject: "radios", steps: [click("radio-basic"), click("radio-team"), click("radio-pro")] },
+    { name: "radio group by keyboard", subject: "radios", steps: [focus("radio-basic"), ...keys("Space", "ArrowDown", "ArrowDown", "ArrowUp")] },
+    { name: "scroll area shows its scrollbar", subject: "scrollArea", steps: [key("Tab"), key("PageDown")] },
+    { name: "select by pointer, with a disabled item", subject: "select", steps: [click("select-trigger"), click("select-team"), click("select-basic")] },
+    { name: "select by keyboard", subject: "select", steps: [focus("select-trigger"), ...keys("ArrowDown", "ArrowDown", "Enter", "b", "Enter", "Home", "Escape")] },
+    { name: "switch by pointer and keyboard", subject: "switch", steps: [click("switch"), ...keys("Space", "Enter")] },
+    { name: "tooltip by focus, closed with Escape", subject: "tooltip", steps: [key("Tab"), key("Escape"), key("Tab")] }
   ],
   generated: [
     {
@@ -63,6 +82,62 @@ export const suite: OracleSuite = {
       name: "toggle group, random clicks and keys",
       subject: "toggles",
       alphabet: [click("toggle-bold"), click("toggle-italic"), click("toggle-underline"), click("toggle-strike"), ...keys("Tab", "ArrowRight", "ArrowLeft", "Space")],
+      sequences: 10,
+      maxLength: 8
+    },
+    {
+      name: "alert dialog, random clicks and keys",
+      subject: "alertDialog",
+      alphabet: [click("alert-trigger"), click("alert-cancel"), click("alert-action"), ...keys("Tab", "Shift+Tab", "Enter", "Escape")],
+      sequences: 10,
+      maxLength: 8
+    },
+    {
+      name: "checkbox group, random clicks and keys",
+      subject: "checkboxes",
+      alphabet: [click("check-basic"), click("check-pro"), click("check-team"), ...keys("Tab", "Shift+Tab", "Space", "Enter")],
+      sequences: 10,
+      maxLength: 8
+    },
+    {
+      name: "combobox, random clicks and keys",
+      subject: "combobox",
+      alphabet: [click("combo-input"), { type: "type", text: "s" }, ...keys("ArrowDown", "ArrowUp", "Enter", "Escape", "Backspace", "Tab")],
+      sequences: 10,
+      maxLength: 8
+    },
+    {
+      name: "drawer, random clicks and keys",
+      subject: "drawer",
+      alphabet: [focus("drawer-trigger"), ...keys("Tab", "Shift+Tab", "Enter", "Escape")],
+      sequences: 10,
+      maxLength: 8
+    },
+    {
+      name: "menu, random clicks and keys",
+      subject: "menu",
+      alphabet: [click("menu-trigger"), click("menu-new"), click("menu-save"), ...keys("ArrowDown", "ArrowUp", "Home", "End", "Enter", "Escape", "Tab")],
+      sequences: 10,
+      maxLength: 8
+    },
+    {
+      name: "radio group, random clicks and keys",
+      subject: "radios",
+      alphabet: [click("radio-basic"), click("radio-pro"), click("radio-team"), ...keys("Tab", "ArrowDown", "ArrowUp", "Space")],
+      sequences: 10,
+      maxLength: 8
+    },
+    {
+      name: "select, random clicks and keys",
+      subject: "select",
+      alphabet: [click("select-trigger"), click("select-basic"), click("select-scale"), ...keys("ArrowDown", "ArrowUp", "Enter", "Escape", "Tab", "b")],
+      sequences: 10,
+      maxLength: 8
+    },
+    {
+      name: "switch, random clicks and keys",
+      subject: "switch",
+      alphabet: [click("switch"), ...keys("Tab", "Space", "Enter")],
       sequences: 10,
       maxLength: 8
     }

@@ -615,7 +615,10 @@ function withText<B extends View.ElementBuilder<any, any, any, any>>(
   }
   const { value, ...rest } = attrs
   const filled = node.attrs(rest as Record<string, string>)
-  return typeof document === "undefined" ? filled.prop("value", value) : filled
+  return filled.prop(
+    typeof document === "undefined" ? "value" : "defaultValue",
+    value
+  )
 }
 
 function attrsWhenPlaced<Msg, R>(
