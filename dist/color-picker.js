@@ -1,4 +1,4 @@
-import { i as createParts, s as inside } from "./chunks/create-parts-BLTH3-Le.js";
+import { i as createParts, s as inside } from "./chunks/create-parts-BmukR0r6.js";
 import { colorPicker, createColorPickerController } from "@ui-sdk/core/color-picker";
 // src/color-picker.ts
 var ColorPicker = /* @__PURE__ */ createParts(colorPicker, {
@@ -17,6 +17,7 @@ var ColorPicker = /* @__PURE__ */ createParts(colorPicker, {
 	"hidden-input": "input"
 }, {
 	numbered: ["input"],
+	joinsField: ["root"],
 	ownParts: { root: inside("hidden-input") }
 });
 export { ColorPicker, createColorPickerController };

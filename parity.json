@@ -16,7 +16,7 @@
     "knownFailingOutsideOriginals": 0,
     "skippedUpstream": 0,
     "fewerExpectsWithReason": 0,
-    "extraPortTests": 308,
+    "extraPortTests": 314,
     "pairedUpstreamLines": 10710,
     "pairedUnchangedLines": 9159,
     "problems": 0
@@ -8439,12 +8439,16 @@
       "tests": 1
     },
     {
+      "file": "test/field-names.test.ts",
+      "tests": 5
+    },
+    {
       "file": "test/form-input-default.test.ts",
       "tests": 1
     },
     {
       "file": "test/hidden-inputs-ssr.test.ts",
-      "tests": 1
+      "tests": 2
     },
     {
       "file": "test/hidden-inputs.test.ts",

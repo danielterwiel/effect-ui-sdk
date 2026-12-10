@@ -134,6 +134,8 @@ type PartsOptions = {
         readonly [slot: string]: ReadonlyArray<string>;
     };
     readonly startsWithValue?: ReadonlyArray<string>;
+    readonly ownsControl?: string;
+    readonly joinsField?: ReadonlyArray<string>;
     readonly ownParts?: {
         readonly [slot: string]: OwnPartsRule;
     };

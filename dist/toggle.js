@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-BLTH3-Le.js";
+import { i as createParts } from "./chunks/create-parts-BmukR0r6.js";
 import { createToggleController, createToggleGroupController, toggle, toggleGroup } from "@ui-sdk/core/toggle";
 // src/toggle.ts
 var Toggle = /* @__PURE__ */ createParts(toggle, {

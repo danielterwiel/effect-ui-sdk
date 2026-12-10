@@ -1,4 +1,4 @@
-import { a as after, i as createParts, r as createConnected, s as inside } from "./chunks/create-parts-BLTH3-Le.js";
+import { a as after, i as createParts, r as createConnected, s as inside } from "./chunks/create-parts-BmukR0r6.js";
 import { createNumberInputController, numberInput } from "@ui-sdk/core/number-input";
 // src/number-input.ts
 var NumberInput = /* @__PURE__ */ createParts(numberInput, {
@@ -12,6 +12,7 @@ var NumberInput = /* @__PURE__ */ createParts(numberInput, {
 	"hidden-input": "input"
 }, {
 	startsWithValue: ["control"],
+	joinsField: ["control"],
 	ownParts: {
 		root: inside("hidden-input"),
 		control: after("hidden-input")

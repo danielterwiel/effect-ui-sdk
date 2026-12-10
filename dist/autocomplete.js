@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-BLTH3-Le.js";
+import { i as createParts } from "./chunks/create-parts-BmukR0r6.js";
 import { autocomplete, createAutocompleteController } from "@ui-sdk/core/autocomplete";
 // src/autocomplete.ts
 var Autocomplete = /* @__PURE__ */ createParts(autocomplete, {
@@ -20,6 +20,7 @@ var Autocomplete = /* @__PURE__ */ createParts(autocomplete, {
 	status: "div",
 	arrow: "div"
 }, {
+	joinsField: ["input"],
 	ownKey: ["viewport"],
 	settlesText: ["input"]
 });

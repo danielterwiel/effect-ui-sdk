@@ -1,4 +1,4 @@
-import { i as createParts, r as createConnected } from "./chunks/create-parts-BLTH3-Le.js";
+import { i as createParts, r as createConnected } from "./chunks/create-parts-BmukR0r6.js";
 import { alertDialog, confirm, createAlertDialogController, createConfirm } from "@ui-sdk/core/alert-dialog";
 // src/alert-dialog.ts
 var AlertDialog = /* @__PURE__ */ createParts(alertDialog, {

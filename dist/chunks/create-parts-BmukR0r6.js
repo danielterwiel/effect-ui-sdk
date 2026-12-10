@@ -2,7 +2,12 @@ import { attrs, directNames, handlers, keep, noteEarlyText, partState, present, 
 import { Component, Mount, Subscription, UiSchema, View } from "effect/ui";
 import { Html } from "effect/ui/html";
 import { Effect, Schema, SchemaTransformation, Stream } from "effect";
-var holds = (node, drawn) => node._tag === "Element" && drawn.mount !== void 0 && !!node.owned?.some((layer) => layer.mount === drawn.mount);
+var byMountOf = (drawn) => new Map([...drawn].map((each) => [each.mount, each]));
+var heldBy = (node, byMount) => (node.owned ?? []).flatMap((layer) => {
+	const each = layer.mount && byMount.get(layer.mount);
+	return each ? [each] : [];
+});
+var byPlace = (a, b) => order.indexOf(a.rule.at) - order.indexOf(b.rule.at);
 var around = (h, nodes) => View.build(h.span.attrs({
 	role: "none",
 	style: "display: contents"
@@ -45,6 +50,7 @@ var pickerParts = {
 };
 function placedIn(root, drawn) {
 	const placed = /* @__PURE__ */ new Set();
+	const byMount = byMountOf(drawn);
 	let holdsComponents = false;
 	const visit = (node) => {
 		if (placed.size === drawn.length) return;
@@ -52,7 +58,7 @@ function placedIn(root, drawn) {
 			holdsComponents = true;
 			for (const name in node.slots) View.children([node.slots[name]]).forEach(visit);
 		} else if (node._tag === "Element") {
-			for (const each of drawn) if (holds(node, each)) placed.add(each);
+			heldBy(node, byMount).forEach((each) => placed.add(each));
 			node.children.forEach(visit);
 		}
 	};
@@ -70,7 +76,7 @@ function addOwnParts(view, drawn, h, content) {
 	const placed = placedIn(root, drawn);
 	const claimed = /* @__PURE__ */ new Set();
 	const wanted = /* @__PURE__ */ new Map();
-	for (const each of [...placed].sort((a, b) => order.indexOf(a.rule.at) - order.indexOf(b.rule.at))) {
+	for (const each of [...placed].sort(byPlace)) {
 		const parts = each.claim(view, claimed);
 		if (parts.length > 0) wanted.set(each, parts);
 	}
@@ -87,19 +93,19 @@ function addOwnParts(view, drawn, h, content) {
 		};
 	};
 	const atEnd = [];
-	if (root._tag === "Element" && !drawn.some((each) => holds(root, each))) {
+	if (root._tag === "Element" && heldBy(root, byMountOf(drawn)).length === 0) {
 		for (const each of [...wanted.keys()]) if (each.rule.at === "end") {
 			atEnd.push(...draw(each, void 0).nodes);
 			wanted.delete(each);
 		}
 	}
+	const wantedByMount = byMountOf(wanted.keys());
 	const beside = (node) => {
 		if (node._tag === "Child") return [inSlots(node)];
 		if (node._tag !== "Element") return [node];
 		const after = [];
 		let element = inChildren(node);
-		for (const each of wanted.keys()) {
-			if (!holds(node, each)) continue;
+		for (const each of heldBy(node, wantedByMount).sort(byPlace)) {
 			const { nodes, taken } = draw(each, element);
 			if (taken.size > 0) element = {
 				...element,
@@ -325,7 +331,11 @@ var Core = class {
 	lazies = /* @__PURE__ */ new Map();
 	recording = void 0;
 	firstValues = /* @__PURE__ */ new Map();
+	field = void 0;
 };
+var fieldOf = /* @__PURE__ */ new WeakMap();
+var namedByComponent = /* @__PURE__ */ new WeakSet();
+var ownedBy = (node) => node.owned.flatMap((layer) => layer.mount ? [layer.mount] : []);
 var learn = Symbol("ui-sdk.learn-labels");
 var readAhead = "data-ui-sdk-read-ahead";
 var aheadMark = "";
@@ -334,11 +344,19 @@ var rendering = void 0;
 var passOf = /* @__PURE__ */ new WeakMap();
 var passFor = (owner) => {
 	let pass = passOf.get(owner);
-	if (!pass) passOf.set(owner, pass = {
-		round: owner.round,
-		drawn: []
-	});
-	if (pass.round !== owner.round) pass.drawn = [];
+	if (!pass) {
+		pass = {
+			round: owner.round,
+			run: 0,
+			drawn: [],
+			joinField: void 0
+		};
+		passOf.set(owner, pass);
+	}
+	if (pass.round !== owner.round) {
+		pass.drawn = [];
+		pass.run++;
+	}
 	pass.round = owner.round;
 	return pass;
 };
@@ -348,11 +366,20 @@ var withOwnParts = (h, view) => {
 	if (known && known.h === h) return known.view;
 	const complete = (parts) => {
 		const pass = rendering;
+		const drawnBefore = pass?.drawn.slice() ?? [];
 		try {
-			const content = view(parts);
+			let content = View.toNode(view(parts));
+			if (pass?.joinField?.()) {
+				pass.drawn = drawnBefore;
+				pass.run++;
+				content = View.toNode(view(parts));
+			}
 			return pass && pass.drawn.length > 0 ? addOwnParts(pass, pass.drawn, h, content) : content;
 		} finally {
-			if (pass) pass.drawn = [];
+			if (pass) {
+				pass.drawn = [];
+				pass.joinField = void 0;
+			}
 		}
 	};
 	viewsWithOwnParts.set(view, {
@@ -901,6 +928,7 @@ function createParts(primitive, tags, options = {}) {
 	function optionsOf(core) {
 		const options = {
 			...core.props,
+			...inField(core),
 			id: core.id
 		};
 		for (const key of callbacks) {
@@ -918,6 +946,12 @@ function createParts(primitive, tags, options = {}) {
 			};
 		}
 		return options;
+	}
+	function inField({ props, field }) {
+		return {
+			...props?.name === void 0 && field?.name !== void 0 && !props?.group ? { name: field.name } : {},
+			...field?.disabled ? { disabled: true } : {}
+		};
 	}
 	function applyOptions(core, options) {
 		core.applying = true;
@@ -1057,12 +1091,12 @@ function createParts(primitive, tags, options = {}) {
 				const pass = rendering ?? passFor(model.core);
 				let found = passes.get(pass);
 				if (!found) passes.set(pass, found = {
-					round: pass.round,
+					run: pass.run,
 					first: /* @__PURE__ */ new Map(),
 					next: /* @__PURE__ */ new Map()
 				});
-				else if (found.round !== pass.round) {
-					found.round = pass.round;
+				else if (found.run !== pass.run) {
+					found.run = pass.run;
 					found.next = new Map(found.first);
 				}
 				return found;
@@ -1103,7 +1137,10 @@ function createParts(primitive, tags, options = {}) {
 				mount,
 				rule,
 				claim: (view, claimed) => rule.parts(props, {
-					options: p.props,
+					options: {
+						...p.props,
+						...inField(model.core)
+					},
 					get state() {
 						return parts.state;
 					},
@@ -1128,6 +1165,32 @@ function createParts(primitive, tags, options = {}) {
 					}
 				}
 			});
+			const { joinsField } = options;
+			const join = (field) => {
+				const before = inField(model.core);
+				model.core.field = field;
+				const now = inField(model.core);
+				if (before.name === now.name && before.disabled === now.disabled) return false;
+				applyOptions(model.core, optionsOf(model.core));
+				return true;
+			};
+			let viewDone = false;
+			let controlDrawn = false;
+			let fieldAround;
+			const controlIn = (field) => {
+				if (viewDone) {
+					if (field) join(field);
+					return;
+				}
+				controlDrawn = true;
+				fieldAround = field ?? fieldAround;
+			};
+			if (joinsField) (rendering ?? passFor(model.core)).joinField = () => {
+				viewDone = true;
+				const joined = controlDrawn && join(fieldAround);
+				if (joined) model.core.lazies.clear();
+				return joined;
+			};
 			const wholeRule = options.ownParts?.["*"];
 			if (wholeRule) drawnNow(ownPartsOf(void 0, wholeRule, {}));
 			const keyed = (slot, props) => {
@@ -1398,6 +1461,9 @@ function createParts(primitive, tags, options = {}) {
 					shown,
 					target
 				});
+				const joins = joinsField?.includes(slot);
+				if (joins) namedByComponent.add(mount);
+				if (options.ownsControl === slot) fieldOf.set(mount, p.props);
 				const rule = options.ownParts?.[slot];
 				if (rule) {
 					const drawn = ownPartsOf(mount, rule, props ?? {});
@@ -1407,8 +1473,10 @@ function createParts(primitive, tags, options = {}) {
 				const bound = builder.forward((node) => {
 					const author = node.elementAttrs;
 					takeOwnId(part, author.id);
+					if (joins) controlIn(ownedBy(node).map((layer) => fieldOf.get(layer)).find((field) => field !== void 0));
 					if (options.claimsInPageOrder && typeof document === "undefined" && node.hooks === void 0) return attrsWhenPlaced(View.build(node, []), () => mergeAttrs(author, attrs(part, own), yielded));
-					const given = native && nativeAttrs(author, native(own, p.props, node.tag));
+					const namesItself = options.ownsControl === slot && ownedBy(node).some((layer) => namedByComponent.has(layer));
+					const given = native && !namesItself ? nativeAttrs(author, native(own, p.props, node.tag)) : void 0;
 					const attrs$1 = {
 						...given,
 						...mergeAttrs(author, attrs(part, own), yielded)

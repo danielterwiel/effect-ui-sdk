@@ -1,6 +1,6 @@
 import { AlertDialog } from "./alert-dialog.js";
 import "./primitive.js";
-import { t as contents } from "./chunks/create-parts-BLTH3-Le.js";
+import { t as contents } from "./chunks/create-parts-BmukR0r6.js";
 import { ToastRegion } from "./toast.js";
 import { toasterInternals } from "@ui-sdk/core/renderer";
 import { Mount, Subscription, UiSchema } from "effect/ui";

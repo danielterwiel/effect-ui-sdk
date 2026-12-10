@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-BLTH3-Le.js";
+import { i as createParts } from "./chunks/create-parts-BmukR0r6.js";
 import { createImageCropperController, imageCropper } from "@ui-sdk/core/image-cropper";
 // src/image-cropper.ts
 var ImageCropper = /* @__PURE__ */ createParts(imageCropper, {

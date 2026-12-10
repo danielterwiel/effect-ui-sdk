@@ -1,4 +1,4 @@
-import { i as createParts, r as createConnected } from "./chunks/create-parts-BLTH3-Le.js";
+import { i as createParts, r as createConnected } from "./chunks/create-parts-BmukR0r6.js";
 import { renderStaticHtml } from "@ui-sdk/core/renderer";
 import { Mount } from "effect/ui";
 import { BrowserHost, Html } from "effect/ui/html";
@@ -44,6 +44,7 @@ var TokenInput = /* @__PURE__ */ createParts(tokenInput, {
 	"form-input": "input"
 }, {
 	given: ["onSubmit"],
+	joinsField: ["editor"],
 	ownParts: {
 		root: submitted,
 		editor: submitted

@@ -3,8 +3,8 @@
     "projects": {
       "effect": {
         "listed": 3097,
-        "passed": 2950,
-        "failed": 1,
+        "passed": 2949,
+        "failed": 2,
         "flaky": 0,
         "skipped": 146,
         "expectedFailures": 0
@@ -52,6 +52,11 @@
         "project": "effect-portal",
         "file": "dialog.patterns.spec.ts:304",
         "title": "overlays from other code › wrapped in a persistent top-layer element, they stay on top and usable"
+      },
+      {
+        "project": "effect",
+        "file": "menu.cases.spec.ts:460",
+        "title": "controlled menus › closing through the open prop leaves focus that moved outside the menu"
       },
       {
         "project": "effect-portal",

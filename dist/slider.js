@@ -1,4 +1,4 @@
-import { a as after, i as createParts, s as inside } from "./chunks/create-parts-BLTH3-Le.js";
+import { a as after, i as createParts, s as inside } from "./chunks/create-parts-BmukR0r6.js";
 import { createSliderController, slider } from "@ui-sdk/core/slider";
 // src/slider.ts
 var Slider = /* @__PURE__ */ createParts(slider, {
@@ -15,6 +15,7 @@ var Slider = /* @__PURE__ */ createParts(slider, {
 		thumb: "index",
 		"thumb-input": "index"
 	},
+	joinsField: ["root", "thumb-input"],
 	ownParts: {
 		root: inside("input"),
 		control: after("input"),

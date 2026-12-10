@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-BLTH3-Le.js";
+import { i as createParts } from "./chunks/create-parts-BmukR0r6.js";
 import { checkFieldOutside, fieldControlId as fieldControlId$1, fieldOutsideAttrs } from "@ui-sdk/core/renderer";
 import { Component, Mount } from "effect/ui";
 import { Effect, Schema } from "effect";
@@ -16,6 +16,7 @@ var Field = /* @__PURE__ */ createParts(field, {
 	error: "div",
 	control: "input"
 }, {
+	ownsControl: "control",
 	yieldTo: { control: ["data-slot"] },
 	madeValue: ["description", "error"],
 	native: { control: (_props, options, tag) => ({ name: formTags.has(tag) ? options.name : void 0 }) }

@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-BLTH3-Le.js";
+import { i as createParts } from "./chunks/create-parts-BmukR0r6.js";
 import { createDatePickerController, datePicker } from "@ui-sdk/core/date-picker";
 // src/date-picker.ts
 var submitted = (_props, { options }) => {
@@ -38,6 +38,7 @@ var DatePicker = /* @__PURE__ */ createParts(datePicker, {
 	},
 	ownKey: ["viewport"],
 	startsWithValue: ["input"],
+	joinsField: ["input"],
 	ownParts: {
 		root: {
 			at: "inside",

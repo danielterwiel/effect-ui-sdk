@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-BLTH3-Le.js";
+import { i as createParts } from "./chunks/create-parts-BmukR0r6.js";
 import { createTreeController, toggleTreeChecked, tree, treeCheckedStates, treeFromPaths, visibleTreeRows } from "@ui-sdk/core/tree";
 // src/tree.ts
 var Tree = /* @__PURE__ */ createParts(tree, {

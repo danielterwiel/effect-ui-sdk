@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-BLTH3-Le.js";
+import { i as createParts } from "./chunks/create-parts-BmukR0r6.js";
 import { createOTPInputController, otpInput } from "@ui-sdk/core/otp-input";
 // src/otp-input.ts
 var controlAttributes = [
@@ -23,6 +23,7 @@ var OTPInput = /* @__PURE__ */ createParts(otpInput, {
 	name: "OTPInput",
 	keyBy: { slot: "index" },
 	startsWithValue: ["control"],
+	joinsField: ["control"],
 	ownParts: { root: {
 		at: "inside",
 		parts: () => [{

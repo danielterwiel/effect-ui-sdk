@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-BLTH3-Le.js";
+import { i as createParts } from "./chunks/create-parts-BmukR0r6.js";
 import { avatar } from "@ui-sdk/core/avatar";
 // src/avatar.ts
 var Avatar = /* @__PURE__ */ createParts(avatar, {
