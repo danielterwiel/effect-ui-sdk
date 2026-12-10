@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-GC1rGMKq.js";
+import { i as createParts } from "./chunks/create-parts-Dj1EULrX.js";
 import { createOTPInputController, otpInput } from "@ui-sdk/core/otp-input";
 // src/otp-input.ts
 var OTPInput = /* @__PURE__ */ createParts(otpInput, {

@@ -4,9 +4,9 @@
   "overridesFile": "parity.overrides.json",
   "knownFailingFile": "known-failing.json",
   "totals": {
-    "upstreamFiles": 8,
-    "upstreamTests": 17,
-    "ported": 0,
+    "upstreamFiles": 57,
+    "upstreamTests": 140,
+    "ported": 123,
     "adapted": 17,
     "notApplicable": 0,
     "notExposed": 0,
@@ -16,13 +16,841 @@
     "knownFailingOutsideOriginals": 0,
     "skippedUpstream": 0,
     "fewerExpectsWithReason": 0,
-    "extraPortTests": 277,
-    "pairedUpstreamLines": 472,
-    "pairedUnchangedLines": 201,
+    "extraPortTests": 279,
+    "pairedUpstreamLines": 4615,
+    "pairedUnchangedLines": 4344,
     "problems": 0
   },
   "problems": [],
   "files": [
+    {
+      "file": "upstream/act-mount.test.tsx",
+      "portFile": "test/act-mount.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "mounting %s in a synchronous act() leaves no updates for after it",
+          "occurrence": 0,
+          "upstreamLine": 82,
+          "portLine": 82,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a strict mode remount keeps a tab with a button inside it selected",
+          "occurrence": 0,
+          "upstreamLine": 107,
+          "portLine": 107,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 2,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 127,
+      "unchangedLines": 127,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/agent-checkbox-group-items.test.tsx",
+      "portFile": "test/agent-checkbox-group-items.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "an agent's setValue on a checkbox group takes a checkbox's label",
+          "occurrence": 0,
+          "upstreamLine": 47,
+          "portLine": 47,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an agent's setValue on a checkbox group refuses a value none of its checkboxes has",
+          "occurrence": 0,
+          "upstreamLine": 58,
+          "portLine": 58,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a checkbox group's items keep what data-agent-hidden marks from the agent",
+          "occurrence": 0,
+          "upstreamLine": 67,
+          "portLine": 67,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a checkbox group's items leave out a checkbox hidden by %s",
+          "occurrence": 0,
+          "upstreamLine": 109,
+          "portLine": 109,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 15,
+          "portExpects": 15,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 4,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 159,
+      "unchangedLines": 159,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/agent-command-run.test.tsx",
+      "portFile": "test/agent-command-run.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "an agent can't run a marked command the query hides, so its mark is read",
+          "occurrence": 0,
+          "upstreamLine": 57,
+          "portLine": 57,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an agent's run with no command reads the highlighted command's mark",
+          "occurrence": 0,
+          "upstreamLine": 79,
+          "portLine": 79,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an agent's run with no command runs the one approved, though the highlight moves",
+          "occurrence": 0,
+          "upstreamLine": 94,
+          "portLine": 94,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 3,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 114,
+      "unchangedLines": 114,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/agent-input-read-only.test.tsx",
+      "portFile": "test/agent-input-read-only.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "an agent's $action leaves an Input with $name as it is",
+          "occurrence": 0,
+          "upstreamLine": 34,
+          "portLine": 34,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an agent still types in an Input that isn't read-only",
+          "occurrence": 0,
+          "upstreamLine": 55,
+          "portLine": 55,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 2,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 70,
+      "unchangedLines": 70,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/agent-nested-page-order.test.tsx",
+      "portFile": "test/agent-nested-page-order.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a snapshot lists a nested component after the one around it",
+          "occurrence": 0,
+          "upstreamLine": 40,
+          "portLine": 40,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 65,
+      "unchangedLines": 65,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/agent-open-disabled-trigger.test.tsx",
+      "portFile": "test/agent-open-disabled-trigger.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "%s stays closed while its only trigger is disabled",
+          "occurrence": 0,
+          "upstreamLine": 62,
+          "portLine": 62,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 18,
+          "portExpects": 18,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a menu stays closed while its context area is disabled",
+          "occurrence": 0,
+          "upstreamLine": 90,
+          "portLine": 90,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a submenu stays closed while its trigger is disabled",
+          "occurrence": 0,
+          "upstreamLine": 108,
+          "portLine": 108,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a disabled %s stays closed",
+          "occurrence": 0,
+          "upstreamLine": 128,
+          "portLine": 128,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a popover beside a disabled trigger still opens from its enabled one",
+          "occurrence": 0,
+          "upstreamLine": 152,
+          "portLine": 152,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a combobox with a disabled trigger still opens from its input",
+          "occurrence": 0,
+          "upstreamLine": 165,
+          "portLine": 165,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 6,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 178,
+      "unchangedLines": 178,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/agent-resizable-disabled-handle.test.tsx",
+      "portFile": "test/agent-resizable-disabled-handle.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "an agent's %s leaves a disabled handle in place",
+          "occurrence": 0,
+          "upstreamLine": 45,
+          "portLine": 45,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an agent's %s still moves an enabled handle",
+          "occurrence": 0,
+          "upstreamLine": 52,
+          "portLine": 52,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 2,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 57,
+      "unchangedLines": 57,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/agent-shared-dialog-row.test.tsx",
+      "portFile": "test/agent-shared-dialog-row.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a dialog the rows share is on the row it opened from, and on none while closed",
+          "occurrence": 0,
+          "upstreamLine": 73,
+          "portLine": 73,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 90,
+      "unchangedLines": 90,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/agent-single-value.test.tsx",
+      "portFile": "test/agent-single-value.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "an agent's setValue refuses %j on %s",
+          "occurrence": 0,
+          "upstreamLine": 53,
+          "portLine": 53,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 5,
+          "portExpects": 5,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an agent's setValue on %s still takes a value or a label",
+          "occurrence": 0,
+          "upstreamLine": 66,
+          "portLine": 66,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an agent's setValue on a radio group takes \"\" when an item has it",
+          "occurrence": 0,
+          "upstreamLine": 85,
+          "portLine": 85,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 3,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 95,
+      "unchangedLines": 95,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/agent-toggle-group-disabled.test.tsx",
+      "portFile": "test/agent-toggle-group-disabled.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "an agent's %s(%j) keeps a disabled toggle pressed",
+          "occurrence": 0,
+          "upstreamLine": 48,
+          "portLine": 48,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an agent's setValue still releases an enabled toggle beside a disabled one",
+          "occurrence": 0,
+          "upstreamLine": 61,
+          "portLine": 61,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an agent's setValue keeps a disabled checkbox in a group checked",
+          "occurrence": 0,
+          "upstreamLine": 68,
+          "portLine": 68,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an agent's setValue([]) keeps a toggle pressed in a group that can't be emptied",
+          "occurrence": 0,
+          "upstreamLine": 92,
+          "portLine": 92,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an agent's setValue([]) on a secret group never names the disabled choice it keeps",
+          "occurrence": 0,
+          "upstreamLine": 141,
+          "portLine": 141,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an agent's setValue([]) on a secret group hears no disabled choice when allow refuses",
+          "occurrence": 0,
+          "upstreamLine": 147,
+          "portLine": 147,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an agent's answer on secret %s to %s(%j) is the same whatever it holds",
+          "occurrence": 0,
+          "upstreamLine": 194,
+          "portLine": 194,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 5,
+          "portExpects": 5,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an agent's setValue on a secret group with a disabled item leaves it as it is",
+          "occurrence": 0,
+          "upstreamLine": 227,
+          "portLine": 227,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an agent's setValue keeps a disabled checkbox the app checked while allow decided",
+          "occurrence": 0,
+          "upstreamLine": 246,
+          "portLine": 246,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 9,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 274,
+      "unchangedLines": 274,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/agent-toggle-own-callback.test.tsx",
+      "portFile": "test/agent-toggle-own-callback.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "an agent's %s(%j) runs the toggle's own onPressedChange, which cancels it",
+          "occurrence": 0,
+          "upstreamLine": 59,
+          "portLine": 59,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 8,
+          "portExpects": 8,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an agent's setValue tells each toggle it changes, and applies when none cancels",
+          "occurrence": 0,
+          "upstreamLine": 73,
+          "portLine": 73,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 2,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 80,
+      "unchangedLines": 80,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/agent-trigger-menu-editor-name.test.tsx",
+      "portFile": "test/agent-trigger-menu-editor-name.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a trigger menu connected through its editor is named by that field",
+          "occurrence": 0,
+          "upstreamLine": 51,
+          "portLine": 51,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 58,
+      "unchangedLines": 58,
+      "outsideChanged": false
+    },
     {
       "file": "upstream/author-attributes-ssr.test.tsx",
       "portFile": "test/author-attributes-ssr.test.ts",
@@ -74,6 +902,126 @@
       "upstreamLines": 43,
       "unchangedLines": 23,
       "outsideChanged": true
+    },
+    {
+      "file": "upstream/author-attributes.test.tsx",
+      "portFile": "test/author-attributes.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a trigger keeps the label it's given after the select's own label mounts",
+          "occurrence": 0,
+          "upstreamLine": 31,
+          "portLine": 31,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a field's label names a combobox input over the combobox's own label",
+          "occurrence": 0,
+          "upstreamLine": 49,
+          "portLine": 49,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a combobox input inside a labelled field keeps the label reference passed to it",
+          "occurrence": 0,
+          "upstreamLine": 65,
+          "portLine": 65,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a popover's content takes the label it's given over its trigger's name",
+          "occurrence": 0,
+          "upstreamLine": 83,
+          "portLine": 83,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a popover's content goes back to its trigger's name when its label is taken away",
+          "occurrence": 0,
+          "upstreamLine": 97,
+          "portLine": 97,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a menu's content takes the label it's given over its trigger's name",
+          "occurrence": 0,
+          "upstreamLine": 116,
+          "portLine": 116,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 6,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 129,
+      "unchangedLines": 129,
+      "outsideChanged": false
     },
     {
       "file": "upstream/calendar-ssr.test.tsx",
@@ -132,6 +1080,97 @@
       "outsideChanged": true
     },
     {
+      "file": "upstream/carousel-ssr.test.tsx",
+      "portFile": "test/carousel-ssr.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "server rendering a carousel"
+          ],
+          "title": "renders the pattern's roles and native snapping, so it pages before hydration",
+          "occurrence": 0,
+          "upstreamLine": 18,
+          "portLine": 18,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 7,
+          "portExpects": 7,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering a carousel"
+          ],
+          "title": "a rotating carousel renders its toggle's state and turns the live region off",
+          "occurrence": 0,
+          "upstreamLine": 45,
+          "portLine": 45,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 2,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 61,
+      "unchangedLines": 61,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/checkbox-group-set-all.test.tsx",
+      "portFile": "test/checkbox-group-set-all.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "an agent checks and unchecks every checkbox in a group with setAll",
+          "occurrence": 0,
+          "upstreamLine": 12,
+          "portLine": 12,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 42,
+      "unchangedLines": 42,
+      "outsideChanged": false
+    },
+    {
       "file": "upstream/close-actions.test.tsx",
       "portFile": "test/close-actions.test.ts",
       "tests": [
@@ -184,6 +1223,41 @@
       "outsideChanged": true
     },
     {
+      "file": "upstream/close-by-prop.test.tsx",
+      "portFile": "test/close-by-prop.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "%s closed by its parent leaves the page and reports it",
+          "occurrence": 0,
+          "upstreamLine": 90,
+          "portLine": 90,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 110,
+      "unchangedLines": 110,
+      "outsideChanged": false
+    },
+    {
       "file": "upstream/color-picker-presets-popover.test.tsx",
       "portFile": "test/color-picker-presets-popover.test.ts",
       "tests": [
@@ -234,6 +1308,511 @@
       "upstreamLines": 71,
       "unchangedLines": 23,
       "outsideChanged": true
+    },
+    {
+      "file": "upstream/combobox-text-match.test.tsx",
+      "portFile": "test/combobox-text-match.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "typing opens a combobox on the options whose text matches%s",
+          "occurrence": 0,
+          "upstreamLine": 62,
+          "portLine": 62,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 6,
+          "portExpects": 6,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 81,
+      "unchangedLines": 81,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/command-default-reveal.test.tsx",
+      "portFile": "test/command-default-reveal.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a command highlighted by defaultValue scrolls into view as the list mounts",
+          "occurrence": 0,
+          "upstreamLine": 66,
+          "portLine": 66,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 89,
+      "unchangedLines": 89,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/command-empty-announced-once.test.tsx",
+      "portFile": "test/command-empty-announced-once.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a search with no match is said once, by the empty part",
+          "occurrence": 0,
+          "upstreamLine": 52,
+          "portLine": 52,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "without an empty part, a search with no match is still said",
+          "occurrence": 0,
+          "upstreamLine": 56,
+          "portLine": 56,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 2,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 58,
+      "unchangedLines": 58,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/command-group-ssr.test.tsx",
+      "portFile": "test/command-group-ssr.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a composed group renders shown on the server while there's no query",
+          "occurrence": 0,
+          "upstreamLine": 13,
+          "portLine": 13,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 29,
+      "unchangedLines": 29,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/dialog-removed-opener.test.tsx",
+      "portFile": "test/dialog-removed-opener.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "%s: Remove deletes the row and closes",
+          "occurrence": 0,
+          "upstreamLine": 146,
+          "portLine": 146,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "%s: the row goes while open, then Cancel",
+          "occurrence": 0,
+          "upstreamLine": 156,
+          "portLine": 156,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "%s: Cancel, the row stays",
+          "occurrence": 0,
+          "upstreamLine": 167,
+          "portLine": 167,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "%s: finalFocus names the next row",
+          "occurrence": 0,
+          "upstreamLine": 173,
+          "portLine": 173,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "%s: finalFocus names the next row, then Cancel",
+          "occurrence": 0,
+          "upstreamLine": 179,
+          "portLine": 179,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 5,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 186,
+      "unchangedLines": 186,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/dialog.ssr.test.tsx",
+      "portFile": "test/dialog.ssr.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "dialog server rendering"
+          ],
+          "title": "a closed dialog renders its trigger only, with no aria-expanded on a modal trigger",
+          "occurrence": 0,
+          "upstreamLine": 40,
+          "portLine": 40,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "dialog server rendering"
+          ],
+          "title": "the shortcut renders the same on the server and the first client render",
+          "occurrence": 0,
+          "upstreamLine": 48,
+          "portLine": 48,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "dialog server rendering"
+          ],
+          "title": "an open dialog renders its content in place, modal and visible before hydration",
+          "occurrence": 0,
+          "upstreamLine": 55,
+          "portLine": 55,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "dialog server rendering"
+          ],
+          "title": "an open alert dialog renders its role",
+          "occurrence": 0,
+          "upstreamLine": 63,
+          "portLine": 63,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "dialog server rendering"
+          ],
+          "title": "a shortcut renders inside a trigger connected through a controller",
+          "occurrence": 0,
+          "upstreamLine": 77,
+          "portLine": 77,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 5,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 93,
+      "unchangedLines": 93,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/drawer.ssr.test.tsx",
+      "portFile": "test/drawer.ssr.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "drawer server rendering"
+          ],
+          "title": "a closed drawer renders its trigger only",
+          "occurrence": 0,
+          "upstreamLine": 32,
+          "portLine": 32,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "drawer server rendering"
+          ],
+          "title": "an open drawer renders its content in place, modal, at its first snap point",
+          "occurrence": 0,
+          "upstreamLine": 39,
+          "portLine": 39,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 5,
+          "portExpects": 5,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "drawer server rendering"
+          ],
+          "title": "an initially ${controlled ? \"controlled\" : \"uncontrolled\"} open drawer renders ${snapPoint === 0.25 ? \"at\" : \"above\"} its modal threshold",
+          "occurrence": 0,
+          "upstreamLine": 50,
+          "portLine": 50,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 10,
+          "portExpects": 10,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "drawer server rendering"
+          ],
+          "title": "a logical side renders as its left-to-right edge until the client reads the direction",
+          "occurrence": 0,
+          "upstreamLine": 87,
+          "portLine": 87,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "drawer server rendering"
+          ],
+          "title": "a shortcut renders inside a trigger, with neutral names until the client knows its platform",
+          "occurrence": 0,
+          "upstreamLine": 91,
+          "portLine": 91,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "drawer server rendering"
+          ],
+          "title": "a shortcut inside a trigger connected through a controller renders nothing until the client finds the drawer",
+          "occurrence": 0,
+          "upstreamLine": 105,
+          "portLine": 105,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 6,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 122,
+      "unchangedLines": 122,
+      "outsideChanged": false
     },
     {
       "file": "upstream/exports.test.ts",
@@ -405,6 +1984,41 @@
       "outsideChanged": true
     },
     {
+      "file": "upstream/input-cancel-types.test.tsx",
+      "portFile": "test/input-cancel-types.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a canceled change on a %s input puts the value back without throwing",
+          "occurrence": 0,
+          "upstreamLine": 17,
+          "portLine": 17,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 6,
+          "portExpects": 6,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 52,
+      "unchangedLines": 52,
+      "outsideChanged": false
+    },
+    {
       "file": "upstream/key-prop-default-key.test.tsx",
       "portFile": "test/key-prop-default-key.test.ts",
       "tests": [
@@ -440,6 +2054,628 @@
       "outsideChanged": true
     },
     {
+      "file": "upstream/menu-final-focus.test.tsx",
+      "portFile": "test/menu-final-focus.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "where focus goes when a menu closes"
+          ],
+          "title": "back to the trigger by default",
+          "occurrence": 0,
+          "upstreamLine": 57,
+          "portLine": 57,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "where focus goes when a menu closes"
+          ],
+          "title": "to the element finalFocus names",
+          "occurrence": 0,
+          "upstreamLine": 62,
+          "portLine": 62,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "where focus goes when a menu closes"
+          ],
+          "title": "nowhere with finalFocus none",
+          "occurrence": 0,
+          "upstreamLine": 67,
+          "portLine": 67,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 3,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 72,
+      "unchangedLines": 72,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/menu-shortcut-platform.test.tsx",
+      "portFile": "test/menu-shortcut-platform.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a hint without mod shows the Mac keys on a Mac",
+          "occurrence": 0,
+          "upstreamLine": 21,
+          "portLine": 21,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 43,
+      "unchangedLines": 43,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/menu-unnamed-radio.test.tsx",
+      "portFile": "test/menu-unnamed-radio.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "an unnamed radio group keeps its choice after the menu closes",
+          "occurrence": 0,
+          "upstreamLine": 18,
+          "portLine": 18,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 52,
+      "unchangedLines": 52,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/menubar-ssr.test.tsx",
+      "portFile": "test/menubar-ssr.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "server rendering toolbars and menubars"
+          ],
+          "title": "a toolbar renders one tab stop, on its first enabled item, across toggle groups and toggles",
+          "occurrence": 0,
+          "upstreamLine": 14,
+          "portLine": 14,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering toolbars and menubars"
+          ],
+          "title": "a menubar renders one tab stop, on its first enabled trigger",
+          "occurrence": 0,
+          "upstreamLine": 32,
+          "portLine": 32,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering toolbars and menubars"
+          ],
+          "title": "tabs with nothing selected render one tab stop, on the first enabled tab",
+          "occurrence": 0,
+          "upstreamLine": 49,
+          "portLine": 49,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 3,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 63,
+      "unchangedLines": 63,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/navigation-menu-ssr.test.tsx",
+      "portFile": "test/navigation-menu-ssr.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "navigation menu server rendering"
+          ],
+          "title": "a closed menu is a navigation landmark with collapsed buttons and the current link",
+          "occurrence": 0,
+          "upstreamLine": 45,
+          "portLine": 45,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 5,
+          "portExpects": 5,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "navigation menu server rendering"
+          ],
+          "title": "an open menu renders its panel in place, shown",
+          "occurrence": 0,
+          "upstreamLine": 54,
+          "portLine": 54,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "navigation menu server rendering"
+          ],
+          "title": "a closed panel kept mounted is in the HTML, hidden",
+          "occurrence": 0,
+          "upstreamLine": 62,
+          "portLine": 62,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 3,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 67,
+      "unchangedLines": 67,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/number-input.test.tsx",
+      "portFile": "test/number-input.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "clearing a field stepped from empty reports null",
+          "occurrence": 0,
+          "upstreamLine": 20,
+          "portLine": 20,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a form reset keeps a controlled field's text with its value",
+          "occurrence": 0,
+          "upstreamLine": 64,
+          "portLine": 64,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "typing the text a form reset replaced reports it again",
+          "occurrence": 0,
+          "upstreamLine": 98,
+          "portLine": 98,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 3,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 136,
+      "unchangedLines": 136,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/popover-nested-open-shows.test.tsx",
+      "portFile": "test/popover-nested-open-shows.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "nested popovers mounted open together stack in order without showing again per ancestor",
+          "occurrence": 0,
+          "upstreamLine": 35,
+          "portLine": 35,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 48,
+      "unchangedLines": 48,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/popover-suspense-trigger.test.tsx",
+      "portFile": "test/popover-suspense-trigger.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a trigger beside a boundary the client renders names the popup it opens",
+          "occurrence": 0,
+          "upstreamLine": 34,
+          "portLine": 34,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 50,
+      "unchangedLines": 50,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/popover.ssr.test.tsx",
+      "portFile": "test/popover.ssr.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "popover server rendering"
+          ],
+          "title": "of several triggers, only the first renders the id",
+          "occurrence": 0,
+          "upstreamLine": 37,
+          "portLine": 37,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "popover server rendering"
+          ],
+          "title": "a closed popover renders its trigger only",
+          "occurrence": 0,
+          "upstreamLine": 59,
+          "portLine": 59,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "popover server rendering"
+          ],
+          "title": "an open popover renders its content in place",
+          "occurrence": 0,
+          "upstreamLine": 67,
+          "portLine": 67,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "popover server rendering"
+          ],
+          "title": "the shortcut renders the same on the server and the first client render",
+          "occurrence": 0,
+          "upstreamLine": 75,
+          "portLine": 75,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "popover server rendering"
+          ],
+          "title": "a shortcut part takes its own keys",
+          "occurrence": 0,
+          "upstreamLine": 84,
+          "portLine": 84,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "popover server rendering"
+          ],
+          "title": "a shortcut renders inside a trigger connected through a controller",
+          "occurrence": 0,
+          "upstreamLine": 93,
+          "portLine": 93,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 6,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 109,
+      "unchangedLines": 109,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/presentation.ssr.test.tsx",
+      "portFile": "test/presentation.ssr.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "presentation server rendering"
+          ],
+          "title": "${name}: \"auto\" renders the same markup as the default",
+          "occurrence": 0,
+          "upstreamLine": 96,
+          "portLine": 96,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "presentation server rendering"
+          ],
+          "title": "${name}: \"sheet\" renders the content in its viewport",
+          "occurrence": 0,
+          "upstreamLine": 102,
+          "portLine": 102,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 2,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 108,
+      "unchangedLines": 108,
+      "outsideChanged": false
+    },
+    {
       "file": "upstream/rename-focused-option.test.tsx",
       "portFile": "test/rename-focused-option.test.ts",
       "tests": [
@@ -473,6 +2709,837 @@
       "upstreamLines": 53,
       "unchangedLines": 8,
       "outsideChanged": true
+    },
+    {
+      "file": "upstream/rename-focused.test.tsx",
+      "portFile": "test/rename-focused.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "the selected tab keeps the tab stop when its value changes while it has focus",
+          "occurrence": 0,
+          "upstreamLine": 32,
+          "portLine": 32,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "the checked radio keeps the tab stop when its value changes while it has focus",
+          "occurrence": 0,
+          "upstreamLine": 57,
+          "portLine": 57,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 2,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 76,
+      "unchangedLines": 76,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/resizable-ssr.test.tsx",
+      "portFile": "test/resizable-ssr.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "server rendering a resizable group"
+          ],
+          "title": "panels take their default size as their basis, and the rest grow into what's left",
+          "occurrence": 0,
+          "upstreamLine": 8,
+          "portLine": 8,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 8,
+          "portExpects": 8,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 27,
+      "unchangedLines": 27,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/scroll-area-ssr.test.tsx",
+      "portFile": "test/scroll-area-ssr.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "server rendering a scroll area"
+          ],
+          "title": "the viewport scrolls and hides native scrollbars already, so they never flash",
+          "occurrence": 0,
+          "upstreamLine": 27,
+          "portLine": 27,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering a scroll area"
+          ],
+          "title": "the scrollbar is hidden from screen readers, and from view until the content is measured",
+          "occurrence": 0,
+          "upstreamLine": 34,
+          "portLine": 34,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering a scroll area"
+          ],
+          "title": "the content resets the per-frame variables, and the button is a button",
+          "occurrence": 0,
+          "upstreamLine": 41,
+          "portLine": 41,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 3,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 47,
+      "unchangedLines": 47,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/select-field-label.test.tsx",
+      "portFile": "test/select-field-label.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a select in a Field keeps the Field's label as its name",
+          "occurrence": 0,
+          "upstreamLine": 19,
+          "portLine": 19,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a trigger named by its own aria-labelledby keeps it, on the server too",
+          "occurrence": 0,
+          "upstreamLine": 42,
+          "portLine": 42,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a list open from the start takes the name its trigger was given",
+          "occurrence": 0,
+          "upstreamLine": 70,
+          "portLine": 70,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a list opened in a Field takes the Field's label as its name",
+          "occurrence": 0,
+          "upstreamLine": 86,
+          "portLine": 86,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 4,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 107,
+      "unchangedLines": 107,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/select-item-own-disabled.test.tsx",
+      "portFile": "test/select-item-own-disabled.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "an item disabled by its own prop can't be chosen with data",
+          "occurrence": 0,
+          "upstreamLine": 23,
+          "portLine": 23,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 59,
+      "unchangedLines": 59,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/select-items-search.test.tsx",
+      "portFile": "test/select-items-search.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a search field filters the items a select renders itself while it has items",
+          "occurrence": 0,
+          "upstreamLine": 28,
+          "portLine": 28,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 63,
+      "unchangedLines": 63,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/select-resting-pointer.test.tsx",
+      "portFile": "test/select-resting-pointer.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a pointermove that doesn't move the pointer keeps the highlight",
+          "occurrence": 0,
+          "upstreamLine": 22,
+          "portLine": 22,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 70,
+      "unchangedLines": 70,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/select-value.test.tsx",
+      "portFile": "test/select-value.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "an external select value connects its ${callback} callback after ${hydrate ? \"hydration\" : \"mount\"}",
+          "occurrence": 0,
+          "upstreamLine": 19,
+          "portLine": 19,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 5,
+          "portExpects": 5,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 95,
+      "unchangedLines": 95,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/slider-field.test.tsx",
+      "portFile": "test/slider-field.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a slider in a field switched from %s to %s points its label at an input or nowhere",
+          "occurrence": 0,
+          "upstreamLine": 35,
+          "portLine": 35,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 57,
+      "unchangedLines": 57,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/tabs-ssr.test.tsx",
+      "portFile": "test/tabs-ssr.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "server rendering tabs"
+          ],
+          "title": "renders the selected tab as the tab stop and only its panel",
+          "occurrence": 0,
+          "upstreamLine": 8,
+          "portLine": 8,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 5,
+          "portExpects": 5,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering tabs"
+          ],
+          "title": "kept panels render hidden",
+          "occurrence": 0,
+          "upstreamLine": 29,
+          "portLine": 29,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 2,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 44,
+      "unchangedLines": 44,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/toggle-group-controller-values.test.tsx",
+      "portFile": "test/toggle-group-controller-values.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "toggle presses no value that no toggle has",
+          "occurrence": 0,
+          "upstreamLine": 26,
+          "portLine": 26,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "setValue keeps each value once",
+          "occurrence": 0,
+          "upstreamLine": 48,
+          "portLine": 48,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 2,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 60,
+      "unchangedLines": 60,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/toggle-ssr.test.tsx",
+      "portFile": "test/toggle-ssr.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "server rendering toggles, buttons and separators"
+          ],
+          "title": "a toggle group renders one tab stop, on the pressed toggle",
+          "occurrence": 0,
+          "upstreamLine": 10,
+          "portLine": 10,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering toggles, buttons and separators"
+          ],
+          "title": "a button renders as a native button that doesn't submit by default",
+          "occurrence": 0,
+          "upstreamLine": 24,
+          "portLine": 24,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering toggles, buttons and separators"
+          ],
+          "title": "a separator renders its role and orientation",
+          "occurrence": 0,
+          "upstreamLine": 33,
+          "portLine": 33,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 3,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 39,
+      "unchangedLines": 39,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/tooltip.ssr.test.tsx",
+      "portFile": "test/tooltip.ssr.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "tooltip server rendering"
+          ],
+          "title": "a closed tooltip is in the HTML, hidden, and already describes its trigger",
+          "occurrence": 0,
+          "upstreamLine": 19,
+          "portLine": 19,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 6,
+          "portExpects": 6,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "tooltip server rendering"
+          ],
+          "title": "a tooltip that labels its trigger names it from the server HTML",
+          "occurrence": 0,
+          "upstreamLine": 36,
+          "portLine": 36,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "tooltip server rendering"
+          ],
+          "title": "a shortcut inside a trigger connected through a controller renders nothing until the client finds the tooltip",
+          "occurrence": 0,
+          "upstreamLine": 49,
+          "portLine": 49,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "tooltip server rendering"
+          ],
+          "title": "an open tooltip renders shown",
+          "occurrence": 0,
+          "upstreamLine": 65,
+          "portLine": 65,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "hover card server rendering"
+          ],
+          "title": "a closed card renders its link only",
+          "occurrence": 0,
+          "upstreamLine": 85,
+          "portLine": 85,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "hover card server rendering"
+          ],
+          "title": "an open card renders its content",
+          "occurrence": 0,
+          "upstreamLine": 91,
+          "portLine": 91,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 6,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 94,
+      "unchangedLines": 94,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/trigger-focusable-when-disabled.test.tsx",
+      "portFile": "test/trigger-focusable-when-disabled.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "a disabled %s trigger"
+          ],
+          "title": "is natively disabled by default",
+          "occurrence": 0,
+          "upstreamLine": 59,
+          "portLine": 59,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "a disabled %s trigger"
+          ],
+          "title": "stays focusable with focusableWhenDisabled, and doesn't open",
+          "occurrence": 0,
+          "upstreamLine": 65,
+          "portLine": 65,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 5,
+          "portExpects": 5,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 2,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 78,
+      "unchangedLines": 78,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/value-wrapper-strict-mode.test.tsx",
+      "portFile": "test/value-wrapper-strict-mode.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a value wrapper added after the input binds survives StrictMode's remount",
+          "occurrence": 0,
+          "upstreamLine": 48,
+          "portLine": 48,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 60,
+      "unchangedLines": 60,
+      "outsideChanged": false
     }
   ],
   "supportFiles": [],
@@ -775,6 +3842,10 @@
     },
     {
       "file": "test/readme.example.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/toolbar-tab-stop-ssr.test.ts",
       "tests": 2
     }
   ],

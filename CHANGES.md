@@ -68,3 +68,15 @@ Changes to upstream's conformance specs (every other spec file is byte-identical
 | `e2e/tests/perf/budgets.ts` | The table of elements per row of `rows.mount` (`react: 8, vue: 8, web: 17, svelte: 8, solid: 8`) also has `effect: 8`, React's number. Without an entry `rows.counts.spec.ts:13` compares the Effect adapter's count with `NaN` and cannot pass. |
 
 Other files written here: `scripts/readme-example.test.ts` and `scripts/readme-example/` (the test that compiles and runs the README's example against the built package), `examples/collapsible.ts`, `laws/container.oracle.test.ts`, `oracle/`, `demo/` and `bench/` (the comparison against the React original), `test/container.test.ts`, `test/nested-parts.test.ts`, `test/item-labels.test.ts`, `test/item-labels-ssr.test.ts`.
+
+## `compat/`, written here for the upstream tests
+
+Upstream's test files for `@ui-sdk/react` (`upstream/*.test.tsx`) run unchanged: `test/<name>.test.tsx` is the same file. Their imports resolve, for those files only (`compat/plugin.ts`), to `compat/`:
+
+| Import | What it gets |
+| --- | --- |
+| `react`, `react/jsx-runtime` | Elements, the state, ref, memo and effect hooks and `act`, without React. `StrictMode` draws its children once. |
+| `react-dom/client`, `react-dom/server` | `createRoot`, `hydrateRoot` and `renderToString` over Effect UI's `BrowserHost`, `HtmlHydrate` and `HtmlServer`. Server markup is respelled as React writes it: `hidden=""` for `hidden`, `autoComplete` for `autocomplete`, and without hydration comments where there is no DOM. |
+| `../src/<name>` | This package's `src/<name>.ts`, with the component names of `@ui-sdk/react` (`DialogTrigger`) drawn as parts of this package's component (`dialog.trigger(h.button)`). `compat/families.ts` adds what `@ui-sdk/react` composes by itself and a view composes here: hidden form inputs, the sheet's viewport, a field joined by its control, the content of a data list. |
+
+Nothing in `src/` imports `compat/`, and it is not published.

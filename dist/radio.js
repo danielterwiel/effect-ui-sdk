@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-GC1rGMKq.js";
+import { i as createParts } from "./chunks/create-parts-Dj1EULrX.js";
 import { createRadioGroupController, radioGroup } from "@ui-sdk/core/radio";
 // src/radio.ts
 var RadioGroup = /* @__PURE__ */ createParts(radioGroup, {

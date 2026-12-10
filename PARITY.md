@@ -8,9 +8,9 @@ Result: **PASS**
 
 | Measure | Count |
 | --- | --- |
-| Original test files | 8 |
-| Original tests | 17 |
-| ported (nothing but imports changed) | 0 |
+| Original test files | 57 |
+| Original tests | 140 |
+| ported (nothing but imports changed) | 123 |
 | adapted (reason recorded) | 17 |
 | not-applicable (reason recorded) | 0 |
 | not-exposed (API named) | 0 |
@@ -20,22 +20,71 @@ Result: **PASS**
 | Entries in known-failing.json that match no original test | 0 |
 | Of the ported and adapted: skipped or todo in the original too | 0 |
 | Fewer expect calls than the original, reason recorded | 0 |
-| Tests only in the port | 277 |
-| Original lines unchanged, files with a counterpart | 42.6% (201 of 472) |
+| Tests only in the port | 279 |
+| Original lines unchanged, files with a counterpart | 94.1% (4,344 of 4,615) |
 | Problems | 0 |
 
 ## Files
 
 | Original file | Tests | ported | adapted | not-applicable | not-exposed | missing | failing (listed) | Only in the port | Lines unchanged | Code outside the tests |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `upstream/act-mount.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (127 of 127) | same |
+| `upstream/agent-checkbox-group-items.test.tsx` | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (159 of 159) | same |
+| `upstream/agent-command-run.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (114 of 114) | same |
+| `upstream/agent-input-read-only.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (70 of 70) | same |
+| `upstream/agent-nested-page-order.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (65 of 65) | same |
+| `upstream/agent-open-disabled-trigger.test.tsx` | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (178 of 178) | same |
+| `upstream/agent-resizable-disabled-handle.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (57 of 57) | same |
+| `upstream/agent-shared-dialog-row.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (90 of 90) | same |
+| `upstream/agent-single-value.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (95 of 95) | same |
+| `upstream/agent-toggle-group-disabled.test.tsx` | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (274 of 274) | same |
+| `upstream/agent-toggle-own-callback.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (80 of 80) | same |
+| `upstream/agent-trigger-menu-editor-name.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (58 of 58) | same |
 | `upstream/author-attributes-ssr.test.tsx` | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 1 | 53.5% (23 of 43) | changed |
+| `upstream/author-attributes.test.tsx` | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (129 of 129) | same |
 | `upstream/calendar-ssr.test.tsx` | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 1 | 73.9% (17 of 23) | changed |
+| `upstream/carousel-ssr.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (61 of 61) | same |
+| `upstream/checkbox-group-set-all.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (42 of 42) | same |
 | `upstream/close-actions.test.tsx` | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 27.1% (23 of 85) | changed |
+| `upstream/close-by-prop.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (110 of 110) | same |
 | `upstream/color-picker-presets-popover.test.tsx` | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 32.4% (23 of 71) | changed |
+| `upstream/combobox-text-match.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (81 of 81) | same |
+| `upstream/command-default-reveal.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (89 of 89) | same |
+| `upstream/command-empty-announced-once.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (58 of 58) | same |
+| `upstream/command-group-ssr.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (29 of 29) | same |
+| `upstream/dialog-removed-opener.test.tsx` | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (186 of 186) | same |
+| `upstream/dialog.ssr.test.tsx` | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (93 of 93) | same |
+| `upstream/drawer.ssr.test.tsx` | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (122 of 122) | same |
 | `upstream/exports.test.ts` | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 80.4% (41 of 51) | changed |
 | `upstream/file-input-ssr.test.tsx` | 5 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 45.8% (49 of 107) | changed |
+| `upstream/input-cancel-types.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (52 of 52) | same |
 | `upstream/key-prop-default-key.test.tsx` | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 43.6% (17 of 39) | changed |
+| `upstream/menu-final-focus.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (72 of 72) | same |
+| `upstream/menu-shortcut-platform.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (43 of 43) | same |
+| `upstream/menu-unnamed-radio.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (52 of 52) | same |
+| `upstream/menubar-ssr.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (63 of 63) | same |
+| `upstream/navigation-menu-ssr.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (67 of 67) | same |
+| `upstream/number-input.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (136 of 136) | same |
+| `upstream/popover-nested-open-shows.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (48 of 48) | same |
+| `upstream/popover-suspense-trigger.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (50 of 50) | same |
+| `upstream/popover.ssr.test.tsx` | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (109 of 109) | same |
+| `upstream/presentation.ssr.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (108 of 108) | same |
 | `upstream/rename-focused-option.test.tsx` | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 15.1% (8 of 53) | changed |
+| `upstream/rename-focused.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (76 of 76) | same |
+| `upstream/resizable-ssr.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (27 of 27) | same |
+| `upstream/scroll-area-ssr.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (47 of 47) | same |
+| `upstream/select-field-label.test.tsx` | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (107 of 107) | same |
+| `upstream/select-item-own-disabled.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (59 of 59) | same |
+| `upstream/select-items-search.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (63 of 63) | same |
+| `upstream/select-resting-pointer.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (70 of 70) | same |
+| `upstream/select-value.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (95 of 95) | same |
+| `upstream/slider-field.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (57 of 57) | same |
+| `upstream/tabs-ssr.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (44 of 44) | same |
+| `upstream/toggle-group-controller-values.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (60 of 60) | same |
+| `upstream/toggle-ssr.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (39 of 39) | same |
+| `upstream/tooltip.ssr.test.tsx` | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (94 of 94) | same |
+| `upstream/trigger-focusable-when-disabled.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (78 of 78) | same |
+| `upstream/value-wrapper-strict-mode.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (60 of 60) | same |
 
 ## adapted
 
@@ -131,3 +180,4 @@ The test was rewritten to run on Effect UI; its premise must be the same as the 
 | `test/item-labels.test.ts` | 2 |
 | `test/nested-parts.test.ts` | 2 |
 | `test/readme.example.test.ts` | 2 |
+| `test/toolbar-tab-stop-ssr.test.ts` | 2 |

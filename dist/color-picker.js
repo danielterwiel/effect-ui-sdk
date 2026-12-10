@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-GC1rGMKq.js";
+import { i as createParts } from "./chunks/create-parts-Dj1EULrX.js";
 import { colorPicker, createColorPickerController } from "@ui-sdk/core/color-picker";
 // src/color-picker.ts
 var ColorPicker = /* @__PURE__ */ createParts(colorPicker, {

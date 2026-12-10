@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-GC1rGMKq.js";
+import { i as createParts } from "./chunks/create-parts-Dj1EULrX.js";
 import { button } from "@ui-sdk/core/button";
 // src/button.ts
 var Button = /* @__PURE__ */ createParts(button, { root: "button" });

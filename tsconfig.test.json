@@ -32,9 +32,11 @@
     "harness",
     "laws",
     "vitest.setup.ts",
-    "examples"
+    "examples",
+    "compat"
   ],
   "exclude": [
-    "test/base"
+    "test/base",
+    "test/*.test.tsx"
   ]
 }

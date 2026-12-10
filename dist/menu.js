@@ -1,4 +1,4 @@
-import { i as createParts, r as createConnected } from "./chunks/create-parts-GC1rGMKq.js";
+import { i as createParts, r as createConnected } from "./chunks/create-parts-Dj1EULrX.js";
 import { menuCheckable as menuCheckable$1, menuContextTrigger as menuContextTrigger$1, menuItemIcons as menuItemIcons$1 } from "@ui-sdk/core/renderer";
 import { createMenuController, menu } from "@ui-sdk/core/menu";
 // src/menu.ts

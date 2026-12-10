@@ -1,6 +1,7 @@
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { defineConfig } from "vitest/config"
+import { reactNamesPlugin } from "./compat/plugin.ts"
 import { testSettings } from "./scripts/shared/test-aliases.ts"
 
 const root = path.dirname(fileURLToPath(import.meta.url))
@@ -11,6 +12,8 @@ const baseTests = ["test/base/**/*.test.ts"]
 const baseServerTests = ["test/base/**/*-ssr.test.ts"]
 const kitTests = ["scripts/**/*.test.ts", "oracle/kit/**/*.test.ts"]
 const kitDomTests = ["scripts/**/*.dom.test.ts", "oracle/kit/**/*.dom.test.ts"]
+
+const upstreamCopies = ["test/*.test.tsx"]
 
 const portSettings = testSettings(root)
 
@@ -25,8 +28,19 @@ export default defineConfig({
           environment: "jsdom",
           globals: true,
           include: portTests,
-          exclude: ["**/node_modules/**", ...baseTests, ...endToEndSpecs],
+          exclude: ["**/node_modules/**", ...baseTests, ...upstreamCopies, ...endToEndSpecs],
           setupFiles: ["./vitest.setup.ts"]
+        }
+      },
+      {
+        plugins: [reactNamesPlugin(root)],
+        oxc: { jsx: { runtime: "automatic", importSource: "react" } },
+        test: {
+          name: "upstream",
+          root,
+          environment: "jsdom",
+          include: upstreamCopies,
+          exclude: ["**/node_modules/**"]
         }
       },
       {

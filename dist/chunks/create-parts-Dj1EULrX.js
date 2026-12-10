@@ -1,5 +1,5 @@
 import { attrs, directNames, handlers, keep, noteEarlyText, partState, present, ref, renderVersion, sameSlotState, schemaOf, selectedKeys, subscribe, takeOwnId, unwatched, yieldToAuthor } from "@ui-sdk/core/renderer";
-import { Mount, Subscription, UiSchema, View } from "effect/ui";
+import { Component, Mount, Subscription, UiSchema, View } from "effect/ui";
 import { Html } from "effect/ui/html";
 import { Effect, Schema, SchemaTransformation, Stream } from "effect";
 // src/portal.ts
@@ -466,6 +466,27 @@ function withText(node, attrs) {
 	const filled = node.attrs(rest);
 	return typeof document === "undefined" ? filled.prop("value", value) : filled;
 }
+function attrsWhenPlaced(element, make) {
+	let made;
+	const now = () => made ??= {
+		...element.attrs,
+		...make()
+	};
+	const attrs = new Proxy({}, {
+		get: (_target, name) => now()[name],
+		has: (_target, name) => name in now(),
+		ownKeys: () => Object.keys(now()),
+		getOwnPropertyDescriptor: (_target, name) => ({
+			value: now()[name],
+			enumerable: true,
+			configurable: true
+		})
+	});
+	return {
+		...element,
+		attrs
+	};
+}
 function keepAttrs(el, part, shown) {
 	let current = {
 		part,
@@ -580,6 +601,16 @@ function unbindFrom(part, el) {
 		ref(part, host)(null);
 	}
 }
+var placements = /* @__PURE__ */ new WeakMap();
+var PlacePart = Mount.make("PlacePart", {
+	args: { target: Schema.Any },
+	beforeCommit: true
+}, (home, { target }) => Effect.sync(() => {
+	const el = home.firstElementChild;
+	const unplace = el?.isConnected && !served.has(el) ? placeIn(el, target) : void 0;
+	if (el && unplace) placements.set(el, unplace);
+	return Component.noop;
+}));
 var BindPart = Mount.makeStream("BindPart", { args: BindArgs }, (node, args, changes) => {
 	const state = { release: () => {} };
 	return Stream.callback(() => Effect.acquireRelease(Effect.sync(() => {
@@ -603,7 +634,8 @@ var BindPart = Mount.makeStream("BindPart", { args: BindArgs }, (node, args, cha
 			if (released) return;
 			if (el.isConnected) {
 				placed = true;
-				unplace = target && placeIn(el, target);
+				unplace = placements.get(el) ?? (target && placeIn(el, target));
+				placements.delete(el);
 				bindTo(current, el);
 			} else waiting = requestAnimationFrame(place);
 		};
@@ -1134,10 +1166,11 @@ function createParts(primitive, tags, options = {}) {
 				const content = options.serverContent?.[slot];
 				const text = options.textValue?.includes(slot);
 				const shown = {};
-				const target = options.staysInPlace ? void 0 : targetOf(slot, own, p.props);
+				const target = targetOf(slot, own, p.props);
 				const bound = builder.forward((node) => {
 					const author = node.elementAttrs;
 					takeOwnId(part, author.id);
+					if (options.claimsInPageOrder && typeof document === "undefined" && node.hooks === void 0) return attrsWhenPlaced(View.build(node, []), () => mergeAttrs(author, attrs(part, own), yielded));
 					const given = native && nativeAttrs(author, native(own, p.props, node.tag));
 					const attrs$1 = {
 						...given,
@@ -1172,7 +1205,7 @@ function createParts(primitive, tags, options = {}) {
 				return target ? bound.forward((node) => builder.attrs({
 					[homeAttr]: slot,
 					hidden: ""
-				}).key(`${homeAttr}:${model.core.id}:${slot}`).on(relayed, () => void 0).children(node)) : bound;
+				}).key(`${homeAttr}:${model.core.id}:${slot}`).on(relayed, () => void 0).onMount(PlacePart({ target })).children(node)) : bound;
 			});
 			return parts;
 		}

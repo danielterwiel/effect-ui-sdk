@@ -114,7 +114,7 @@ type PartsOptions = {
     readonly textValue?: ReadonlyArray<string>;
     readonly madeValue?: ReadonlyArray<string>;
     readonly ownKey?: ReadonlyArray<string>;
-    readonly staysInPlace?: boolean;
+    readonly claimsInPageOrder?: boolean;
     readonly itemLabels?: {
         readonly item: string;
         readonly besides: ReadonlyArray<string>;
