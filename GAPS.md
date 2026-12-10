@@ -2,7 +2,7 @@
 
 Written by `bun run gap` with @tanstack/oracles 0.0.1 (`oracle-gaps`), seed 1. A mutant is one small change to an owned source file; it is killed when a law rejects it and is a gap when no law does.
 
-GATE 3: laws 3, models 3, mutants 52/109 = 47.7%; @tanstack/oracles 0.0.1; bun run gap
+GATE 3: laws 4, models 4, mutants 52/109 = 47.7%; @tanstack/oracles 0.0.1; bun run gap
 
 | Measure | Value |
 | --- | --- |
@@ -20,6 +20,7 @@ GATE 3: laws 3, models 3, mutants 52/109 = 47.7%; @tanstack/oracles 0.0.1; bun r
 | Oracle file | Passed | Failed | Skipped |
 | --- | --- | --- | --- |
 | `laws/container.oracle.test.ts` | 26 | 0 | 0 |
+| `laws/controlled.oracle.test.ts` | 14 | 0 | 0 |
 
 ## Gaps
 

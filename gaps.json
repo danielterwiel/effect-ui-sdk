@@ -1,6 +1,6 @@
 {
-  "run": "37b8944dc75a",
-  "inputs": "1 source files, 1 oracle files, 0 ordinary test files, 0 authored mutants, seed 1, pool threads",
+  "run": "4de6787734d4",
+  "inputs": "1 source files, 2 oracle files, 0 ordinary test files, 0 authored mutants, seed 1, pool threads",
   "seed": 1,
   "sources": [
     "src/portal.ts"
@@ -10,6 +10,12 @@
     {
       "file": "laws/container.oracle.test.ts",
       "passed": 26,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "file": "laws/controlled.oracle.test.ts",
+      "passed": 14,
       "failed": 0,
       "skipped": 0
     }
