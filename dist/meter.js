@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-C_GzMB8e.js";
+import { i as createParts } from "./chunks/create-parts-BLTH3-Le.js";
 import { meter } from "@ui-sdk/core/meter";
 // src/meter.ts
 var Meter = /* @__PURE__ */ createParts(meter, {

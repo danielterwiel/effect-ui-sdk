@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-C_GzMB8e.js";
+import { a as after, i as createParts } from "./chunks/create-parts-BLTH3-Le.js";
 import { createRadioGroupController, radioGroup } from "@ui-sdk/core/radio";
 // src/radio.ts
 var RadioGroup = /* @__PURE__ */ createParts(radioGroup, {
@@ -6,5 +6,8 @@ var RadioGroup = /* @__PURE__ */ createParts(radioGroup, {
 	root: "div",
 	input: "input",
 	indicator: "span"
-}, { name: "RadioGroup" });
+}, {
+	name: "RadioGroup",
+	ownParts: { root: after("input", ["value", "disabled"]) }
+});
 export { RadioGroup, createRadioGroupController };

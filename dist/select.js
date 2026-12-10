@@ -1,4 +1,4 @@
-import { i as createParts, r as createConnected } from "./chunks/create-parts-C_GzMB8e.js";
+import { c as pickerParts, i as createParts, r as createConnected } from "./chunks/create-parts-BLTH3-Le.js";
 import { t as formInputs } from "./chunks/form-inputs-CNRdnThu.js";
 import { selectItemIcons as selectItemIcons$1, selectSelectAll as selectSelectAll$1 } from "@ui-sdk/core/renderer";
 import { createSelectController, select } from "@ui-sdk/core/select";
@@ -22,6 +22,8 @@ var Select = /* @__PURE__ */ createParts(select, {
 	status: "div",
 	clear: "button",
 	arrow: "div",
+	"scroll-up-arrow": "div",
+	"scroll-down-arrow": "div",
 	"form-input": "input",
 	"value-input": "input"
 }, {
@@ -30,6 +32,7 @@ var Select = /* @__PURE__ */ createParts(select, {
 		besides: ["item-indicator", "item-icon"]
 	},
 	ownKey: ["viewport"],
+	ownParts: pickerParts,
 	optional: {
 		"item-icon": "span",
 		"value-icon": "span",

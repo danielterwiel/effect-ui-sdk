@@ -1,6 +1,18 @@
-import { i as createParts } from "./chunks/create-parts-C_GzMB8e.js";
+import { i as createParts } from "./chunks/create-parts-BLTH3-Le.js";
 import { createOTPInputController, otpInput } from "@ui-sdk/core/otp-input";
 // src/otp-input.ts
+var controlAttributes = [
+	"id",
+	"autofocus",
+	"aria-label",
+	"aria-labelledby",
+	"aria-describedby",
+	"aria-invalid",
+	"aria-busy",
+	"aria-required",
+	"aria-errormessage",
+	"aria-details"
+];
 var OTPInput = /* @__PURE__ */ createParts(otpInput, {
 	root: "div",
 	control: "input",
@@ -9,6 +21,14 @@ var OTPInput = /* @__PURE__ */ createParts(otpInput, {
 	separator: "div"
 }, {
 	name: "OTPInput",
-	keyBy: { slot: "index" }
+	keyBy: { slot: "index" },
+	startsWithValue: ["control"],
+	ownParts: { root: {
+		at: "inside",
+		parts: () => [{
+			slot: "control",
+			takes: controlAttributes
+		}]
+	} }
 });
 export { OTPInput, createOTPInputController };

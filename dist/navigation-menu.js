@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-C_GzMB8e.js";
+import { i as createParts } from "./chunks/create-parts-BLTH3-Le.js";
 import { createNavigationMenuController, navigationMenu } from "@ui-sdk/core/navigation-menu";
 // src/navigation-menu.ts
 var NavigationMenu = /* @__PURE__ */ createParts(navigationMenu, {

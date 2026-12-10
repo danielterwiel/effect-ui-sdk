@@ -1,10 +1,17 @@
-import { i as createParts, r as createConnected } from "./chunks/create-parts-C_GzMB8e.js";
+import { i as createParts, r as createConnected } from "./chunks/create-parts-BLTH3-Le.js";
 import { renderStaticHtml } from "@ui-sdk/core/renderer";
 import { Mount } from "effect/ui";
 import { BrowserHost, Html } from "effect/ui/html";
 import { Effect, Exit, Schema, Scope, Stream } from "effect";
 import { createTokenInputController, defaultCodec, fromText, toLabel, toText, tokenInput } from "@ui-sdk/core/token-input";
 // src/token-input.ts
+var submitted = {
+	at: "end",
+	parts: (_props, { options }) => options.name ? [{
+		slot: "form-input",
+		tag: "textarea"
+	}] : []
+};
 function elementsOf(markup) {
 	const unescape = (text) => text.replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)));
 	const attrsOf = (source) => Object.fromEntries([...source.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, name, value]) => [name, unescape(value)]));
@@ -37,6 +44,10 @@ var TokenInput = /* @__PURE__ */ createParts(tokenInput, {
 	"form-input": "input"
 }, {
 	given: ["onSubmit"],
+	ownParts: {
+		root: submitted,
+		editor: submitted
+	},
 	serverContent: { editor: (instance) => {
 		const input = instance;
 		return elementsOf(renderStaticHtml(input.get().value, input.api.internal.describe));

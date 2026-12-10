@@ -1,4 +1,4 @@
-import { i as createParts, r as createConnected } from "./chunks/create-parts-C_GzMB8e.js";
+import { i as createParts, r as createConnected } from "./chunks/create-parts-BLTH3-Le.js";
 import { createDialogController, dialog } from "@ui-sdk/core/dialog";
 // src/dialog.ts
 var Dialog = /* @__PURE__ */ createParts(dialog, {

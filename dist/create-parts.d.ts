@@ -2,6 +2,7 @@ import type { Feature, ListData, OptionsOf, Primitive, PrimitiveInstance, PropsO
 import { type PrimitiveGeneric } from "@ui-sdk/core/renderer";
 import type { AsyncResult } from "effect/reactivity";
 import { Component, View } from "effect/ui";
+import { type OwnPartsRule } from "./own-parts.js";
 declare const pascal: (name: string) => string;
 declare const controlAttrs: (props: Record<string, unknown>) => {
     disabled: string | undefined;
@@ -131,6 +132,10 @@ type PartsOptions = {
     };
     readonly yieldTo?: {
         readonly [slot: string]: ReadonlyArray<string>;
+    };
+    readonly startsWithValue?: ReadonlyArray<string>;
+    readonly ownParts?: {
+        readonly [slot: string]: OwnPartsRule;
     };
     readonly serverContent?: {
         readonly [slot: string]: (instance: PrimitiveInstance) => View.Content<never>;

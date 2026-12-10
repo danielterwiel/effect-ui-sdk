@@ -1,6 +1,14 @@
-import { i as createParts } from "./chunks/create-parts-C_GzMB8e.js";
+import { i as createParts } from "./chunks/create-parts-BLTH3-Le.js";
 import { createDatePickerController, datePicker } from "@ui-sdk/core/date-picker";
 // src/date-picker.ts
+var submitted = (_props, { options }) => {
+	const { mode, name, startName, endName } = options;
+	const range = mode === "range";
+	return [...(range ? startName ?? name : name) ? [{ slot: "hidden-input" }] : [], ...range && (endName ?? name) ? [{
+		slot: "hidden-input",
+		props: { end: true }
+	}] : []];
+};
 var DatePicker = /* @__PURE__ */ createParts(datePicker, {
 	root: "div",
 	input: "input",
@@ -28,6 +36,21 @@ var DatePicker = /* @__PURE__ */ createParts(datePicker, {
 		input: (props) => props.end ? "end" : "start",
 		"hidden-input": (props) => props.end ? "end" : "start"
 	},
-	ownKey: ["viewport"]
+	ownKey: ["viewport"],
+	startsWithValue: ["input"],
+	ownParts: {
+		root: {
+			at: "inside",
+			parts: submitted
+		},
+		trigger: {
+			at: "after",
+			parts: submitted
+		},
+		input: {
+			at: "after",
+			parts: submitted
+		}
+	}
 });
 export { DatePicker, createDatePickerController };

@@ -1,4 +1,4 @@
-import { i as createParts, r as createConnected } from "./chunks/create-parts-C_GzMB8e.js";
+import { a as after, i as createParts, r as createConnected, s as inside } from "./chunks/create-parts-BLTH3-Le.js";
 import { createNumberInputController, numberInput } from "@ui-sdk/core/number-input";
 // src/number-input.ts
 var NumberInput = /* @__PURE__ */ createParts(numberInput, {
@@ -10,6 +10,12 @@ var NumberInput = /* @__PURE__ */ createParts(numberInput, {
 	"scrub-area": "div",
 	"scrub-area-cursor": "div",
 	"hidden-input": "input"
+}, {
+	startsWithValue: ["control"],
+	ownParts: {
+		root: inside("hidden-input"),
+		control: after("hidden-input")
+	}
 });
 var ConnectedNumberInput = /* @__PURE__ */ createConnected(numberInput, {
 	"scrub-area": {},

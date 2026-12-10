@@ -1,4 +1,4 @@
-import { i as createParts, r as createConnected } from "./chunks/create-parts-C_GzMB8e.js";
+import { i as createParts, r as createConnected } from "./chunks/create-parts-BLTH3-Le.js";
 import { menuCheckable as menuCheckable$1, menuContextTrigger as menuContextTrigger$1, menuItemIcons as menuItemIcons$1 } from "@ui-sdk/core/renderer";
 import { createMenuController, menu } from "@ui-sdk/core/menu";
 // src/menu.ts
@@ -13,6 +13,7 @@ var Menu = /* @__PURE__ */ createParts(menu, {
 	shortcut: "span"
 }, {
 	ownKey: ["viewport"],
+	keyBy: { "radio-group": "name" },
 	optional: {
 		"context-trigger": "div",
 		"checkbox-item": "div",

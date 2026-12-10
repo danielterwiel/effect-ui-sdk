@@ -2,6 +2,143 @@ import { attrs, directNames, handlers, keep, noteEarlyText, partState, present, 
 import { Component, Mount, Subscription, UiSchema, View } from "effect/ui";
 import { Html } from "effect/ui/html";
 import { Effect, Schema, SchemaTransformation, Stream } from "effect";
+var holds = (node, drawn) => node._tag === "Element" && drawn.mount !== void 0 && !!node.owned?.some((layer) => layer.mount === drawn.mount);
+var around = (h, nodes) => View.build(h.span.attrs({
+	role: "none",
+	style: "display: contents"
+}), nodes);
+var after = (slot, takes = []) => ({
+	at: "after",
+	parts: (props) => [{
+		slot,
+		props: Object.fromEntries(takes.flatMap((name) => props[name] === void 0 ? [] : [[name, props[name]]]))
+	}]
+});
+var inside = (slot) => ({
+	at: "inside",
+	parts: () => [{ slot }]
+});
+var formParts = {
+	at: "end",
+	parts: (_props, component) => [{
+		slot: "form-input",
+		tag: "textarea"
+	}, ...component.options.multiple && component.state ? component.api.internal.serialized().map((value) => ({
+		slot: "value-input",
+		props: {
+			id: value,
+			value
+		},
+		unless: { slot: "form-input" }
+	})) : []]
+};
+var pickerParts = {
+	["*"]: {
+		...formParts,
+		parts: (props, component) => component.options.name ? formParts.parts(props, component) : []
+	},
+	label: formParts,
+	trigger: formParts,
+	input: formParts,
+	value: formParts,
+	content: formParts
+};
+function placedIn(root, drawn) {
+	const placed = /* @__PURE__ */ new Set();
+	let holdsComponents = false;
+	const visit = (node) => {
+		if (placed.size === drawn.length) return;
+		if (node._tag === "Child") {
+			holdsComponents = true;
+			for (const name in node.slots) View.children([node.slots[name]]).forEach(visit);
+		} else if (node._tag === "Element") {
+			for (const each of drawn) if (holds(node, each)) placed.add(each);
+			node.children.forEach(visit);
+		}
+	};
+	visit(root);
+	if (placed.size === 0 && !holdsComponents) return new Set(drawn.filter((each) => each.mount === void 0));
+	return placed;
+}
+var order = [
+	"inside",
+	"after",
+	"end"
+];
+function addOwnParts(view, drawn, h, content) {
+	const root = View.toNode(content);
+	const placed = placedIn(root, drawn);
+	const claimed = /* @__PURE__ */ new Set();
+	const wanted = /* @__PURE__ */ new Map();
+	for (const each of [...placed].sort((a, b) => order.indexOf(a.rule.at) - order.indexOf(b.rule.at))) {
+		const parts = each.claim(view, claimed);
+		if (parts.length > 0) wanted.set(each, parts);
+	}
+	if (wanted.size === 0) return root;
+	const draw = (each, from) => {
+		const taken = /* @__PURE__ */ new Set();
+		return {
+			nodes: wanted.get(each).map((part) => {
+				const given = (part.takes ?? []).filter((name) => from?.attrs[name] !== void 0);
+				given.forEach((name) => taken.add(name));
+				return each.draw(part, h[part.tag ?? "input"].attrs(Object.fromEntries(given.map((name) => [name, from.attrs[name]]))));
+			}),
+			taken
+		};
+	};
+	const atEnd = [];
+	if (root._tag === "Element" && !drawn.some((each) => holds(root, each))) {
+		for (const each of [...wanted.keys()]) if (each.rule.at === "end") {
+			atEnd.push(...draw(each, void 0).nodes);
+			wanted.delete(each);
+		}
+	}
+	const beside = (node) => {
+		if (node._tag === "Child") return [inSlots(node)];
+		if (node._tag !== "Element") return [node];
+		const after = [];
+		let element = inChildren(node);
+		for (const each of wanted.keys()) {
+			if (!holds(node, each)) continue;
+			const { nodes, taken } = draw(each, element);
+			if (taken.size > 0) element = {
+				...element,
+				attrs: Object.fromEntries(Object.entries(element.attrs).filter(([name]) => !taken.has(name)))
+			};
+			if (each.rule.at === "inside") element = {
+				...element,
+				children: [...element.children, ...nodes]
+			};
+			else after.push(...nodes);
+		}
+		return [element, ...after];
+	};
+	const changed = (before) => {
+		const now = before.flatMap(beside);
+		return now.length === before.length && now.every((node, index) => node === before[index]) ? void 0 : now;
+	};
+	const inChildren = (node) => {
+		const children = changed(node.children);
+		return children ? {
+			...node,
+			children
+		} : node;
+	};
+	const inSlots = (node) => {
+		const slots = Object.entries(node.slots ?? {}).map(([name, input]) => [name, changed(View.children([input])) ?? input]);
+		return slots.some(([name, input]) => input !== node.slots[name]) ? {
+			...node,
+			slots: Object.fromEntries(slots)
+		} : node;
+	};
+	const nodes = [...beside(root), ...[...wanted.keys()].filter((each) => each.mount === void 0).flatMap((each) => draw(each, void 0).nodes)];
+	if (nodes.length > 1) return around(h, nodes);
+	const only = nodes[0];
+	return atEnd.length > 0 && only._tag === "Element" ? {
+		...only,
+		children: [...only.children, ...atEnd]
+	} : only;
+}
 // src/portal.ts
 var relayed = "ui-sdk-relay";
 var homeAttr = "data-ui-sdk-home";
@@ -187,6 +324,7 @@ var Core = class {
 	tick = 0;
 	lazies = /* @__PURE__ */ new Map();
 	recording = void 0;
+	firstValues = /* @__PURE__ */ new Map();
 };
 var learn = Symbol("ui-sdk.learn-labels");
 var readAhead = "data-ui-sdk-read-ahead";
@@ -196,9 +334,32 @@ var rendering = void 0;
 var passOf = /* @__PURE__ */ new WeakMap();
 var passFor = (owner) => {
 	let pass = passOf.get(owner);
-	if (!pass) passOf.set(owner, pass = { round: owner.round });
+	if (!pass) passOf.set(owner, pass = {
+		round: owner.round,
+		drawn: []
+	});
+	if (pass.round !== owner.round) pass.drawn = [];
 	pass.round = owner.round;
 	return pass;
+};
+var viewsWithOwnParts = /* @__PURE__ */ new WeakMap();
+var withOwnParts = (h, view) => {
+	const known = viewsWithOwnParts.get(view);
+	if (known && known.h === h) return known.view;
+	const complete = (parts) => {
+		const pass = rendering;
+		try {
+			const content = view(parts);
+			return pass && pass.drawn.length > 0 ? addOwnParts(pass, pass.drawn, h, content) : content;
+		} finally {
+			if (pass) pass.drawn = [];
+		}
+	};
+	viewsWithOwnParts.set(view, {
+		h,
+		view: complete
+	});
+	return complete;
 };
 function tracked(ask, state) {
 	if (!state || typeof state !== "object" || Array.isArray(state)) return state;
@@ -497,9 +658,10 @@ function keepAttrs(el, part, shown) {
 	let onElement = { ...shown.attrs };
 	const sync = () => {
 		const now = attrsNow(current.part, current.shown);
-		const skip = [...directNames(current.part) ?? [], ...el.localName === "textarea" ? ["value"] : []];
+		const skip = [...directNames(current.part) ?? [], ...el.localName === "textarea" || current.shown.value === "first" ? ["value"] : []];
 		for (const name of /* @__PURE__ */ new Set([...Object.keys(onElement), ...Object.keys(now)])) {
 			const value = now[name];
+			if (name === "value" && el.localName === "textarea" && current.shown.value === "default" && !Object.is(value, onElement[name])) el.defaultValue = String(value ?? "");
 			if (skip.includes(name) || Object.is(value, onElement[name])) continue;
 			writeAttr(el, name, value, onElement[name]);
 			if (name === "value") followValue(el, value, onElement[name]);
@@ -642,7 +804,7 @@ var BindPart = Mount.makeStream("BindPart", { args: BindArgs }, (node, args, cha
 		let placed = false;
 		let released = false;
 		let waiting = 0;
-		let target = args.target;
+		const { target } = args;
 		let unplace;
 		const place = () => {
 			waiting = 0;
@@ -665,15 +827,8 @@ var BindPart = Mount.makeStream("BindPart", { args: BindArgs }, (node, args, cha
 			if (placed) unbindFrom(current, el);
 			unplace?.();
 		};
-		return (next, shown, to) => {
+		return (next, shown) => {
 			attrs.rendered(next, shown);
-			if (to !== target) {
-				target = to;
-				if (placed) {
-					unplace?.();
-					unplace = target && placeIn(el, target);
-				}
-			}
 			if (next !== current) {
 				unlisten();
 				if (placed) unbindFrom(current, el);
@@ -682,7 +837,7 @@ var BindPart = Mount.makeStream("BindPart", { args: BindArgs }, (node, args, cha
 				if (placed) bindTo(current, el);
 			}
 		};
-	}).pipe(Effect.tap((rebind) => Effect.forkScoped(Stream.runForEach(changes, ({ part, shown, target }) => Effect.sync(() => rebind(part, shown, target)))))), () => Effect.sync(() => state.release())).pipe(Effect.andThen(Effect.never)));
+	}).pipe(Effect.tap((rebind) => Effect.forkScoped(Stream.runForEach(changes, ({ part, shown }) => Effect.sync(() => rebind(part, shown)))))), () => Effect.sync(() => state.release())).pipe(Effect.andThen(Effect.never)));
 });
 var kindOf = (spec) => typeof spec === "string" ? spec : typeof spec === "object" ? spec.kind : "value";
 var pascal = (name) => name.replace(/(^|-)(\w)/g, (_, _dash, char) => char.toUpperCase());
@@ -937,6 +1092,44 @@ function createParts(primitive, tags, options = {}) {
 					...props
 				} : props;
 			};
+			const drawnNow = (...drawn) => {
+				(rendering ?? passFor(model.core)).drawn.push(...drawn);
+			};
+			const ownPartsIn = /* @__PURE__ */ new Map();
+			let drawsOwnParts = false;
+			const keyOfPart = ({ slot, props }) => renderedKey(slot, keyed(slot, props));
+			const ownKeyOf = (part) => `${model.core.id}:${keyOfPart(part)}`;
+			const ownPartsOf = (mount, rule, props) => ({
+				mount,
+				rule,
+				claim: (view, claimed) => rule.parts(props, {
+					options: p.props,
+					get state() {
+						return parts.state;
+					},
+					get api() {
+						return instance.api;
+					}
+				}).filter((part) => {
+					const key = keyOfPart(part);
+					const inOtherView = (ownPartsIn.get(key) ?? view) !== view;
+					if (mount === void 0 && rendered.size > 0 || inOtherView || claimed.has(ownKeyOf(part)) || rendered.has(key) || part.unless && rendered.has(keyOfPart(part.unless))) return false;
+					claimed.add(ownKeyOf(part));
+					ownPartsIn.set(key, view);
+					return true;
+				}),
+				draw: (part, element) => {
+					const place = parts[camel(part.slot)];
+					drawsOwnParts = true;
+					try {
+						return View.toNode(View.withFields(place(element, part.props), { elementKey: ownKeyOf(part) }));
+					} finally {
+						drawsOwnParts = false;
+					}
+				}
+			});
+			const wholeRule = options.ownParts?.["*"];
+			if (wholeRule) drawnNow(ownPartsOf(void 0, wholeRule, {}));
 			const keyed = (slot, props) => {
 				const by = options.keyBy?.[slot];
 				if (!by || props?.id != null) return props;
@@ -972,6 +1165,7 @@ function createParts(primitive, tags, options = {}) {
 					}
 					for (const [renderKey, props] of used.rendered) rendered.set(renderKey, props);
 					for (const slot of used.placed) place(slot, 1);
+					drawnNow(...used.drawn);
 					before.round = core.round;
 					const outer = core.recording;
 					const inner = [];
@@ -1009,6 +1203,7 @@ function createParts(primitive, tags, options = {}) {
 					parts: /* @__PURE__ */ new Map(),
 					rendered: [],
 					placed: [],
+					drawn: [],
 					version: void 0,
 					inner: []
 				};
@@ -1180,8 +1375,10 @@ function createParts(primitive, tags, options = {}) {
 			};
 			for (const slot in tags) parts[camel(slot)] = p.part((builder, given) => {
 				const props = keyed(slot, given);
-				rendered.set(renderedKey(slot, props), props);
-				model.core.recording?.rendered.push([renderedKey(slot, props), props]);
+				if (!drawsOwnParts) {
+					rendered.set(renderedKey(slot, props), props);
+					model.core.recording?.rendered.push([renderedKey(slot, props), props]);
+				}
 				const part = partOf(slot, props, placeOf(slot, props));
 				const watch = watchPart(model.core, part);
 				watch.rendered = true;
@@ -1191,8 +1388,22 @@ function createParts(primitive, tags, options = {}) {
 				const yielded = options.yieldTo?.[slot];
 				const content = options.serverContent?.[slot];
 				const text = options.textValue?.includes(slot);
-				const shown = { settlesText: options.settlesText?.includes(slot) ?? false };
+				const shown = {
+					settlesText: options.settlesText?.includes(slot) ?? false,
+					value: options.startsWithValue?.includes(slot) ? "first" : slot === "form-input" ? "default" : void 0
+				};
 				const target = targetOf(slot, own, p.props);
+				const mount = BindPart({
+					part,
+					shown,
+					target
+				});
+				const rule = options.ownParts?.[slot];
+				if (rule) {
+					const drawn = ownPartsOf(mount, rule, props ?? {});
+					drawnNow(drawn);
+					model.core.recording?.drawn.push(drawn);
+				}
 				const bound = builder.forward((node) => {
 					const author = node.elementAttrs;
 					takeOwnId(part, author.id);
@@ -1205,6 +1416,12 @@ function createParts(primitive, tags, options = {}) {
 					const value = text ? p.props.value : void 0;
 					const start = text && value === void 0 && author.value == null ? p.props.defaultValue : void 0;
 					if (start !== void 0) attrs$1.value = start;
+					if (shown.value === "first" && attrs$1.value !== void 0) {
+						const key = renderedKey(slot, props);
+						const { firstValues } = model.core;
+						firstValues.set(key, firstValues.get(key) ?? attrs$1.value);
+						attrs$1.value = firstValues.get(key);
+					}
 					shown.author = author;
 					shown.native = start === void 0 ? given : {
 						...given,
@@ -1224,26 +1441,26 @@ function createParts(primitive, tags, options = {}) {
 					if (typeof document === "undefined") return node.attrs(attrs$1).children(content(instance));
 					keepServed(attrs$1.id);
 					return node.attrs(attrs$1);
-				}).forward((node) => ownKey.has(slot) ? node.key(slot) : node).onMount(BindPart({
-					part,
-					shown,
-					target
-				}));
+				}).forward((node) => ownKey.has(slot) ? node.key(slot) : node).onMount(mount);
 				return target ? bound.forward((node) => builder.attrs({
 					[homeAttr]: slot,
 					hidden: ""
-				}).key(`${homeAttr}:${model.core.id}:${slot}`).on(relayed, () => void 0).onMount(PlacePart({ target })).children(node)) : bound;
+				}).key(`${homeAttr}:${model.core.id}:${slot}:${keyOf(target)}`).on(relayed, () => void 0).onMount(PlacePart({ target })).children(node)) : bound;
 			});
 			return parts;
 		}
 	});
-	const called = options.itemLabels ? new Proxy(component, { apply: (target, self, args) => Reflect.apply(target, self, [args[0], {
-		...args[1],
-		view: (parts) => {
-			parts[learn]?.(args[1].view);
-			return args[1].view(parts);
-		}
-	}]) }) : component;
+	const called = new Proxy(component, { apply: (target, self, args) => {
+		const [h, given] = args;
+		const view = withOwnParts(h, given.view);
+		return Reflect.apply(target, self, [h, {
+			...given,
+			view: options.itemLabels ? (parts) => {
+				parts[learn]?.(given.view);
+				return view(parts);
+			} : view
+		}]);
+	} });
 	return Object.assign(called, { with: withFeatures });
 }
 var Connection = class {
@@ -1369,4 +1586,4 @@ function createConnected(primitive, tags, features = {}) {
 function contents(h) {
 	return h.div.attrs({ role: "none" }).style({ display: "contents" });
 }
-export { createParts as i, controlAttrs as n, createConnected as r, contents as t };
+export { after as a, pickerParts as c, createParts as i, controlAttrs as n, formParts as o, createConnected as r, inside as s, contents as t };

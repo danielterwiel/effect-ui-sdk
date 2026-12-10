@@ -6,9 +6,9 @@ Result: **PASS**
 
 | Measure | Count |
 | --- | --- |
-| Scenarios hand-written | 34 |
+| Scenarios hand-written | 91 |
 | Scenarios generated (sequences run, shrinking included) | 140 |
-| Steps compared | 782 |
+| Steps compared | 1222 |
 | Mismatches | 0 |
 
 ## What is compared
@@ -24,6 +24,7 @@ Tags, every attribute (`role`, `aria-*`, `data-*` and the rest), text, the value
 | What | Reason | Set by |
 | --- | --- | --- |
 | elements matching `head, script, style, link, template, noscript` | not rendered content | the kit |
+| elements matching `[data-ui-sdk-home]:empty` | the hidden element that keeps the place of a popup that renders into a container (README, Known differences) | this repository |
 
 ## Hand-written scenarios
 
@@ -63,6 +64,63 @@ Tags, every attribute (`role`, `aria-*`, `data-*` and the rest), text, the value
 | select by keyboard | `select` | real | 8 | 8 | equal |
 | switch by pointer and keyboard | `switch` | real | 3 | 3 | equal |
 | tooltip by focus, closed with Escape | `tooltip` | real | 3 | 3 | equal |
+| dialog: another container while it is open | `container:dialog` | real | 13 | 13 | equal |
+| dialog: no container any more while it is open | `container:dialog` | real | 8 | 8 | equal |
+| dialog: its container leaves the page while it is open | `container:dialog` | real | 8 | 8 | equal |
+| dialog: its container leaves the page and another takes its place at once | `container:dialog` | real | 6 | 6 | equal |
+| alertDialog: another container while it is open | `container:alertDialog` | real | 13 | 13 | equal |
+| alertDialog: no container any more while it is open | `container:alertDialog` | real | 8 | 8 | equal |
+| alertDialog: its container leaves the page while it is open | `container:alertDialog` | real | 8 | 8 | equal |
+| alertDialog: its container leaves the page and another takes its place at once | `container:alertDialog` | real | 6 | 6 | equal |
+| popover: another container while it is open | `container:popover` | real | 13 | 13 | equal |
+| popover: no container any more while it is open | `container:popover` | real | 8 | 8 | equal |
+| popover: its container leaves the page while it is open | `container:popover` | real | 8 | 8 | equal |
+| popover: its container leaves the page and another takes its place at once | `container:popover` | real | 6 | 6 | equal |
+| menu: another container while it is open | `container:menu` | real | 13 | 13 | equal |
+| menu: no container any more while it is open | `container:menu` | real | 8 | 8 | equal |
+| menu: its container leaves the page while it is open | `container:menu` | real | 8 | 8 | equal |
+| menu: its container leaves the page and another takes its place at once | `container:menu` | real | 6 | 6 | equal |
+| select: another container while it is open | `container:select` | real | 13 | 13 | equal |
+| select: no container any more while it is open | `container:select` | real | 8 | 8 | equal |
+| select: its container leaves the page while it is open | `container:select` | real | 8 | 8 | equal |
+| select: its container leaves the page and another takes its place at once | `container:select` | real | 6 | 6 | equal |
+| combobox: another container while it is open | `container:combobox` | real | 13 | 13 | equal |
+| combobox: no container any more while it is open | `container:combobox` | real | 8 | 8 | equal |
+| combobox: its container leaves the page while it is open | `container:combobox` | real | 8 | 8 | equal |
+| combobox: its container leaves the page and another takes its place at once | `container:combobox` | real | 6 | 6 | equal |
+| tooltip: another container while it is open | `container:tooltip` | real | 11 | 11 | equal |
+| tooltip: no container any more while it is open | `container:tooltip` | real | 7 | 7 | equal |
+| tooltip: its container leaves the page while it is open | `container:tooltip` | real | 7 | 7 | equal |
+| tooltip: its container leaves the page and another takes its place at once | `container:tooltip` | real | 5 | 5 | equal |
+| drawer: another container while it is open | `container:drawer` | real | 13 | 13 | equal |
+| drawer: no container any more while it is open | `container:drawer` | real | 8 | 8 | equal |
+| drawer: its container leaves the page while it is open | `container:drawer` | real | 8 | 8 | equal |
+| drawer: its container leaves the page and another takes its place at once | `container:drawer` | real | 6 | 6 | equal |
+| form with checkbox: what it submits with the main part only | `form:checkbox` | real | 5 | 5 | equal |
+| form with checkboxGroup: what it submits with the main part only | `form:checkboxGroup` | real | 6 | 6 | equal |
+| form with switch: what it submits with the main part only | `form:switch` | real | 5 | 5 | equal |
+| form with radioGroup: what it submits with the main part only | `form:radioGroup` | real | 5 | 5 | equal |
+| form with segmentedControl: what it submits with the main part only | `form:segmentedControl` | real | 5 | 5 | equal |
+| form with rating: what it submits with the main part only | `form:rating` | real | 6 | 6 | equal |
+| form with numberInput: what it submits with the main part only | `form:numberInput` | real | 7 | 7 | equal |
+| form with dateInput: what it submits with the main part only | `form:dateInput` | real | 6 | 6 | equal |
+| form with timeInput: what it submits with the main part only | `form:timeInput` | real | 6 | 6 | equal |
+| form with otpInput: what it submits with the main part only | `form:otpInput` | real | 6 | 6 | equal |
+| form with slider: what it submits with the main part only | `form:slider` | real | 6 | 6 | equal |
+| form with sliderRange: what it submits with the main part only | `form:sliderRange` | real | 8 | 8 | equal |
+| form with select: what it submits with the main part only | `form:select` | real | 6 | 6 | equal |
+| form with selectMultiple: what it submits with the main part only | `form:selectMultiple` | real | 7 | 7 | equal |
+| form with combobox: what it submits with the main part only | `form:combobox` | real | 6 | 6 | equal |
+| form with comboboxMultiple: what it submits with the main part only | `form:comboboxMultiple` | real | 7 | 7 | equal |
+| form with listbox: what it submits with the main part only | `form:listbox` | real | 5 | 5 | equal |
+| form with listboxMultiple: what it submits with the main part only | `form:listboxMultiple` | real | 5 | 5 | equal |
+| form with colorPicker: what it submits with the main part only | `form:colorPicker` | real | 9 | 9 | equal |
+| form with datePicker: what it submits with the main part only | `form:datePicker` | real | 9 | 9 | equal |
+| form with datePickerRange: what it submits with the main part only | `form:datePickerRange` | real | 9 | 9 | equal |
+| form with tokenInput: what it submits with the main part only | `form:tokenInput` | real | 6 | 6 | equal |
+| form with fileInput: what it submits with the main part only | `form:fileInput` | real | 5 | 5 | equal |
+| select scroll arrows hide where the list ends | `selectScrollArrows` | real | 10 | 10 | equal |
+| select scroll arrows scroll the list while the pointer is on them | `selectScrollArrows` | real | 10 | 10 | equal |
 
 ## Generated scenarios
 

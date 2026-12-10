@@ -18,6 +18,8 @@ declare const Select: import("./create-parts.js").PartsComponentWith<import("@ui
     readonly status: "div";
     readonly clear: "button";
     readonly arrow: "div";
+    readonly "scroll-up-arrow": "div";
+    readonly "scroll-down-arrow": "div";
     readonly "form-input": "input";
     readonly "value-input": "input";
 }, {

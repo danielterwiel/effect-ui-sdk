@@ -78,7 +78,7 @@ afterEach(() => {
 
 describe("a named control submits its value when the view places its main part only", () => {
   it.each(submitting)("%s", async (name) => {
-    const mounted = await formSubjects[`form:${name}`]!({ root } as never)
+    const mounted = await formSubjects[`form:${name}`]!({ root, params: null, callback: () => () => {} })
     expect(entries(root.querySelector("form")!)).toEqual(expected[name])
     if (mounted?.unmount) {
       await mounted.unmount()

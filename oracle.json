@@ -10,7 +10,13 @@
       "ui-sdk-_[0-9a-zA-Z_]+_-"
     ]
   },
-  "ignore": [],
+  "ignore": [
+    {
+      "kind": "element",
+      "selector": "[data-ui-sdk-home]:empty",
+      "reason": "the hidden element that keeps the place of a popup that renders into a container (README, Known differences)"
+    }
+  ],
   "builtInIgnore": [
     {
       "kind": "element",
@@ -290,6 +296,462 @@
       "steps": 3,
       "stepsCompared": 3,
       "mismatch": null
+    },
+    {
+      "name": "dialog: another container while it is open",
+      "subject": "container:dialog",
+      "clock": "real",
+      "steps": 13,
+      "stepsCompared": 13,
+      "mismatch": null
+    },
+    {
+      "name": "dialog: no container any more while it is open",
+      "subject": "container:dialog",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "dialog: its container leaves the page while it is open",
+      "subject": "container:dialog",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "dialog: its container leaves the page and another takes its place at once",
+      "subject": "container:dialog",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "alertDialog: another container while it is open",
+      "subject": "container:alertDialog",
+      "clock": "real",
+      "steps": 13,
+      "stepsCompared": 13,
+      "mismatch": null
+    },
+    {
+      "name": "alertDialog: no container any more while it is open",
+      "subject": "container:alertDialog",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "alertDialog: its container leaves the page while it is open",
+      "subject": "container:alertDialog",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "alertDialog: its container leaves the page and another takes its place at once",
+      "subject": "container:alertDialog",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "popover: another container while it is open",
+      "subject": "container:popover",
+      "clock": "real",
+      "steps": 13,
+      "stepsCompared": 13,
+      "mismatch": null
+    },
+    {
+      "name": "popover: no container any more while it is open",
+      "subject": "container:popover",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "popover: its container leaves the page while it is open",
+      "subject": "container:popover",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "popover: its container leaves the page and another takes its place at once",
+      "subject": "container:popover",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "menu: another container while it is open",
+      "subject": "container:menu",
+      "clock": "real",
+      "steps": 13,
+      "stepsCompared": 13,
+      "mismatch": null
+    },
+    {
+      "name": "menu: no container any more while it is open",
+      "subject": "container:menu",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "menu: its container leaves the page while it is open",
+      "subject": "container:menu",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "menu: its container leaves the page and another takes its place at once",
+      "subject": "container:menu",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "select: another container while it is open",
+      "subject": "container:select",
+      "clock": "real",
+      "steps": 13,
+      "stepsCompared": 13,
+      "mismatch": null
+    },
+    {
+      "name": "select: no container any more while it is open",
+      "subject": "container:select",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "select: its container leaves the page while it is open",
+      "subject": "container:select",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "select: its container leaves the page and another takes its place at once",
+      "subject": "container:select",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "combobox: another container while it is open",
+      "subject": "container:combobox",
+      "clock": "real",
+      "steps": 13,
+      "stepsCompared": 13,
+      "mismatch": null
+    },
+    {
+      "name": "combobox: no container any more while it is open",
+      "subject": "container:combobox",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "combobox: its container leaves the page while it is open",
+      "subject": "container:combobox",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "combobox: its container leaves the page and another takes its place at once",
+      "subject": "container:combobox",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "tooltip: another container while it is open",
+      "subject": "container:tooltip",
+      "clock": "real",
+      "steps": 11,
+      "stepsCompared": 11,
+      "mismatch": null
+    },
+    {
+      "name": "tooltip: no container any more while it is open",
+      "subject": "container:tooltip",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "tooltip: its container leaves the page while it is open",
+      "subject": "container:tooltip",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "tooltip: its container leaves the page and another takes its place at once",
+      "subject": "container:tooltip",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "drawer: another container while it is open",
+      "subject": "container:drawer",
+      "clock": "real",
+      "steps": 13,
+      "stepsCompared": 13,
+      "mismatch": null
+    },
+    {
+      "name": "drawer: no container any more while it is open",
+      "subject": "container:drawer",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "drawer: its container leaves the page while it is open",
+      "subject": "container:drawer",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "drawer: its container leaves the page and another takes its place at once",
+      "subject": "container:drawer",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "form with checkbox: what it submits with the main part only",
+      "subject": "form:checkbox",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "form with checkboxGroup: what it submits with the main part only",
+      "subject": "form:checkboxGroup",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "form with switch: what it submits with the main part only",
+      "subject": "form:switch",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "form with radioGroup: what it submits with the main part only",
+      "subject": "form:radioGroup",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "form with segmentedControl: what it submits with the main part only",
+      "subject": "form:segmentedControl",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "form with rating: what it submits with the main part only",
+      "subject": "form:rating",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "form with numberInput: what it submits with the main part only",
+      "subject": "form:numberInput",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "form with dateInput: what it submits with the main part only",
+      "subject": "form:dateInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "form with timeInput: what it submits with the main part only",
+      "subject": "form:timeInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "form with otpInput: what it submits with the main part only",
+      "subject": "form:otpInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "form with slider: what it submits with the main part only",
+      "subject": "form:slider",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "form with sliderRange: what it submits with the main part only",
+      "subject": "form:sliderRange",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "form with select: what it submits with the main part only",
+      "subject": "form:select",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "form with selectMultiple: what it submits with the main part only",
+      "subject": "form:selectMultiple",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "form with combobox: what it submits with the main part only",
+      "subject": "form:combobox",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "form with comboboxMultiple: what it submits with the main part only",
+      "subject": "form:comboboxMultiple",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "form with listbox: what it submits with the main part only",
+      "subject": "form:listbox",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "form with listboxMultiple: what it submits with the main part only",
+      "subject": "form:listboxMultiple",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "form with colorPicker: what it submits with the main part only",
+      "subject": "form:colorPicker",
+      "clock": "real",
+      "steps": 9,
+      "stepsCompared": 9,
+      "mismatch": null
+    },
+    {
+      "name": "form with datePicker: what it submits with the main part only",
+      "subject": "form:datePicker",
+      "clock": "real",
+      "steps": 9,
+      "stepsCompared": 9,
+      "mismatch": null
+    },
+    {
+      "name": "form with datePickerRange: what it submits with the main part only",
+      "subject": "form:datePickerRange",
+      "clock": "real",
+      "steps": 9,
+      "stepsCompared": 9,
+      "mismatch": null
+    },
+    {
+      "name": "form with tokenInput: what it submits with the main part only",
+      "subject": "form:tokenInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "form with fileInput: what it submits with the main part only",
+      "subject": "form:fileInput",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "select scroll arrows hide where the list ends",
+      "subject": "selectScrollArrows",
+      "clock": "real",
+      "steps": 10,
+      "stepsCompared": 10,
+      "mismatch": null
+    },
+    {
+      "name": "select scroll arrows scroll the list while the pointer is on them",
+      "subject": "selectScrollArrows",
+      "clock": "real",
+      "steps": 10,
+      "stepsCompared": 10,
+      "mismatch": null
     }
   ],
   "generated": [
@@ -492,9 +954,9 @@
   ],
   "problems": [],
   "totals": {
-    "handWritten": 34,
+    "handWritten": 91,
     "generatedSequences": 140,
-    "stepsCompared": 782,
+    "stepsCompared": 1222,
     "mismatches": 0
   }
 }

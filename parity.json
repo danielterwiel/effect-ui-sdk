@@ -16,7 +16,7 @@
     "knownFailingOutsideOriginals": 0,
     "skippedUpstream": 0,
     "fewerExpectsWithReason": 0,
-    "extraPortTests": 305,
+    "extraPortTests": 308,
     "pairedUpstreamLines": 10710,
     "pairedUnchangedLines": 9159,
     "problems": 0
@@ -8472,11 +8472,15 @@
     },
     {
       "file": "test/readme.example.test.ts",
-      "tests": 2
+      "tests": 4
     },
     {
       "file": "test/toolbar-tab-stop-ssr.test.ts",
       "tests": 2
+    },
+    {
+      "file": "test/two-copies.test.ts",
+      "tests": 1
     },
     {
       "file": "test/typed-before-hydration-opens.test.ts",

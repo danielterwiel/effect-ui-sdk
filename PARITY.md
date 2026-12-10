@@ -20,7 +20,7 @@ Result: **PASS**
 | Entries in known-failing.json that match no original test | 0 |
 | Of the ported and adapted: skipped or todo in the original too | 0 |
 | Fewer expect calls than the original, reason recorded | 0 |
-| Tests only in the port | 305 |
+| Tests only in the port | 308 |
 | Original lines unchanged, files with a counterpart | 85.5% (9,159 of 10,710) |
 | Problems | 0 |
 
@@ -292,6 +292,7 @@ Tests of an API this adapter does not expose.
 | `test/menu-radio-group-name.test.ts` | 1 |
 | `test/nested-parts.test.ts` | 2 |
 | `test/react-exports.test.ts` | 2 |
-| `test/readme.example.test.ts` | 2 |
+| `test/readme.example.test.ts` | 4 |
 | `test/toolbar-tab-stop-ssr.test.ts` | 2 |
+| `test/two-copies.test.ts` | 1 |
 | `test/typed-before-hydration-opens.test.ts` | 2 |

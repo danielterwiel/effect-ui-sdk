@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-C_GzMB8e.js";
+import { i as createParts, o as formParts } from "./chunks/create-parts-BLTH3-Le.js";
 import { t as formInputs } from "./chunks/form-inputs-CNRdnThu.js";
 import { createListboxController, listbox } from "@ui-sdk/core/listbox";
 // src/listbox.ts
@@ -12,5 +12,5 @@ var Listbox = /* @__PURE__ */ createParts(listbox, {
 	separator: "div",
 	"form-input": "input",
 	"value-input": "input"
-});
+}, { ownParts: { root: formParts } });
 export { Listbox, createListboxController, formInputs };

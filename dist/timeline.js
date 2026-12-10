@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-C_GzMB8e.js";
+import { i as createParts } from "./chunks/create-parts-BLTH3-Le.js";
 import { createTimelineController, timeline } from "@ui-sdk/core/timeline";
 // src/timeline.ts
 var Timeline = /* @__PURE__ */ createParts(timeline, {

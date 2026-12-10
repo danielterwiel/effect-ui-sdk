@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-C_GzMB8e.js";
+import { a as after, i as createParts } from "./chunks/create-parts-BLTH3-Le.js";
 import { createSegmentedControlController, segmentedControl } from "@ui-sdk/core/segmented-control";
 // src/segmented-control.ts
 var SegmentedControl = /* @__PURE__ */ createParts(segmentedControl, {
@@ -6,5 +6,5 @@ var SegmentedControl = /* @__PURE__ */ createParts(segmentedControl, {
 	item: "div",
 	input: "input",
 	indicator: "span"
-});
+}, { ownParts: { item: after("input", ["value", "disabled"]) } });
 export { SegmentedControl, createSegmentedControlController };

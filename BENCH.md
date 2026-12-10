@@ -4,13 +4,11 @@ Written by `bun run bench`. Chromium 156.0.8078.4, headless, 15 runs for each si
 
 ## Where the port is slower or larger
 
-- SLOWER: first mount: port median 43.7 ms against 39.0 ms for the original (1.12x).
-- MORE LONG TASKS: first mount: port 3 against 1 for the original, over 15 runs.
-- SLOWER: collapsible: mount, then open and close 50 times: port median 24.2 ms against 22.2 ms for the original (1.09x).
-- SLOWER: tabs: mount, then switch 50 times: port median 34.6 ms against 29.8 ms for the original (1.16x).
-- SLOWER: select: mount, then open and close 25 times: port median 47.3 ms against 43.0 ms for the original (1.10x).
-- MORE LONG TASKS: select: mount, then open and close 25 times: port 1 against 0 for the original, over 15 runs.
-- LARGER: the minimal consumer bundle of the port is 194.1 kB gzip against 188.4 kB for the original (1.03x).
+- SLOWER: first mount: port median 39.3 ms against 33.6 ms for the original (1.17x).
+- SLOWER: collapsible: mount, then open and close 50 times: port median 21.3 ms against 19.0 ms for the original (1.12x).
+- SLOWER: tabs: mount, then switch 50 times: port median 31.5 ms against 26.9 ms for the original (1.17x).
+- SLOWER: select: mount, then open and close 25 times: port median 43.4 ms against 38.1 ms for the original (1.14x).
+- LARGER: the minimal consumer bundle of the port is 259.1 kB gzip against 254.9 kB for the original (1.02x).
 
 ## Bundle size of a minimal consumer
 
@@ -18,15 +16,15 @@ Each side is one entry file that imports the package and mounts it once, bundled
 
 | Side | Files | Bytes | Gzip bytes |
 | --- | --- | --- | --- |
-| original | 2 | 581464 (581.5 kB) | 188414 (188.4 kB) |
-| port | 2 | 578613 (578.6 kB) | 194058 (194.1 kB) |
+| original | 2 | 782974 (783.0 kB) | 254898 (254.9 kB) |
+| port | 2 | 777003 (777.0 kB) | 259149 (259.1 kB) |
 
 ## Cases
 
 | Case | Original median | Original spread | Port median | Port spread | Port against original | Long tasks, original | Long tasks, port |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| first mount (one page for each of 20 component families) | 39.0 | 36.4 to 56.5, middle half 38.2 to 44.4 | 43.7 | 42.2 to 71.7, middle half 43.4 to 45.1 | 1.12x | 1 in 1 of 15 runs, longest 56.0 ms | 3 in 3 of 15 runs, longest 71.0 ms |
-| collapsible: mount, then open and close 50 times | 22.2 | 21.1 to 31.6, middle half 21.8 to 22.6 | 24.2 | 22.7 to 35.7, middle half 24.0 to 24.6 | 1.09x | 0 | 0 |
-| tabs: mount, then switch 50 times | 29.8 | 29.1 to 30.9, middle half 29.6 to 30.1 | 34.6 | 33.5 to 35.6, middle half 34.4 to 34.8 | 1.16x | 0 | 0 |
-| toggle group: mount, then press 50 times | 20.3 | 18.6 to 30.3, middle half 20.0 to 20.5 | 17.2 | 17.0 to 21.2, middle half 17.2 to 17.5 | 0.85x | 0 | 0 |
-| select: mount, then open and close 25 times | 43.0 | 41.2 to 50.4, middle half 42.3 to 43.6 | 47.3 | 45.5 to 51.3, middle half 46.9 to 48.7 | 1.10x | 0 | 1 in 1 of 15 runs, longest 51.0 ms |
+| first mount (one page for each of 20 component families) | 33.6 | 33.3 to 34.7, middle half 33.5 to 33.7 | 39.3 | 38.7 to 39.7, middle half 39.2 to 39.4 | 1.17x | 0 | 0 |
+| collapsible: mount, then open and close 50 times | 19.0 | 18.7 to 19.8, middle half 18.9 to 19.3 | 21.3 | 21.1 to 21.7, middle half 21.2 to 21.4 | 1.12x | 0 | 0 |
+| tabs: mount, then switch 50 times | 26.9 | 26.3 to 28.2, middle half 26.5 to 27.0 | 31.5 | 30.8 to 32.7, middle half 31.3 to 31.7 | 1.17x | 0 | 0 |
+| toggle group: mount, then press 50 times | 17.3 | 17.0 to 18.3, middle half 17.2 to 17.4 | 14.9 | 14.6 to 15.6, middle half 14.9 to 15.1 | 0.86x | 0 | 0 |
+| select: mount, then open and close 25 times | 38.1 | 37.5 to 38.7, middle half 37.9 to 38.3 | 43.4 | 42.8 to 44.5, middle half 43.2 to 43.5 | 1.14x | 0 | 0 |
