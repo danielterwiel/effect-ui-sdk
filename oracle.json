@@ -738,6 +738,870 @@
       "mismatch": null
     },
     {
+      "name": "field around checkbox: the name on the field",
+      "subject": "field:checkbox",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around checkbox: the name on the component",
+      "subject": "field:checkbox",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around checkbox: the name on both",
+      "subject": "field:checkbox",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around checkbox: a disabled field",
+      "subject": "field:checkbox",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around checkboxGroup: the name on the field",
+      "subject": "field:checkboxGroup",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around checkboxGroup: the name on the component",
+      "subject": "field:checkboxGroup",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around checkboxGroup: the name on both",
+      "subject": "field:checkboxGroup",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around checkboxGroup: a disabled field",
+      "subject": "field:checkboxGroup",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around switch: the name on the field",
+      "subject": "field:switch",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around switch: the name on the component",
+      "subject": "field:switch",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around switch: the name on both",
+      "subject": "field:switch",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around switch: a disabled field",
+      "subject": "field:switch",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around radioGroup: the name on the field",
+      "subject": "field:radioGroup",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around radioGroup: the name on the component",
+      "subject": "field:radioGroup",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around radioGroup: the name on both",
+      "subject": "field:radioGroup",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around radioGroup: a disabled field",
+      "subject": "field:radioGroup",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around segmentedControl: the name on the field",
+      "subject": "field:segmentedControl",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around segmentedControl: the name on the component",
+      "subject": "field:segmentedControl",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around segmentedControl: the name on both",
+      "subject": "field:segmentedControl",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around segmentedControl: a disabled field",
+      "subject": "field:segmentedControl",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around rating: the name on the field",
+      "subject": "field:rating",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around rating: the name on the component",
+      "subject": "field:rating",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around rating: the name on both",
+      "subject": "field:rating",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around rating: a disabled field",
+      "subject": "field:rating",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around numberInput: the name on the field",
+      "subject": "field:numberInput",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "field around numberInput: the name on the component",
+      "subject": "field:numberInput",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "field around numberInput: the name on both",
+      "subject": "field:numberInput",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "field around numberInput: a disabled field",
+      "subject": "field:numberInput",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around dateInput: the name on the field",
+      "subject": "field:dateInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around dateInput: the name on the component",
+      "subject": "field:dateInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around dateInput: the name on both",
+      "subject": "field:dateInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around dateInput: a disabled field",
+      "subject": "field:dateInput",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around timeInput: the name on the field",
+      "subject": "field:timeInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around timeInput: the name on the component",
+      "subject": "field:timeInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around timeInput: the name on both",
+      "subject": "field:timeInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around timeInput: a disabled field",
+      "subject": "field:timeInput",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around otpInput: the name on the field",
+      "subject": "field:otpInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around otpInput: the name on the component",
+      "subject": "field:otpInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around otpInput: the name on both",
+      "subject": "field:otpInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around otpInput: a disabled field",
+      "subject": "field:otpInput",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around slider: the name on the field",
+      "subject": "field:slider",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around slider: the name on the component",
+      "subject": "field:slider",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around slider: the name on both",
+      "subject": "field:slider",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around slider: a disabled field",
+      "subject": "field:slider",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around sliderRange: the name on the field",
+      "subject": "field:sliderRange",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "field around sliderRange: the name on the component",
+      "subject": "field:sliderRange",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "field around sliderRange: the name on both",
+      "subject": "field:sliderRange",
+      "clock": "real",
+      "steps": 8,
+      "stepsCompared": 8,
+      "mismatch": null
+    },
+    {
+      "name": "field around sliderRange: a disabled field",
+      "subject": "field:sliderRange",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around select: the name on the field",
+      "subject": "field:select",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around select: the name on the component",
+      "subject": "field:select",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around select: the name on both",
+      "subject": "field:select",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around select: a disabled field",
+      "subject": "field:select",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around selectMultiple: the name on the field",
+      "subject": "field:selectMultiple",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "field around selectMultiple: the name on the component",
+      "subject": "field:selectMultiple",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "field around selectMultiple: the name on both",
+      "subject": "field:selectMultiple",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "field around selectMultiple: a disabled field",
+      "subject": "field:selectMultiple",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around combobox: the name on the field",
+      "subject": "field:combobox",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around combobox: the name on the component",
+      "subject": "field:combobox",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around combobox: the name on both",
+      "subject": "field:combobox",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around combobox: a disabled field",
+      "subject": "field:combobox",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around comboboxMultiple: the name on the field",
+      "subject": "field:comboboxMultiple",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "field around comboboxMultiple: the name on the component",
+      "subject": "field:comboboxMultiple",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "field around comboboxMultiple: the name on both",
+      "subject": "field:comboboxMultiple",
+      "clock": "real",
+      "steps": 7,
+      "stepsCompared": 7,
+      "mismatch": null
+    },
+    {
+      "name": "field around comboboxMultiple: a disabled field",
+      "subject": "field:comboboxMultiple",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around listbox: the name on the field",
+      "subject": "field:listbox",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around listbox: the name on the component",
+      "subject": "field:listbox",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around listbox: the name on both",
+      "subject": "field:listbox",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around listbox: a disabled field",
+      "subject": "field:listbox",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around listboxMultiple: the name on the field",
+      "subject": "field:listboxMultiple",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around listboxMultiple: the name on the component",
+      "subject": "field:listboxMultiple",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around listboxMultiple: the name on both",
+      "subject": "field:listboxMultiple",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around listboxMultiple: a disabled field",
+      "subject": "field:listboxMultiple",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around colorPicker: the name on the field",
+      "subject": "field:colorPicker",
+      "clock": "real",
+      "steps": 9,
+      "stepsCompared": 9,
+      "mismatch": null
+    },
+    {
+      "name": "field around colorPicker: the name on the component",
+      "subject": "field:colorPicker",
+      "clock": "real",
+      "steps": 9,
+      "stepsCompared": 9,
+      "mismatch": null
+    },
+    {
+      "name": "field around colorPicker: the name on both",
+      "subject": "field:colorPicker",
+      "clock": "real",
+      "steps": 9,
+      "stepsCompared": 9,
+      "mismatch": null
+    },
+    {
+      "name": "field around colorPicker: a disabled field",
+      "subject": "field:colorPicker",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around datePicker: the name on the field",
+      "subject": "field:datePicker",
+      "clock": "real",
+      "steps": 9,
+      "stepsCompared": 9,
+      "mismatch": null
+    },
+    {
+      "name": "field around datePicker: the name on the component",
+      "subject": "field:datePicker",
+      "clock": "real",
+      "steps": 9,
+      "stepsCompared": 9,
+      "mismatch": null
+    },
+    {
+      "name": "field around datePicker: the name on both",
+      "subject": "field:datePicker",
+      "clock": "real",
+      "steps": 9,
+      "stepsCompared": 9,
+      "mismatch": null
+    },
+    {
+      "name": "field around datePicker: a disabled field",
+      "subject": "field:datePicker",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around datePickerRange: the name on the field",
+      "subject": "field:datePickerRange",
+      "clock": "real",
+      "steps": 9,
+      "stepsCompared": 9,
+      "mismatch": null
+    },
+    {
+      "name": "field around datePickerRange: the name on the component",
+      "subject": "field:datePickerRange",
+      "clock": "real",
+      "steps": 9,
+      "stepsCompared": 9,
+      "mismatch": null
+    },
+    {
+      "name": "field around datePickerRange: the name on both",
+      "subject": "field:datePickerRange",
+      "clock": "real",
+      "steps": 9,
+      "stepsCompared": 9,
+      "mismatch": null
+    },
+    {
+      "name": "field around datePickerRange: a disabled field",
+      "subject": "field:datePickerRange",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around tokenInput: the name on the field",
+      "subject": "field:tokenInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around tokenInput: the name on the component",
+      "subject": "field:tokenInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around tokenInput: the name on both",
+      "subject": "field:tokenInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around tokenInput: a disabled field",
+      "subject": "field:tokenInput",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around fileInput: the name on the field",
+      "subject": "field:fileInput",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around fileInput: the name on the component",
+      "subject": "field:fileInput",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around fileInput: the name on both",
+      "subject": "field:fileInput",
+      "clock": "real",
+      "steps": 5,
+      "stepsCompared": 5,
+      "mismatch": null
+    },
+    {
+      "name": "field around fileInput: a disabled field",
+      "subject": "field:fileInput",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around autocomplete: the name on the field",
+      "subject": "field:autocomplete",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around autocomplete: the name on the component",
+      "subject": "field:autocomplete",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around autocomplete: the name on both",
+      "subject": "field:autocomplete",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around autocomplete: a disabled field",
+      "subject": "field:autocomplete",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around passwordInput: the name on the field",
+      "subject": "field:passwordInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around passwordInput: the name on the component",
+      "subject": "field:passwordInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around passwordInput: the name on both",
+      "subject": "field:passwordInput",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around passwordInput: a disabled field",
+      "subject": "field:passwordInput",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around input: the name on the field",
+      "subject": "field:input",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around input: the name on the component",
+      "subject": "field:input",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around input: the name on both",
+      "subject": "field:input",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around input: a disabled field",
+      "subject": "field:input",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
+      "name": "field around textarea: the name on the field",
+      "subject": "field:textarea",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around textarea: the name on the component",
+      "subject": "field:textarea",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around textarea: the name on both",
+      "subject": "field:textarea",
+      "clock": "real",
+      "steps": 6,
+      "stepsCompared": 6,
+      "mismatch": null
+    },
+    {
+      "name": "field around textarea: a disabled field",
+      "subject": "field:textarea",
+      "clock": "real",
+      "steps": 2,
+      "stepsCompared": 2,
+      "mismatch": null
+    },
+    {
       "name": "select scroll arrows hide where the list ends",
       "subject": "selectScrollArrows",
       "clock": "real",
@@ -954,9 +1818,9 @@
   ],
   "problems": [],
   "totals": {
-    "handWritten": 91,
+    "handWritten": 199,
     "generatedSequences": 140,
-    "stepsCompared": 1222,
+    "stepsCompared": 1783,
     "mismatches": 0
   }
 }

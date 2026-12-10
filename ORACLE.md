@@ -6,9 +6,9 @@ Result: **PASS**
 
 | Measure | Count |
 | --- | --- |
-| Scenarios hand-written | 91 |
+| Scenarios hand-written | 199 |
 | Scenarios generated (sequences run, shrinking included) | 140 |
-| Steps compared | 1222 |
+| Steps compared | 1783 |
 | Mismatches | 0 |
 
 ## What is compared
@@ -119,6 +119,114 @@ Tags, every attribute (`role`, `aria-*`, `data-*` and the rest), text, the value
 | form with datePickerRange: what it submits with the main part only | `form:datePickerRange` | real | 9 | 9 | equal |
 | form with tokenInput: what it submits with the main part only | `form:tokenInput` | real | 6 | 6 | equal |
 | form with fileInput: what it submits with the main part only | `form:fileInput` | real | 5 | 5 | equal |
+| field around checkbox: the name on the field | `field:checkbox` | real | 5 | 5 | equal |
+| field around checkbox: the name on the component | `field:checkbox` | real | 5 | 5 | equal |
+| field around checkbox: the name on both | `field:checkbox` | real | 5 | 5 | equal |
+| field around checkbox: a disabled field | `field:checkbox` | real | 2 | 2 | equal |
+| field around checkboxGroup: the name on the field | `field:checkboxGroup` | real | 6 | 6 | equal |
+| field around checkboxGroup: the name on the component | `field:checkboxGroup` | real | 6 | 6 | equal |
+| field around checkboxGroup: the name on both | `field:checkboxGroup` | real | 6 | 6 | equal |
+| field around checkboxGroup: a disabled field | `field:checkboxGroup` | real | 2 | 2 | equal |
+| field around switch: the name on the field | `field:switch` | real | 5 | 5 | equal |
+| field around switch: the name on the component | `field:switch` | real | 5 | 5 | equal |
+| field around switch: the name on both | `field:switch` | real | 5 | 5 | equal |
+| field around switch: a disabled field | `field:switch` | real | 2 | 2 | equal |
+| field around radioGroup: the name on the field | `field:radioGroup` | real | 5 | 5 | equal |
+| field around radioGroup: the name on the component | `field:radioGroup` | real | 5 | 5 | equal |
+| field around radioGroup: the name on both | `field:radioGroup` | real | 5 | 5 | equal |
+| field around radioGroup: a disabled field | `field:radioGroup` | real | 2 | 2 | equal |
+| field around segmentedControl: the name on the field | `field:segmentedControl` | real | 5 | 5 | equal |
+| field around segmentedControl: the name on the component | `field:segmentedControl` | real | 5 | 5 | equal |
+| field around segmentedControl: the name on both | `field:segmentedControl` | real | 5 | 5 | equal |
+| field around segmentedControl: a disabled field | `field:segmentedControl` | real | 2 | 2 | equal |
+| field around rating: the name on the field | `field:rating` | real | 6 | 6 | equal |
+| field around rating: the name on the component | `field:rating` | real | 6 | 6 | equal |
+| field around rating: the name on both | `field:rating` | real | 6 | 6 | equal |
+| field around rating: a disabled field | `field:rating` | real | 2 | 2 | equal |
+| field around numberInput: the name on the field | `field:numberInput` | real | 7 | 7 | equal |
+| field around numberInput: the name on the component | `field:numberInput` | real | 7 | 7 | equal |
+| field around numberInput: the name on both | `field:numberInput` | real | 7 | 7 | equal |
+| field around numberInput: a disabled field | `field:numberInput` | real | 2 | 2 | equal |
+| field around dateInput: the name on the field | `field:dateInput` | real | 6 | 6 | equal |
+| field around dateInput: the name on the component | `field:dateInput` | real | 6 | 6 | equal |
+| field around dateInput: the name on both | `field:dateInput` | real | 6 | 6 | equal |
+| field around dateInput: a disabled field | `field:dateInput` | real | 2 | 2 | equal |
+| field around timeInput: the name on the field | `field:timeInput` | real | 6 | 6 | equal |
+| field around timeInput: the name on the component | `field:timeInput` | real | 6 | 6 | equal |
+| field around timeInput: the name on both | `field:timeInput` | real | 6 | 6 | equal |
+| field around timeInput: a disabled field | `field:timeInput` | real | 2 | 2 | equal |
+| field around otpInput: the name on the field | `field:otpInput` | real | 6 | 6 | equal |
+| field around otpInput: the name on the component | `field:otpInput` | real | 6 | 6 | equal |
+| field around otpInput: the name on both | `field:otpInput` | real | 6 | 6 | equal |
+| field around otpInput: a disabled field | `field:otpInput` | real | 2 | 2 | equal |
+| field around slider: the name on the field | `field:slider` | real | 6 | 6 | equal |
+| field around slider: the name on the component | `field:slider` | real | 6 | 6 | equal |
+| field around slider: the name on both | `field:slider` | real | 6 | 6 | equal |
+| field around slider: a disabled field | `field:slider` | real | 2 | 2 | equal |
+| field around sliderRange: the name on the field | `field:sliderRange` | real | 8 | 8 | equal |
+| field around sliderRange: the name on the component | `field:sliderRange` | real | 8 | 8 | equal |
+| field around sliderRange: the name on both | `field:sliderRange` | real | 8 | 8 | equal |
+| field around sliderRange: a disabled field | `field:sliderRange` | real | 2 | 2 | equal |
+| field around select: the name on the field | `field:select` | real | 6 | 6 | equal |
+| field around select: the name on the component | `field:select` | real | 6 | 6 | equal |
+| field around select: the name on both | `field:select` | real | 6 | 6 | equal |
+| field around select: a disabled field | `field:select` | real | 2 | 2 | equal |
+| field around selectMultiple: the name on the field | `field:selectMultiple` | real | 7 | 7 | equal |
+| field around selectMultiple: the name on the component | `field:selectMultiple` | real | 7 | 7 | equal |
+| field around selectMultiple: the name on both | `field:selectMultiple` | real | 7 | 7 | equal |
+| field around selectMultiple: a disabled field | `field:selectMultiple` | real | 2 | 2 | equal |
+| field around combobox: the name on the field | `field:combobox` | real | 6 | 6 | equal |
+| field around combobox: the name on the component | `field:combobox` | real | 6 | 6 | equal |
+| field around combobox: the name on both | `field:combobox` | real | 6 | 6 | equal |
+| field around combobox: a disabled field | `field:combobox` | real | 2 | 2 | equal |
+| field around comboboxMultiple: the name on the field | `field:comboboxMultiple` | real | 7 | 7 | equal |
+| field around comboboxMultiple: the name on the component | `field:comboboxMultiple` | real | 7 | 7 | equal |
+| field around comboboxMultiple: the name on both | `field:comboboxMultiple` | real | 7 | 7 | equal |
+| field around comboboxMultiple: a disabled field | `field:comboboxMultiple` | real | 2 | 2 | equal |
+| field around listbox: the name on the field | `field:listbox` | real | 5 | 5 | equal |
+| field around listbox: the name on the component | `field:listbox` | real | 5 | 5 | equal |
+| field around listbox: the name on both | `field:listbox` | real | 5 | 5 | equal |
+| field around listbox: a disabled field | `field:listbox` | real | 2 | 2 | equal |
+| field around listboxMultiple: the name on the field | `field:listboxMultiple` | real | 5 | 5 | equal |
+| field around listboxMultiple: the name on the component | `field:listboxMultiple` | real | 5 | 5 | equal |
+| field around listboxMultiple: the name on both | `field:listboxMultiple` | real | 5 | 5 | equal |
+| field around listboxMultiple: a disabled field | `field:listboxMultiple` | real | 2 | 2 | equal |
+| field around colorPicker: the name on the field | `field:colorPicker` | real | 9 | 9 | equal |
+| field around colorPicker: the name on the component | `field:colorPicker` | real | 9 | 9 | equal |
+| field around colorPicker: the name on both | `field:colorPicker` | real | 9 | 9 | equal |
+| field around colorPicker: a disabled field | `field:colorPicker` | real | 2 | 2 | equal |
+| field around datePicker: the name on the field | `field:datePicker` | real | 9 | 9 | equal |
+| field around datePicker: the name on the component | `field:datePicker` | real | 9 | 9 | equal |
+| field around datePicker: the name on both | `field:datePicker` | real | 9 | 9 | equal |
+| field around datePicker: a disabled field | `field:datePicker` | real | 2 | 2 | equal |
+| field around datePickerRange: the name on the field | `field:datePickerRange` | real | 9 | 9 | equal |
+| field around datePickerRange: the name on the component | `field:datePickerRange` | real | 9 | 9 | equal |
+| field around datePickerRange: the name on both | `field:datePickerRange` | real | 9 | 9 | equal |
+| field around datePickerRange: a disabled field | `field:datePickerRange` | real | 2 | 2 | equal |
+| field around tokenInput: the name on the field | `field:tokenInput` | real | 6 | 6 | equal |
+| field around tokenInput: the name on the component | `field:tokenInput` | real | 6 | 6 | equal |
+| field around tokenInput: the name on both | `field:tokenInput` | real | 6 | 6 | equal |
+| field around tokenInput: a disabled field | `field:tokenInput` | real | 2 | 2 | equal |
+| field around fileInput: the name on the field | `field:fileInput` | real | 5 | 5 | equal |
+| field around fileInput: the name on the component | `field:fileInput` | real | 5 | 5 | equal |
+| field around fileInput: the name on both | `field:fileInput` | real | 5 | 5 | equal |
+| field around fileInput: a disabled field | `field:fileInput` | real | 2 | 2 | equal |
+| field around autocomplete: the name on the field | `field:autocomplete` | real | 6 | 6 | equal |
+| field around autocomplete: the name on the component | `field:autocomplete` | real | 6 | 6 | equal |
+| field around autocomplete: the name on both | `field:autocomplete` | real | 6 | 6 | equal |
+| field around autocomplete: a disabled field | `field:autocomplete` | real | 2 | 2 | equal |
+| field around passwordInput: the name on the field | `field:passwordInput` | real | 6 | 6 | equal |
+| field around passwordInput: the name on the component | `field:passwordInput` | real | 6 | 6 | equal |
+| field around passwordInput: the name on both | `field:passwordInput` | real | 6 | 6 | equal |
+| field around passwordInput: a disabled field | `field:passwordInput` | real | 2 | 2 | equal |
+| field around input: the name on the field | `field:input` | real | 6 | 6 | equal |
+| field around input: the name on the component | `field:input` | real | 6 | 6 | equal |
+| field around input: the name on both | `field:input` | real | 6 | 6 | equal |
+| field around input: a disabled field | `field:input` | real | 2 | 2 | equal |
+| field around textarea: the name on the field | `field:textarea` | real | 6 | 6 | equal |
+| field around textarea: the name on the component | `field:textarea` | real | 6 | 6 | equal |
+| field around textarea: the name on both | `field:textarea` | real | 6 | 6 | equal |
+| field around textarea: a disabled field | `field:textarea` | real | 2 | 2 | equal |
 | select scroll arrows hide where the list ends | `selectScrollArrows` | real | 10 | 10 | equal |
 | select scroll arrows scroll the list while the pointer is on them | `selectScrollArrows` | real | 10 | 10 | equal |
 
