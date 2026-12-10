@@ -1,5 +1,5 @@
 import type { Feature, ListData, OptionsOf, Primitive, PrimitiveInstance, PropsOf, SlotName, StateOf, TypesOf } from "@ui-sdk/core";
-import { type PrimitiveGeneric, type SelectGeneric, type SliderGeneric, type TabsGeneric } from "@ui-sdk/core/renderer";
+import { type PrimitiveGeneric } from "@ui-sdk/core/renderer";
 import type { AsyncResult } from "effect/reactivity";
 import { Component, View } from "effect/ui";
 declare const pascal: (name: string) => string;
@@ -45,13 +45,15 @@ type Parts<P extends Primitive, Tags extends {
 type PartsOf<C> = C extends PartsComponent<infer P, infer Tags> ? Parts<P, Tags> : never;
 type PartsComponent<P extends Primitive, Tags extends {
     [S in SlotName<P>]?: string;
-}> = ([GenericOf<P>] extends [never] ? unknown : "multiple" extends keyof GenericOf<P>["options"] ? ListedCalls<P, Tags> & GenericCall<P, Tags, {
+}> = ([GenericOf<P>] extends [never] ? unknown : [Extract<GenericOf<P>["options"], {
+    multiple: true;
+}>] extends [never] ? GenericCall<P, Tags, unknown, false> : ListedCalls<P, Tags> & GenericCall<P, Tags, {
     multiple?: false;
 }, false> & GenericCall<P, Tags, {
     multiple: true;
-}, false> : GenericCall<P, Tags, unknown, false>) & Component.Headless<OptionsOf<P>, PartsEvents<OptionsOf<P>> | SlotEvents<P>, Parts<P, Tags>, never, never, never>;
+}, false>) & Component.Headless<OptionsOf<P>, PartsEvents<OptionsOf<P>> | SlotEvents<P>, Parts<P, Tags>, never, never, never>;
 type GenericOf<P> = P extends {
-    generic?: infer G extends SelectGeneric | SliderGeneric | TabsGeneric;
+    generic?: infer G extends PrimitiveGeneric;
 } ? G : never;
 type Applied<G, T, U> = G & {
     T: T;
@@ -113,6 +115,7 @@ type PartsOptions = {
     readonly given?: ReadonlyArray<string>;
     readonly textValue?: ReadonlyArray<string>;
     readonly settlesText?: ReadonlyArray<string>;
+    readonly numbered?: ReadonlyArray<string>;
     readonly madeValue?: ReadonlyArray<string>;
     readonly ownKey?: ReadonlyArray<string>;
     readonly claimsInPageOrder?: boolean;

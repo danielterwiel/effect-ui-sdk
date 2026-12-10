@@ -1,4 +1,4 @@
-import { i as createParts, n as controlAttrs } from "./chunks/create-parts-CMfHEl1g.js";
+import { i as createParts, n as controlAttrs } from "./chunks/create-parts-C_GzMB8e.js";
 import { createInputController, textarea } from "@ui-sdk/core/input";
 // src/textarea.ts
 var Textarea = /* @__PURE__ */ createParts(textarea, { root: "textarea" }, {

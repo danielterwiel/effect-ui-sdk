@@ -9,10 +9,10 @@ Command: `bun run conformance`
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | browser | 3097 | 2950 | 1 | 146 | 3100 | 2979 | 4 | 117 |
 | data | 669 | 577 | 0 | 92 | 669 | 576 | 1 | 92 |
-| ssr | 2816 | 2639 | 2 | 175 | 2816 | 2640 | 3 | 173 |
+| ssr | 2816 | 2640 | 1 | 175 | 2816 | 2640 | 3 | 173 |
 | portal | 1342 | 1284 | 2 | 56 | 1342 | 1293 | 2 | 47 |
 | sheet | 296 | 250 | 0 | 46 | 296 | 247 | 1 | 48 |
-| all | 8220 | 7700 | 5 | 515 | 8223 | 7735 | 11 | 477 |
+| all | 8220 | 7701 | 4 | 515 | 8223 | 7735 | 11 | 477 |
 
 `browser` mounts each fixture in the page, `data` renders it from a list of items, `ssr` hydrates server markup,
 `portal` renders every popup into a container, `sheet` presents popups as sheets. A skipped test is one the suite
@@ -24,7 +24,6 @@ itself skips for that adapter or browser.
 - `effect-portal` `dialog.patterns.spec.ts:304`: overlays from other code › wrapped in a persistent top-layer element, they stay on top and usable
 - `effect-portal` `menu.spec.ts:135`: trigger › a click on a trigger in a shadow root opens the menu, and it stays open
 - `effect-ssr` `token-input.ssr.spec.ts:35`: text typed before hydration stays, beside the tokens
-- `effect-ssr` `toolbar.ssr.spec.ts:40`: the server renders exactly one tab stop in the toolbar, on its first item
 
 ## Failing against `@ui-sdk/react`
 

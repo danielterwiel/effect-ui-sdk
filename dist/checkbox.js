@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-CMfHEl1g.js";
+import { i as createParts } from "./chunks/create-parts-C_GzMB8e.js";
 import { checkbox, checkboxGroup, createCheckboxController, createCheckboxGroupController } from "@ui-sdk/core/checkbox";
 // src/checkbox.ts
 var Checkbox = /* @__PURE__ */ createParts(checkbox, {

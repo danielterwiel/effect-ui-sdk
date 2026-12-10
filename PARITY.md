@@ -20,7 +20,7 @@ Result: **PASS**
 | Entries in known-failing.json that match no original test | 0 |
 | Of the ported and adapted: skipped or todo in the original too | 0 |
 | Fewer expect calls than the original, reason recorded | 0 |
-| Tests only in the port | 287 |
+| Tests only in the port | 288 |
 | Original lines unchanged, files with a counterpart | 95.5% (7,614 of 7,974) |
 | Problems | 0 |
 
@@ -271,6 +271,7 @@ Tests of an API this adapter does not expose.
 | `test/derived-state-ssr.test.ts` | 1 |
 | `test/early-window.test.ts` | 6 |
 | `test/field-error-release.test.ts` | 1 |
+| `test/form-input-default.test.ts` | 1 |
 | `test/item-labels-ssr.test.ts` | 7 |
 | `test/item-labels.test.ts` | 3 |
 | `test/nested-parts.test.ts` | 2 |

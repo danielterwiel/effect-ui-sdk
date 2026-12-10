@@ -466,8 +466,7 @@ function followValue(el, value, previous) {
 function withText(node, attrs) {
 	if (node.tag !== "textarea" || attrs.value === void 0) return node.attrs(attrs);
 	const { value, ...rest } = attrs;
-	const filled = node.attrs(rest);
-	return typeof document === "undefined" ? filled.prop("value", value) : filled;
+	return node.attrs(rest).prop(typeof document === "undefined" ? "value" : "defaultValue", value);
 }
 function attrsWhenPlaced(element, make) {
 	let made;
@@ -823,6 +822,7 @@ function createParts(primitive, tags, options = {}) {
 			return props;
 		}
 		const key = props.id ?? (props.value == null ? nth : String(props.value));
+		if (nth !== void 0 && options.numbered?.includes(slot)) props.id = nth;
 		for (const prop of ids[slot] ?? []) if (props[prop] === void 0) props[prop] = unique(slot, key);
 		return props;
 	}
@@ -924,7 +924,7 @@ function createParts(primitive, tags, options = {}) {
 				return before;
 			};
 			const placeOf = (slot, props) => {
-				if (!ids[slot]?.length && !madeValue.has(slot) || props?.id != null || props?.value != null) return;
+				if (!ids[slot]?.length && !madeValue.has(slot) && !options.numbered?.includes(slot) || props?.id != null || props?.value != null) return;
 				const before = place(slot, 1);
 				model.core.recording?.placed.push(slot);
 				return before === 0 ? void 0 : `~${before}`;

@@ -1,7 +1,7 @@
 import { mountView } from "../oracle/port.ts"
-import { names } from "../oracle/samples.ts"
+import { shown } from "../oracle/samples.ts"
 import type { BenchCases } from "../scripts/bench/types.ts"
-import { pressToggles, switchTabs, toggleCollapsible } from "./drive.ts"
+import { openSelect, pressToggles, switchTabs, toggleCollapsible } from "./drive.ts"
 
 const silent = () => () => undefined
 
@@ -9,7 +9,7 @@ const child = (root: HTMLElement): HTMLElement => root.appendChild(document.crea
 
 export const cases: BenchCases = {
   "first mount": async (root) => {
-    for (const name of names) {
+    for (const name of shown) {
       await mountView(name, child(root), silent)
     }
   },
@@ -24,5 +24,9 @@ export const cases: BenchCases = {
   "toggle group: mount, then press 50 times": async (root) => {
     await mountView("toggles", root, silent)
     await pressToggles(root, 50)
+  },
+  "select: mount, then open and close 25 times": async (root) => {
+    await mountView("select", root, silent)
+    await openSelect(root, 25)
   }
 }

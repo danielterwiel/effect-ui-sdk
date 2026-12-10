@@ -44,3 +44,9 @@ export const pressToggles = async (root: HTMLElement, times: number): Promise<vo
     await clickUntil(root, index % 4 < 2 ? "toggle-bold" : "toggle-italic", "aria-pressed", index % 2 === 0 ? "true" : "false")
   }
 }
+
+export const openSelect = async (root: HTMLElement, times: number): Promise<void> => {
+  for (let index = 0; index < times * 2; index++) {
+    await clickUntil(root, "select-trigger", "aria-expanded", index % 2 === 0 ? "true" : "false")
+  }
+}

@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-CMfHEl1g.js";
+import { i as createParts } from "./chunks/create-parts-C_GzMB8e.js";
 import { collapsible, createCollapsibleController } from "@ui-sdk/core/collapsible";
 // src/collapsible.ts
 var Collapsible = /* @__PURE__ */ createParts(collapsible, {

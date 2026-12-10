@@ -11,8 +11,8 @@
       },
       "effect-ssr": {
         "listed": 2816,
-        "passed": 2639,
-        "failed": 2,
+        "passed": 2640,
+        "failed": 1,
         "flaky": 0,
         "skipped": 175,
         "expectedFailures": 0
@@ -62,11 +62,6 @@
         "project": "effect-ssr",
         "file": "token-input.ssr.spec.ts:35",
         "title": "text typed before hydration stays, beside the tokens"
-      },
-      {
-        "project": "effect-ssr",
-        "file": "toolbar.ssr.spec.ts:40",
-        "title": "the server renders exactly one tab stop in the toolbar, on its first item"
       }
     ],
     "listedByFile": {

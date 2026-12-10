@@ -1,4 +1,4 @@
-import { i as createParts, n as controlAttrs } from "./chunks/create-parts-CMfHEl1g.js";
+import { i as createParts, n as controlAttrs } from "./chunks/create-parts-C_GzMB8e.js";
 import { createInputController, input, inputGroup } from "@ui-sdk/core/input";
 // src/input.ts
 var Input = /* @__PURE__ */ createParts(input, { root: "input" }, {

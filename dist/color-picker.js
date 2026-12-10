@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-CMfHEl1g.js";
+import { i as createParts } from "./chunks/create-parts-C_GzMB8e.js";
 import { colorPicker, createColorPickerController } from "@ui-sdk/core/color-picker";
 // src/color-picker.ts
 var ColorPicker = /* @__PURE__ */ createParts(colorPicker, {
@@ -15,5 +15,5 @@ var ColorPicker = /* @__PURE__ */ createParts(colorPicker, {
 	swatches: "div",
 	"swatch-item": "button",
 	"hidden-input": "input"
-});
+}, { numbered: ["input"] });
 export { ColorPicker, createColorPickerController };

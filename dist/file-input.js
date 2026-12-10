@@ -1,4 +1,4 @@
-import { i as createParts, r as createConnected } from "./chunks/create-parts-CMfHEl1g.js";
+import { i as createParts, r as createConnected } from "./chunks/create-parts-C_GzMB8e.js";
 import { createFileInputController, fileInput, formatFileSize, relativePath } from "@ui-sdk/core/file-input";
 // src/file-input.ts
 var FileInput = /* @__PURE__ */ createParts(fileInput, {
