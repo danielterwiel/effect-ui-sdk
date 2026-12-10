@@ -21,9 +21,6 @@ import {
   partState,
   present as isPresent,
   type PrimitiveGeneric,
-  type SelectGeneric,
-  type SliderGeneric,
-  type TabsGeneric,
   ref,
   renderVersion,
   schemaOf,
@@ -1088,11 +1085,11 @@ type PartsComponent<
   Tags extends { [S in SlotName<P>]?: string },
 > = ([GenericOf<P>] extends [never]
   ? unknown
-  : "multiple" extends keyof GenericOf<P>["options"]
-    ? ListedCalls<P, Tags> &
+  : [Extract<GenericOf<P>["options"], { multiple: true }>] extends [never]
+    ? GenericCall<P, Tags, unknown, false>
+    : ListedCalls<P, Tags> &
         GenericCall<P, Tags, { multiple?: false }, false> &
-        GenericCall<P, Tags, { multiple: true }, false>
-    : GenericCall<P, Tags, unknown, false>) &
+        GenericCall<P, Tags, { multiple: true }, false>) &
   Component.Headless<
     OptionsOf<P>,
     PartsEvents<OptionsOf<P>> | SlotEvents<P>,
@@ -1103,7 +1100,7 @@ type PartsComponent<
   >
 
 type GenericOf<P> = P extends {
-  generic?: infer G extends SelectGeneric | SliderGeneric | TabsGeneric
+  generic?: infer G extends PrimitiveGeneric
 }
   ? G
   : never

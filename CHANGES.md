@@ -24,6 +24,7 @@ By file:
 | `menu.ts`, `create-parts.ts` | `ConnectedMenu` has a `contextTrigger` part, as `MenuContextTrigger` takes a `controller` in `@ui-sdk/react`. `createConnected` takes the features its parts come from. |
 | `create-parts.ts`, `color-picker.ts` | `numbered`: the inputs of a color picker that have no id each get their own part. Two inputs shared one, and a color typed in the first was not taken. |
 | `create-parts.ts` | The hidden `textarea` a select or a combobox puts in a form has its value as its default text too, as in React's markup. |
+| `create-parts.ts` | Every component whose core primitive has a value type is generic, as in `@ui-sdk/react`; the base had select, slider and tabs only. |
 | `toolbar.ts` | `claimsInPageOrder`: on the server a toolbar item's attributes are made when its element is placed, so the single tab stop goes to the first item in the page. |
 | `create-parts.ts` | A moved part is placed by its place holder's own mount (`PlacePart`, `beforeCommit`), before any part binds: a content that was shown before its viewport moved left the top layer and came back under its backdrop (the drawer). |
 | `portal.ts` | A `content` part whose place is inside a `viewport` part (a sheet) stays a child of that viewport, which is what moves. |

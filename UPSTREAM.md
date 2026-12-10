@@ -55,7 +55,7 @@
 | `toast-without-resize-observer`, `toast.ssr` (2 of 3) | The layer does not draw a toast region from a function child. |
 | `token-input` (4 of 6), `token-input-trigger-menu-aria`, `trigger-menu-kept-empty` | `renderToken` and a trigger menu around another component's editor are not in the layer. Not checked. |
 | `typed-before-hydration` (10 of 12) | Two tests of a token input. The conformance test of the same behaviour (`token-input.ssr.spec.ts:35`) fails for `@ui-sdk/react` too. Not checked further. |
-| 19 type tests (`*.test-d.ts`, `*.test-d.tsx`) | They check JSX types. The types of this package's components are not covered by a counterpart. |
+| 19 type tests (`*.test-d.ts`, `*.test-d.tsx`) | They are JSX and cannot be carried as they are. 17 have a counterpart that `bun run typecheck` compiles: accordion, checkbox group, combobox, listbox, menu, multiple-variable, navigation menu, radio group, toggle group, tree and trigger menu in `test/generics.test-d.ts`; entry types, popup payload, readonly, select, slider and tabs in `test/base/`. What they check and this package does not do is in the README's known differences. `render-prop` and `use-part` check React's `render` prop and `usePart`, which this package does not have. |
 
 ## How to check the copy
 
