@@ -20,7 +20,7 @@ Result: **PASS**
 | Entries in known-failing.json that match no original test | 0 |
 | Of the ported and adapted: skipped or todo in the original too | 0 |
 | Fewer expect calls than the original, reason recorded | 0 |
-| Tests only in the port | 284 |
+| Tests only in the port | 286 |
 | Original lines unchanged, files with a counterpart | 95.4% (5,602 of 5,873) |
 | Problems | 0 |
 
@@ -185,8 +185,10 @@ The test was rewritten to run on Effect UI; its premise must be the same as the 
 | `test/base/tree.test.ts` | 2 |
 | `test/base/virtualizer-find.test.ts` | 1 |
 | `test/base/with-features.test.ts` | 2 |
+| `test/connected-context-trigger.test.ts` | 1 |
 | `test/container.test.ts` | 10 |
 | `test/controlled-reset.test.ts` | 1 |
+| `test/derived-state-ssr.test.ts` | 1 |
 | `test/early-window.test.ts` | 6 |
 | `test/field-error-release.test.ts` | 1 |
 | `test/item-labels-ssr.test.ts` | 7 |

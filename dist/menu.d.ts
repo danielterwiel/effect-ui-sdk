@@ -20,6 +20,7 @@ declare const ConnectedMenu: import("./create-parts.js").ConnectedComponent<impo
     readonly trigger: {
         readonly type: "button";
     };
+    readonly "context-trigger": {};
 }>;
 declare const menuCheckable: typeof coreMenuCheckable;
 declare const menuContextTrigger: typeof coreMenuContextTrigger;

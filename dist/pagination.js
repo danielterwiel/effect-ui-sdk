@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-Dj1EULrX.js";
+import { i as createParts } from "./chunks/create-parts-CMfHEl1g.js";
 import { createPaginationController, pagination, paginationRange } from "@ui-sdk/core/pagination";
 // src/pagination.ts
 var Pagination = /* @__PURE__ */ createParts(pagination, {

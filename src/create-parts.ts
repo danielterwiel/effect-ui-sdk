@@ -1360,20 +1360,29 @@ function createParts<
     return options as OptionsOf<P>
   }
 
+  function applyOptions(core: Core, options: OptionsOf<P>) {
+    core.applying = true
+    try {
+      core.instance?.setOptions(options)
+    } finally {
+      core.applying = false
+    }
+  }
+
   function instanceOf(core: Core, props: object, id: string) {
     if (!core.instance) {
       core.props = props as Record<string, unknown>
       core.id = id
       noteEarlyText()
-      core.instance = unwatched(() => primitive(optionsOf(core)))
+      const options = optionsOf(core)
+      const made = unwatched(() => primitive(options))
+      core.instance = made
+      if (made.derives && made.preview(options)) {
+        applyOptions(core, options)
+      }
     } else if (core.props !== props) {
       core.props = props as Record<string, unknown>
-      core.applying = true
-      try {
-        core.instance.setOptions(optionsOf(core))
-      } finally {
-        core.applying = false
-      }
+      applyOptions(core, optionsOf(core))
     }
     return core.instance as ReturnType<P>
   }
@@ -2136,10 +2145,30 @@ function createConnected<
   const Tags extends {
     [S in SlotName<P>]?: Readonly<Record<string, string>>
   },
->(primitive: P, tags: Tags) {
+>(
+  primitive: P,
+  tags: Tags,
+  features: {
+    readonly [S in keyof Tags & string]?: Feature<TypesOf<P>["api"]>
+  } = {}
+) {
   const schema = schemaOf(primitive)
   const ids = Object.fromEntries(
-    Object.entries(schema.slots).map(([slot, props]) => [
+    Object.entries({
+      ...schema.slots,
+      ...Object.assign(
+        {},
+        ...Object.values(features as Record<string, Feature<any>>).map(
+          (feature) =>
+            Object.fromEntries(
+              Object.entries(feature.slots).map(([slot, spec]) => [
+                slot,
+                (spec as { props?: object }).props ?? {},
+              ])
+            )
+        )
+      ),
+    } as typeof schema.slots).map(([slot, props]) => [
       slot,
       Object.keys(props).filter((prop) => kindOf(props[prop]!) === "id"),
     ])
@@ -2221,6 +2250,12 @@ function createConnected<
           if (props[prop] === undefined) {
             props[prop] = p.id(slot)
           }
+        }
+        const feature = (features as Record<string, Feature<any> | undefined>)[
+          slot
+        ]
+        if (feature) {
+          instance!.use(feature)
         }
         return instance!.part(slot, props as never)
       }

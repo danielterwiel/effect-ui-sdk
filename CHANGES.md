@@ -20,6 +20,8 @@ By file:
 | `create-parts.ts` | A part that a draw no longer asks for is released right after that draw, not at the next one: a field whose error is gone gives the browser its message back. |
 | `create-parts.ts` | A controlled text field with no default value moves the element's own default with its value, as React does, so a form reset keeps the value. |
 | `create-parts.ts`, `combobox.ts`, `autocomplete.ts` | `settlesText`: text typed before hydration opened the list even when the field had lost focus, since Effect UI replays `input` for text the core has settled already. That one replay is skipped. |
+| `create-parts.ts` | A component that derives state gets its options applied once more when it is made, as `@ui-sdk/react` does: a checkbox group's value is in the order of `allValues` in server markup and before its checkboxes are there. |
+| `menu.ts`, `create-parts.ts` | `ConnectedMenu` has a `contextTrigger` part, as `MenuContextTrigger` takes a `controller` in `@ui-sdk/react`. `createConnected` takes the features its parts come from. |
 | `toolbar.ts` | `claimsInPageOrder`: on the server a toolbar item's attributes are made when its element is placed, so the single tab stop goes to the first item in the page. |
 | `create-parts.ts` | A moved part is placed by its place holder's own mount (`PlacePart`, `beforeCommit`), before any part binds: a content that was shown before its viewport moved left the top layer and came back under its backdrop (the drawer). |
 | `portal.ts` | A `content` part whose place is inside a `viewport` part (a sheet) stays a child of that viewport, which is what moves. |

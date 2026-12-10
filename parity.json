@@ -16,7 +16,7 @@
     "knownFailingOutsideOriginals": 0,
     "skippedUpstream": 0,
     "fewerExpectsWithReason": 0,
-    "extraPortTests": 284,
+    "extraPortTests": 286,
     "pairedUpstreamLines": 5873,
     "pairedUnchangedLines": 5602,
     "problems": 0
@@ -4680,11 +4680,19 @@
       "tests": 2
     },
     {
+      "file": "test/connected-context-trigger.test.ts",
+      "tests": 1
+    },
+    {
       "file": "test/container.test.ts",
       "tests": 10
     },
     {
       "file": "test/controlled-reset.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "test/derived-state-ssr.test.ts",
       "tests": 1
     },
     {

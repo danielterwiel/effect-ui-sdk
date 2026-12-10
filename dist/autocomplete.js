@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-Dj1EULrX.js";
+import { i as createParts } from "./chunks/create-parts-CMfHEl1g.js";
 import { autocomplete, createAutocompleteController } from "@ui-sdk/core/autocomplete";
 // src/autocomplete.ts
 var Autocomplete = /* @__PURE__ */ createParts(autocomplete, {
@@ -19,5 +19,8 @@ var Autocomplete = /* @__PURE__ */ createParts(autocomplete, {
 	empty: "div",
 	status: "div",
 	arrow: "div"
-}, { ownKey: ["viewport"] });
+}, {
+	ownKey: ["viewport"],
+	settlesText: ["input"]
+});
 export { Autocomplete, createAutocompleteController };

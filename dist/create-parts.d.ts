@@ -112,6 +112,7 @@ type PartsOptions = {
     };
     readonly given?: ReadonlyArray<string>;
     readonly textValue?: ReadonlyArray<string>;
+    readonly settlesText?: ReadonlyArray<string>;
     readonly madeValue?: ReadonlyArray<string>;
     readonly ownKey?: ReadonlyArray<string>;
     readonly claimsInPageOrder?: boolean;
@@ -154,7 +155,9 @@ type ConnectedComponent<P extends Primitive, Tags extends {
 }, never, ConnectedParts<P, Tags>, never, never, never>;
 declare function createConnected<P extends Primitive, const Tags extends {
     [S in SlotName<P>]?: Readonly<Record<string, string>>;
-}>(primitive: P, tags: Tags): ConnectedComponent<P, Tags>;
+}>(primitive: P, tags: Tags, features?: {
+    readonly [S in keyof Tags & string]?: Feature<TypesOf<P>["api"]>;
+}): ConnectedComponent<P, Tags>;
 declare function contents<Div extends {
     style(style: {
         readonly display: string;

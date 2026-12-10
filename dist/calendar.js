@@ -1,4 +1,4 @@
-import { i as createParts } from "./chunks/create-parts-Dj1EULrX.js";
+import { i as createParts } from "./chunks/create-parts-CMfHEl1g.js";
 import { calendar, createCalendarController } from "@ui-sdk/core/calendar";
 // src/calendar.ts
 var Calendar = /* @__PURE__ */ createParts(calendar, {

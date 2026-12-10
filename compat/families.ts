@@ -19,6 +19,9 @@ export interface Glue {
   readonly fillsContent?: boolean
   readonly tags?: Readonly<Record<string, string>>
   readonly joins?: Readonly<Record<string, string>>
+  readonly parts?: Readonly<
+    Record<string, (own: Props, children: unknown, around: Props, holds: (slot: string, tree: unknown) => boolean) => Props>
+  >
   readonly wrap?: Readonly<Record<string, (children: unknown, own: Props, made: Made, slot: SlotType) => unknown>>
   readonly items?: (made: Made, slot: SlotType, items: ReadonlyArray<any>) => unknown
 }
@@ -57,6 +60,8 @@ export const entries = (slot: SlotType, items: ReadonlyArray<any>, keyOf: (value
 
 const listed = (state: State, _own: Props, made: Made, slot: SlotType) =>
   entries(slot, state.items ?? made.state.items ?? [], made.api.internal.keyOf)
+
+export const givenOptions = new WeakMap<object, Props>()
 
 const menuEntries = (made: Made, slot: SlotType, items: ReadonlyArray<any>): ReadonlyArray<Tree> =>
   items.map((entry, index) => {
@@ -131,7 +136,7 @@ export const glue: Readonly<Record<string, Glue>> = {
     sheet: true,
     fillsContent: true,
     content: {
-      content: (state, _own, made, slot) => menuEntries(made, slot, state.items ?? made.state.items ?? [])
+      content: (_state, _own, made, slot) => menuEntries(made, slot, givenOptions.get(made.api)?.items ?? [])
     },
     items: menuEntries,
     wrap: {
@@ -172,6 +177,10 @@ export const glue: Readonly<Record<string, Glue>> = {
   Field: { content: { error: (state) => state.message } },
   FieldSet: { tags: { set: "fieldset" } },
   DateInput: segmented,
+  OTPInput: { control: "control", inside: { root: (h, made) => [made.control(h.input)] } },
+  Tree: {
+    parts: { item: (own, children, tree, holds) => ({ branch: own.branch ?? (holds("group", children) || undefined), parent: own.parent ?? tree.value }) }
+  },
   DatePicker: { control: "input", sheet: true },
   TimeInput: segmented,
   Progress: { content: { value: textOf } },

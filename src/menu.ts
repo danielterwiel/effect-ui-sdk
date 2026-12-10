@@ -32,9 +32,14 @@ const Menu = /* @__PURE__ */ createParts(
   }
 )
 
-const ConnectedMenu = /* @__PURE__ */ createConnected(menu, {
-  trigger: { type: "button" },
-})
+const ConnectedMenu = /* @__PURE__ */ createConnected(
+  menu,
+  {
+    trigger: { type: "button" },
+    "context-trigger": {},
+  },
+  { "context-trigger": coreMenuContextTrigger }
+)
 
 const menuCheckable: typeof coreMenuCheckable = coreMenuCheckable
 

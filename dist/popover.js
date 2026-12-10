@@ -1,4 +1,4 @@
-import { i as createParts, r as createConnected } from "./chunks/create-parts-Dj1EULrX.js";
+import { i as createParts, r as createConnected } from "./chunks/create-parts-CMfHEl1g.js";
 import { createPopoverController, popover } from "@ui-sdk/core/popover";
 // src/popover.ts
 var Popover = /* @__PURE__ */ createParts(popover, {

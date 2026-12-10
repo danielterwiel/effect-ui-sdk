@@ -4,7 +4,7 @@ import { Component, Mount, Subscription, UiSchema, View } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { contents } from "../src/create-parts.ts"
 import { fieldControlId } from "../src/field.ts"
-import { aliases, entries, glue, nestedRoots, type SlotType } from "./families.ts"
+import { aliases, entries, givenOptions, glue, nestedRoots, type SlotType } from "./families.ts"
 import { Fragment, Hooks, isTree, jsx, type Tree, withHooks } from "./react.ts"
 
 type H = any
@@ -107,6 +107,16 @@ const Reference = Mount.make("Ref", { args: { ref: Schema.Any } }, (node: unknow
   ).pipe(Effect.as(Component.noop))
 )
 
+const Listen = Mount.make(
+  "Listen",
+  { args: { type: Schema.String, heard: Schema.Any } },
+  (node: unknown, { type, heard }) =>
+    Effect.acquireRelease(
+      Effect.sync(() => (node as HTMLElement).addEventListener(type, heard)),
+      () => Effect.sync(() => (node as HTMLElement).removeEventListener(type, heard))
+    ).pipe(Effect.as(Component.noop))
+)
+
 const cssText = (style: Readonly<Record<string, unknown>>) =>
   Object.entries(style)
     .filter(([, value]) => value !== undefined && value !== null)
@@ -122,10 +132,11 @@ const decorated = (builder: Builder, tag: string, props: Props): Builder => {
     if (/^on[A-Z]/.test(name)) {
       const type = name.slice(2).toLowerCase()
       const event = type === "change" && ["input", "textarea"].includes(tag) ? "input" : (eventNames[type] ?? type)
-      made = made.on(event, (at: Event) => {
+      const heard = (at: Event) => {
         value(Object.assign(at, { nativeEvent: at }))
         return undefined
-      })
+      }
+      made = type === "submit" ? made.onMount(Listen({ type, heard })) : made.on(event, heard)
       continue
     }
     if (name === "style") {
@@ -293,6 +304,8 @@ const drawPart = (h: H, part: Part, props: Props, scope: Scope, key: string | un
     rest.name ??= outer.name
     own.describedBy = ownDescription(rest)
   }
+  const more = extras?.parts?.[slot]?.(own, rest.children, holder ?? {}, (inner, tree) => holds(tree, family, inner))
+  for (const [name, value] of Object.entries(more ?? {})) if (value !== undefined) own[name] = value
   if (around.present && !around.present(slot, own)) return []
   const within =
     own.value !== undefined || own.shortcut !== undefined || (own.id !== undefined && /item|group|token|row/.test(slot))
@@ -357,6 +370,7 @@ const drawRoot = (h: H, { family, nested }: Root, props: Props, scope: Scope, ke
     ...(key === undefined ? {} : { key }),
     props: options,
     view: (made: any) => {
+      givenOptions.set(made.api, options)
       const takesField = extras?.control === rootSlotOf(family) && (extras?.only?.(made) ?? true)
       const inside = {
         ...scope,

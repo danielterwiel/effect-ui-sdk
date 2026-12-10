@@ -309,14 +309,17 @@ function listenWhole(core, instance) {
 		if (version !== (version = renderVersion(instance))) changed(core);
 	});
 }
-function startRender(core) {
+function releaseUnused(core) {
 	for (const [part, found] of core.watched) if (found.round !== core.round) {
 		found.unsubscribe?.();
 		core.watched.delete(part);
 	}
+}
+function startRender(core) {
 	for (const [key, lazy] of core.lazies) if (lazy.round !== core.round) core.lazies.delete(key);
 	core.round++;
 	core.pending = false;
+	queueMicrotask(() => releaseUnused(core));
 }
 function swapNode(node, was, now) {
 	if (node === was) return now;
@@ -533,8 +536,18 @@ var host = {
 	by: "framework",
 	attaches: "all"
 };
+var settledText = /* @__PURE__ */ new WeakMap();
+function replaysSettledText(event) {
+	const el = event.currentTarget;
+	const text = settledText.get(el);
+	if (event.type !== "input" || text === void 0) return false;
+	settledText.delete(el);
+	return !event.isTrusted && el.value === text && !el.matches(":focus");
+}
 function listen(part, el) {
-	const handlers$1 = Object.entries(handlers(part));
+	const handlers$1 = Object.entries(handlers(part)).map(([type, handler]) => [type, (event) => {
+		if (!replaysSettledText(event)) handler(event);
+	}]);
 	for (const [type, handler] of handlers$1) el.addEventListener(type, handler);
 	return () => {
 		for (const [type, handler] of handlers$1) el.removeEventListener(type, handler);
@@ -591,9 +604,12 @@ function keepServed(id) {
 	}
 }
 var boundTo = /* @__PURE__ */ new WeakMap();
-function bindTo(part, el) {
+function bindTo(part, el, settlesText = false) {
 	boundTo.set(part, el);
+	const input = el;
+	const typed = settlesText && input.value !== input.defaultValue;
 	ref(part, host)(el);
+	if (typed) settledText.set(el, input.value);
 }
 function unbindFrom(part, el) {
 	if (boundTo.get(part) === el) {
@@ -636,7 +652,7 @@ var BindPart = Mount.makeStream("BindPart", { args: BindArgs }, (node, args, cha
 				placed = true;
 				unplace = placements.get(el) ?? (target && placeIn(el, target));
 				placements.delete(el);
-				bindTo(current, el);
+				bindTo(current, el, args.shown.settlesText);
 			} else waiting = requestAnimationFrame(place);
 		};
 		if (el.isConnected && !kept) place();
@@ -749,20 +765,26 @@ function createParts(primitive, tags, options = {}) {
 		}
 		return options;
 	}
+	function applyOptions(core, options) {
+		core.applying = true;
+		try {
+			core.instance?.setOptions(options);
+		} finally {
+			core.applying = false;
+		}
+	}
 	function instanceOf(core, props, id) {
 		if (!core.instance) {
 			core.props = props;
 			core.id = id;
 			noteEarlyText();
-			core.instance = unwatched(() => primitive(optionsOf(core)));
+			const options = optionsOf(core);
+			const made = unwatched(() => primitive(options));
+			core.instance = made;
+			if (made.derives && made.preview(options)) applyOptions(core, options);
 		} else if (core.props !== props) {
 			core.props = props;
-			core.applying = true;
-			try {
-				core.instance.setOptions(optionsOf(core));
-			} finally {
-				core.applying = false;
-			}
+			applyOptions(core, optionsOf(core));
 		}
 		return core.instance;
 	}
@@ -1142,10 +1164,14 @@ function createParts(primitive, tags, options = {}) {
 				try {
 					internal.learnLabels((keys) => {
 						let known = learned.get(instance);
-						if (!known) learned.set(instance, known = /* @__PURE__ */ new Set());
-						if (typeof document !== "undefined" && [...keys].every((key) => known.has(key))) return [];
+						if (known?.view !== view) learned.set(instance, known = {
+							view,
+							keys: /* @__PURE__ */ new Set()
+						});
+						const { keys: read } = known;
+						if (typeof document !== "undefined" && [...keys].every((key) => read.has(key))) return [];
 						const found = labelsAhead(view, keys);
-						for (const { value } of found) known.add(internal.keyOf(value));
+						for (const { value } of found) read.add(internal.keyOf(value));
 						return found;
 					});
 				} finally {
@@ -1165,7 +1191,7 @@ function createParts(primitive, tags, options = {}) {
 				const yielded = options.yieldTo?.[slot];
 				const content = options.serverContent?.[slot];
 				const text = options.textValue?.includes(slot);
-				const shown = {};
+				const shown = { settlesText: options.settlesText?.includes(slot) ?? false };
 				const target = targetOf(slot, own, p.props);
 				const bound = builder.forward((node) => {
 					const author = node.elementAttrs;
@@ -1192,7 +1218,8 @@ function createParts(primitive, tags, options = {}) {
 					};
 					if (!content) {
 						const filled = withText(node, attrs$1);
-						return value === void 0 ? filled : filled.prop("value", value);
+						if (value === void 0) return filled;
+						return typeof document === "undefined" ? filled.prop("value", value) : filled.prop("defaultValue", value).prop("value", value);
 					}
 					if (typeof document === "undefined") return node.attrs(attrs$1).children(content(instance));
 					keepServed(attrs$1.id);
@@ -1234,9 +1261,12 @@ var ConnectionModel = Schema.Struct({
 	connection: ConnectionSlot
 });
 var ConnectionMessage = UiSchema.TaggedEnum({ Rendered: { version: Schema.Number } });
-function createConnected(primitive, tags) {
+function createConnected(primitive, tags, features = {}) {
 	const schema = schemaOf(primitive);
-	const ids = Object.fromEntries(Object.entries(schema.slots).map(([slot, props]) => [slot, Object.keys(props).filter((prop) => kindOf(props[prop]) === "id")]));
+	const ids = Object.fromEntries(Object.entries({
+		...schema.slots,
+		...Object.assign({}, ...Object.values(features).map((feature) => Object.fromEntries(Object.entries(feature.slots).map(([slot, spec]) => [slot, spec.props ?? {}]))))
+	}).map(([slot, props]) => [slot, Object.keys(props).filter((prop) => kindOf(props[prop]) === "id")]));
 	return Html.component({
 		name: `${pascal(primitive.name)}Connected`,
 		props: Opaque,
@@ -1289,6 +1319,8 @@ function createConnected(primitive, tags) {
 			const partOf = (slot, given) => {
 				const props = { ...given };
 				for (const prop of ids[slot] ?? []) if (props[prop] === void 0) props[prop] = p.id(slot);
+				const feature = features[slot];
+				if (feature) instance.use(feature);
 				return instance.part(slot, props);
 			};
 			const rendered = /* @__PURE__ */ new Map();
