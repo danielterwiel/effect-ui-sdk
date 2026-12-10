@@ -6,11 +6,11 @@ Result: **PASS**
 
 | Measure | Count |
 | --- | --- |
-| Laws (oracle properties) | 3 |
-| Models (one for each law) | 3 |
-| Files | 1 |
-| Tests the laws registered | 26 |
-| Passed | 26 |
+| Laws (oracle properties) | 4 |
+| Models (one for each law) | 4 |
+| Files | 2 |
+| Tests the laws registered | 40 |
+| Passed | 40 |
 | Failed | 0 |
 
 ## Laws
@@ -20,3 +20,4 @@ Result: **PASS**
 | `container.placement` | `laws/container.oracle.test.ts` | 10 | 10 | 0 |
 | `container.events` | `laws/container.oracle.test.ts` | 7 | 7 | 0 |
 | `container.nested` | `laws/container.oracle.test.ts` | 9 | 9 | 0 |
+| `controlled.choice` | `laws/controlled.oracle.test.ts` | 14 | 14 | 0 |
