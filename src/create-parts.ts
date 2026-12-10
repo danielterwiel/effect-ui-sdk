@@ -72,7 +72,7 @@ type Pass = { round: number }
 const learn: unique symbol = Symbol("ui-sdk.learn-labels")
 const readAhead = "data-ui-sdk-read-ahead"
 const aheadMark = "\u0001"
-const learned = new WeakMap<object, Set<string>>()
+const learned = new WeakMap<object, { view: AuthorView; keys: Set<string> }>()
 
 type AuthorView = (parts: unknown) => unknown
 type Learner = { [learn]?: (view: AuthorView) => void }
@@ -307,13 +307,16 @@ function listenWhole(core: Core, instance: PrimitiveInstance) {
   })
 }
 
-function startRender(core: Core) {
+function releaseUnused(core: Core) {
   for (const [part, found] of core.watched) {
     if (found.round !== core.round) {
       found.unsubscribe?.()
       core.watched.delete(part)
     }
   }
+}
+
+function startRender(core: Core) {
   for (const [key, lazy] of core.lazies) {
     if (lazy.round !== core.round) {
       core.lazies.delete(key)
@@ -321,6 +324,7 @@ function startRender(core: Core) {
   }
   core.round++
   core.pending = false
+  queueMicrotask(() => releaseUnused(core))
 }
 
 function swapNode(node: unknown, was: unknown, now: unknown) {
@@ -452,6 +456,7 @@ type Shown = {
   props: Record<string, unknown>
   attrs: Readonly<Record<string, unknown>>
   yielded?: ReadonlyArray<string> | undefined
+  settlesText?: boolean
 }
 
 const sameRecord = (
@@ -692,11 +697,29 @@ function keepAttrs(el: HTMLElement, part: Part, shown: Shown) {
 
 const host = { by: "framework", attaches: "all" } as const
 
+const settledText = new WeakMap<EventTarget, string>()
+
+function replaysSettledText(event: Event) {
+  const el = event.currentTarget as HTMLInputElement
+  const text = settledText.get(el)
+  if (event.type !== "input" || text === undefined) {
+    return false
+  }
+  settledText.delete(el)
+  return !event.isTrusted && el.value === text && !el.matches(":focus")
+}
+
 function listen(part: Part, el: HTMLElement) {
-  const handlers = Object.entries(partHandlers(part)) as [
-    string,
-    (event: Event) => void,
-  ][]
+  const handlers = Object.entries(partHandlers(part)).map(
+    ([type, handler]) => [
+      type,
+      (event: Event) => {
+        if (!replaysSettledText(event)) {
+          ;(handler as (event: Event) => void)(event)
+        }
+      },
+    ]
+  ) as [string, (event: Event) => void][]
   for (const [type, handler] of handlers) {
     el.addEventListener(type, handler)
   }
@@ -781,9 +804,14 @@ function keepServed(id: string | undefined) {
 
 const boundTo = new WeakMap<Part, HTMLElement>()
 
-function bindTo(part: Part, el: HTMLElement) {
+function bindTo(part: Part, el: HTMLElement, settlesText = false) {
   boundTo.set(part, el)
+  const input = el as HTMLInputElement
+  const typed = settlesText && input.value !== input.defaultValue
   ref(part, host)(el)
+  if (typed) {
+    settledText.set(el, input.value)
+  }
 }
 
 function unbindFrom(part: Part, el: HTMLElement) {
@@ -846,7 +874,7 @@ const BindPart = Mount.makeStream(
               placed = true
               unplace = placements.get(el) ?? (target && placeIn(el, target))
               placements.delete(el)
-              bindTo(current, el)
+              bindTo(current, el, args.shown.settlesText)
             } else {
               waiting = requestAnimationFrame(place)
             }
@@ -1207,6 +1235,7 @@ type PartsOptions = {
   readonly optional?: { readonly [slot: string]: string }
   readonly given?: ReadonlyArray<string>
   readonly textValue?: ReadonlyArray<string>
+  readonly settlesText?: ReadonlyArray<string>
   readonly madeValue?: ReadonlyArray<string>
   readonly ownKey?: ReadonlyArray<string>
   readonly claimsInPageOrder?: boolean
@@ -1906,18 +1935,19 @@ function createParts<
           try {
             internal.learnLabels((keys) => {
               let known = learned.get(instance)
-              if (!known) {
-                learned.set(instance, (known = new Set()))
+              if (known?.view !== view) {
+                learned.set(instance, (known = { view, keys: new Set() }))
               }
+              const { keys: read } = known
               if (
                 typeof document !== "undefined" &&
-                [...keys].every((key) => known.has(key))
+                [...keys].every((key) => read.has(key))
               ) {
                 return []
               }
               const found = labelsAhead(view, keys)
               for (const { value } of found) {
-                known.add(internal.keyOf(value))
+                read.add(internal.keyOf(value))
               }
               return found
             })
@@ -1944,7 +1974,9 @@ function createParts<
             const yielded = options.yieldTo?.[slot]
             const content = options.serverContent?.[slot]
             const text = options.textValue?.includes(slot)
-            const shown = {} as Shown
+            const shown = {
+              settlesText: options.settlesText?.includes(slot) ?? false,
+            } as Shown
             const target = targetOf(
               slot,
               own,
@@ -1985,9 +2017,12 @@ function createParts<
                 shown.attrs = { ...author, ...attrs }
                 if (!content) {
                   const filled = withText(node, attrs)
-                  return value === undefined
-                    ? filled
-                    : filled.prop("value", value)
+                  if (value === undefined) {
+                    return filled
+                  }
+                  return typeof document === "undefined"
+                    ? filled.prop("value", value)
+                    : filled.prop("defaultValue", value).prop("value", value)
                 }
                 if (typeof document === "undefined") {
                   const filled = node.attrs(attrs) as unknown as {

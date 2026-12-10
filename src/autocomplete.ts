@@ -22,7 +22,7 @@ const Autocomplete = /* @__PURE__ */ createParts(
     status: "div",
     arrow: "div",
   },
-  { ownKey: ["viewport"] }
+  { ownKey: ["viewport"], settlesText: ["input"] }
 )
 
 export { createAutocompleteController } from "@ui-sdk/core/autocomplete"

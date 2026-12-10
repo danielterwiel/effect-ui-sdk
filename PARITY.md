@@ -8,9 +8,9 @@ Result: **PASS**
 
 | Measure | Count |
 | --- | --- |
-| Original test files | 57 |
-| Original tests | 140 |
-| ported (nothing but imports changed) | 123 |
+| Original test files | 68 |
+| Original tests | 177 |
+| ported (nothing but imports changed) | 160 |
 | adapted (reason recorded) | 17 |
 | not-applicable (reason recorded) | 0 |
 | not-exposed (API named) | 0 |
@@ -20,8 +20,8 @@ Result: **PASS**
 | Entries in known-failing.json that match no original test | 0 |
 | Of the ported and adapted: skipped or todo in the original too | 0 |
 | Fewer expect calls than the original, reason recorded | 0 |
-| Tests only in the port | 279 |
-| Original lines unchanged, files with a counterpart | 94.1% (4,344 of 4,615) |
+| Tests only in the port | 284 |
+| Original lines unchanged, files with a counterpart | 95.4% (5,602 of 5,873) |
 | Problems | 0 |
 
 ## Files
@@ -37,6 +37,7 @@ Result: **PASS**
 | `upstream/agent-resizable-disabled-handle.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (57 of 57) | same |
 | `upstream/agent-shared-dialog-row.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (90 of 90) | same |
 | `upstream/agent-single-value.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (95 of 95) | same |
+| `upstream/agent-text-field-value.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (77 of 77) | same |
 | `upstream/agent-toggle-group-disabled.test.tsx` | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (274 of 274) | same |
 | `upstream/agent-toggle-own-callback.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (80 of 80) | same |
 | `upstream/agent-trigger-menu-editor-name.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (58 of 58) | same |
@@ -52,12 +53,19 @@ Result: **PASS**
 | `upstream/command-default-reveal.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (89 of 89) | same |
 | `upstream/command-empty-announced-once.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (58 of 58) | same |
 | `upstream/command-group-ssr.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (29 of 29) | same |
+| `upstream/date-input-form-events.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (109 of 109) | same |
 | `upstream/dialog-removed-opener.test.tsx` | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (186 of 186) | same |
 | `upstream/dialog.ssr.test.tsx` | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (93 of 93) | same |
 | `upstream/drawer.ssr.test.tsx` | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (122 of 122) | same |
 | `upstream/exports.test.ts` | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 80.4% (41 of 51) | changed |
+| `upstream/field-description-ids.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (77 of 77) | same |
+| `upstream/field-set-group-name.test.tsx` | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (111 of 111) | same |
+| `upstream/field.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (114 of 114) | same |
 | `upstream/file-input-ssr.test.tsx` | 5 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 45.8% (49 of 107) | changed |
+| `upstream/forms-ssr.test.tsx` | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (316 of 316) | same |
+| `upstream/hidden-until-found.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (178 of 178) | same |
 | `upstream/input-cancel-types.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (52 of 52) | same |
+| `upstream/input-reset.test.tsx` | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (125 of 125) | same |
 | `upstream/key-prop-default-key.test.tsx` | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 43.6% (17 of 39) | changed |
 | `upstream/menu-final-focus.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (72 of 72) | same |
 | `upstream/menu-shortcut-platform.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (43 of 43) | same |
@@ -73,16 +81,19 @@ Result: **PASS**
 | `upstream/rename-focused.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (76 of 76) | same |
 | `upstream/resizable-ssr.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (27 of 27) | same |
 | `upstream/scroll-area-ssr.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (47 of 47) | same |
+| `upstream/select-closed-label.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (43 of 43) | same |
 | `upstream/select-field-label.test.tsx` | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (107 of 107) | same |
 | `upstream/select-item-own-disabled.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (59 of 59) | same |
 | `upstream/select-items-search.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (63 of 63) | same |
 | `upstream/select-resting-pointer.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (70 of 70) | same |
 | `upstream/select-value.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (95 of 95) | same |
 | `upstream/slider-field.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (57 of 57) | same |
+| `upstream/slider-ssr.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (56 of 56) | same |
 | `upstream/tabs-ssr.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (44 of 44) | same |
 | `upstream/toggle-group-controller-values.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (60 of 60) | same |
 | `upstream/toggle-ssr.test.tsx` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (39 of 39) | same |
 | `upstream/tooltip.ssr.test.tsx` | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (94 of 94) | same |
+| `upstream/tree-items-build.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (52 of 52) | same |
 | `upstream/trigger-focusable-when-disabled.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (78 of 78) | same |
 | `upstream/value-wrapper-strict-mode.test.tsx` | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 100.0% (60 of 60) | same |
 
@@ -175,9 +186,12 @@ The test was rewritten to run on Effect UI; its premise must be the same as the 
 | `test/base/virtualizer-find.test.ts` | 1 |
 | `test/base/with-features.test.ts` | 2 |
 | `test/container.test.ts` | 10 |
+| `test/controlled-reset.test.ts` | 1 |
 | `test/early-window.test.ts` | 6 |
+| `test/field-error-release.test.ts` | 1 |
 | `test/item-labels-ssr.test.ts` | 7 |
-| `test/item-labels.test.ts` | 2 |
+| `test/item-labels.test.ts` | 3 |
 | `test/nested-parts.test.ts` | 2 |
 | `test/readme.example.test.ts` | 2 |
 | `test/toolbar-tab-stop-ssr.test.ts` | 2 |
+| `test/typed-before-hydration-opens.test.ts` | 2 |

@@ -9,13 +9,17 @@ const modules: Readonly<Record<string, string>> = {
   "react-dom/client": "react-dom.ts",
   "react-dom/server": "react-dom.ts",
   "react/jsx-runtime": "jsx-runtime.ts",
-  "react/jsx-dev-runtime": "jsx-runtime.ts"
+  "react/jsx-dev-runtime": "jsx-runtime.ts",
+  "../../core/test/after-mount": "../test/base/core/after-mount.ts",
+  "../../core/test/fake-editor": "../test/base/core/fake-editor.ts"
 }
 
 const virtual = "\0react-names:"
 
 interface Made {
   readonly name: string
+  readonly primitive: string
+  readonly from: string
   readonly tags: Readonly<Record<string, string>>
 }
 
@@ -34,8 +38,16 @@ export const componentsIn = (source: string): ReadonlyArray<Made> =>
   [...source.matchAll(/const (\w+)(?::[^=]+)? = (?:\/\* @__PURE__ \*\/ )?createParts\(/g)].map((match) => {
     const start = match.index + match[0].length
     const body = source.slice(start, closing(source, start))
+    const given = /^\s*(\w+)/.exec(body)![1]!
+    const primitive = new RegExp(`const ${given} = (\\w+) as `).exec(source)?.[1] ?? given
+    const imported = [...source.matchAll(/import \{([^}]*)\} from "([^"]+)"/g)].find(([, names]) =>
+      names!.split(",").some((name) => name.trim().split(" as ").pop() === primitive)
+    )
+    const original = imported?.[1]!.split(",").map((name) => name.trim()).find((name) => name.split(" as ").pop() === primitive)
     return {
       name: match[1]!,
+      primitive: original?.split(" as ")[0] ?? primitive,
+      from: imported?.[2] ?? "@ui-sdk/core",
       tags: Object.fromEntries([...body.matchAll(/^\s*"?([\w-]+)"?:\s*"([a-z][a-z0-9]*)"/gm)].map(([, slot, tag]) => [slot, tag]))
     }
   })
@@ -45,8 +57,6 @@ export const reactNames = (declarations: string): ReadonlyArray<string> =>
     .flatMap(([, names]) => names!.split(","))
     .map((name) => name.trim())
     .filter((name) => /^[A-Z]\w*$/.test(name))
-
-const lower = (name: string): string => `${name[0]!.toLowerCase()}${name.slice(1)}`
 
 const moduleFor = (root: string, name: string): string => {
   const source = readFileSync(path.join(root, "src", `${name}.ts`), "utf8")
@@ -61,12 +71,12 @@ const moduleFor = (root: string, name: string): string => {
   return [
     `export * from ${own}`,
     `import * as adapter from ${own}`,
-    `import * as core from "@ui-sdk/core/${name}"`,
+    ...components.map((made, index) => `import { ${made.primitive} as primitive${index} } from "${made.from}"`),
     `import { partOf, rootOf } from ${JSON.stringify(path.join(root, "compat/render.ts"))}`,
     `const features = Object.values(adapter).filter((value) => value && typeof value === "object" && value.slots && typeof value.slots === "object")`,
     ...components.map(
-      (made) =>
-        `const family${made.name} = { name: "${made.name}", component: adapter.${made.name}, connected: adapter.Connected${made.name}, primitive: core.${lower(made.name)} ?? core.${lower(made.name)}Primitive, features: "with" in adapter.${made.name} ? features : [], tags: ${JSON.stringify(made.tags)} }`
+      (made, index) =>
+        `const family${made.name} = { name: "${made.name}", component: adapter.${made.name}, connected: adapter.Connected${made.name}, primitive: primitive${index}, features: "with" in adapter.${made.name} ? features : [], tags: ${JSON.stringify(made.tags)} }`
     ),
     ...names.map((exported) => {
       const family = familyOf(exported)!
@@ -83,6 +93,7 @@ export const reactNamesPlugin = (root: string): Plugin => ({
     if (importer === undefined || !/\/test\/[^/]+\.test\.tsx$/.test(importer.split("?")[0]!)) return undefined
     const replaced = modules[id]
     if (replaced !== undefined) return path.join(root, "compat", replaced)
+    if (id === "../../core/src/testing/input") return this.resolve("@ui-sdk/core/testing", importer)
     const source = /^\.\.\/src\/([\w-]+)$/.exec(id)
     return source === null ? undefined : `${virtual}${source[1]}`
   },

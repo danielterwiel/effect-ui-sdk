@@ -3,6 +3,7 @@ import { Effect, Schema } from "effect"
 import { Component, Mount, Subscription, UiSchema, View } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { contents } from "../src/create-parts.ts"
+import { fieldControlId } from "../src/field.ts"
 import { aliases, entries, glue, nestedRoots, type SlotType } from "./families.ts"
 import { Fragment, Hooks, isTree, jsx, type Tree, withHooks } from "./react.ts"
 
@@ -225,19 +226,35 @@ const split = (props: Props, names: ReadonlySet<string>): readonly [Props, Props
   return [inside, rest]
 }
 
-const joined = (family: Family, slot: string, scope: Scope): Decorate => {
+const ownDescription = (rest: Props): string | undefined => {
+  const name = "aria-describedby"
+  const inner = isTree(rest.render) ? rest.render : undefined
+  const given = rest[name] ?? inner?.props[name]
+  if (given === undefined) return undefined
+  delete rest[name]
+  if (inner) rest.render = { ...inner, props: { ...inner.props, [name]: undefined } }
+  return given
+}
+
+const joined = (family: Family, slot: string, scope: Scope, rest: Props): Decorate => {
   const field = scope.Field
-  return field && glue[family.name]?.control === slot
+  const isControl = field && glue[family.name]?.control === slot
+  const given = isControl ? ownDescription(rest) : undefined
+  return isControl
     ? (builder) => {
-        const { "aria-describedby": describedBy, id } = builder.elementAttrs ?? {}
+        const { "aria-describedby": written, id } = builder.elementAttrs ?? {}
+        const describedBy = given ?? written
         return field.control(builder, { ...(describedBy ? { describedBy } : {}), ...(id ? { id } : {}) })
       }
     : plain
 }
 
 const drawPart = (h: H, part: Part, props: Props, scope: Scope, key: string | undefined, outer: Decorate): ReadonlyArray<any> => {
+  if (part.family.name === "Field" && part.slot === "description" && scope.Described) {
+    return drawPart(h, { ...part, family: scope.Described }, props, { ...scope, Described: undefined }, key, outer)
+  }
   const { family, slot } = part
-  const tag = glue[family.name]?.tags?.[slot] ?? part.tag
+  const tag = props.segment?.editable ? "input" : (glue[family.name]?.tags?.[slot] ?? part.tag)
   const { controller, ...free } = props
   const around = scope[family.name]
   const extras = glue[family.name]
@@ -269,6 +286,13 @@ const drawPart = (h: H, part: Part, props: Props, scope: Scope, key: string | un
     if (names.has(name) && own[name] === undefined && holder?.[name] !== undefined && slot !== "item") own[name] = holder[name]
   }
   if (slot === "item-text" && own.id === undefined) own.id = holder?.value
+  if (props.segment) own.id = props.segment.key
+  if (/^(description|error)$/.test(slot) && names.has("value") && own.value === undefined) own.value = key ?? slot
+  if (family.name === "Field" && slot === "control") {
+    const outer = scope["Field:props"] as Props
+    rest.name ??= outer.name
+    own.describedBy = ownDescription(rest)
+  }
   if (around.present && !around.present(slot, own)) return []
   const within =
     own.value !== undefined || own.shortcut !== undefined || (own.id !== undefined && /item|group|token|row/.test(slot))
@@ -281,19 +305,20 @@ const drawPart = (h: H, part: Part, props: Props, scope: Scope, key: string | un
   }
   const wrap = extras?.wrap?.[slot]
   if (wrap && typeof rest.children !== "function") rest.children = wrap(rest.children, own, around, slotTypes(family))
-  const inside = extras?.inside?.[slot]?.(h, around, own, rest)
+  const inside = extras?.inside?.[slot]?.(h, around, own, rest, scope.Field)
   if (inside) rest[extra as never] = inside as never
   const { id } = free
-  const join = joined(family, slot, scope)
+  const join = joined(family, slot, scope, rest)
   const placed = around[camel(slot)] as ((builder: Builder, own: Props) => Builder) | undefined
   if (!placed) throw new Error(`${family.name} has no "${slot}" part.`)
+  const fieldInside = family.name === "Input" || family.name === "Textarea"
   const drawn = dress(
     h,
     tag,
     id === undefined ? rest : { ...rest, id },
     within,
     key,
-    (builder) => outer(placed(join(builder), own)),
+    (builder) => outer(fieldInside ? placed(join(builder), own) : join(placed(builder, own))),
     state
   )
   const beside = extras?.siblings?.[slot]?.(h, around, own) ?? []
@@ -322,7 +347,8 @@ const drawRoot = (h: H, { family, nested }: Root, props: Props, scope: Scope, ke
   if (family.name === "Menu" && !nested && scope.Menubar) options.menubar = () => scope.Menubar.api
   const fieldProps = scope["Field:props"] as Props | undefined
   if (scope.Field && extras?.control) {
-    if (names.has("name")) options.name ??= fieldProps?.name
+    if (names.has("name") && !(family.name === "Checkbox" && scope.CheckboxGroup)) options.name ??= fieldProps?.name
+    if (extras.controlId) options[extras.controlId] = fieldControlId(scope.Field)
     if (names.has("disabled")) options.disabled ||= scope.Field.state.disabled
   }
   for (const name of Object.keys(options)) if (options[name] === undefined) delete options[name]
@@ -331,27 +357,32 @@ const drawRoot = (h: H, { family, nested }: Root, props: Props, scope: Scope, ke
     ...(key === undefined ? {} : { key }),
     props: options,
     view: (made: any) => {
+      const takesField = extras?.control === rootSlotOf(family) && (extras?.only?.(made) ?? true)
       const inside = {
         ...scope,
         [family.name]: made,
-        ...(family.name === "Field" ? { "Field:props": props } : {}),
-        ...(family.name === "Field" ? {} : extras?.control === rootSlotOf(family) ? { Field: undefined } : {})
+        ...(family.name === "Field" ? { "Field:props": props, Described: undefined } : {}),
+        ...(family.name === "FieldSet" ? { Described: family } : {}),
+        ...(family.name === "Field" ? {} : takesField ? { Field: undefined } : {})
       }
       const slot = rootSlotOf(family)
       const after = extras?.after?.(h, made).map((node) => View.toNode(node)) ?? []
-      if (slot === undefined || extras?.after) {
+      const outsideRoot = slot === undefined || (slot === "root" && extras?.fillsContent === true)
+      if (outsideRoot) {
         const children = [
           rest.children,
           extras?.fillsContent && options.items && !holds(rest.children, family, "content") ? jsx(slotTypes(family)("content"), {}) : null
         ]
         return one(h, [...nodes(h, children, { ...scope, [family.name]: made }, ""), ...after], rest.children)
       }
-      const join = joined(family, slot, scope)
+      const join = takesField ? joined(family, slot, scope, rest) : plain
       const state = () => made.stateOf(slot)
       if (rest.children === undefined) {
         const filled = extras?.content?.[slot]?.(state(), {}, made, slotTypes(family))
         if (filled !== undefined) rest.children = filled
       }
+      const within = [...(extras?.inside?.[slot]?.(h, made, {}, rest) ?? []).map((node) => View.toNode(node)), ...after]
+      if (within.length > 0) rest[extra as never] = within as never
       const drawn = dress(h, extras?.tags?.[slot] ?? family.tags[slot]!, rest, inside, undefined, (builder) => made[camel(slot)](join(builder), {}), state)
       const beside = family.name === "RadioGroup" ? [] : (extras?.siblings?.[slot]?.(h, made, {}) ?? [])
       return one(h, [drawn, ...beside.map((node) => View.toNode(node))])
@@ -360,7 +391,7 @@ const drawRoot = (h: H, { family, nested }: Root, props: Props, scope: Scope, ke
 }
 
 const rootSlotOf = (family: Family) =>
-  family.name === "RadioGroup" ? "group" : rootSlots.find((name) => name in family.tags)
+  family.name === "RadioGroup" ? "group" : rootSlots.find((name) => name in family.tags && (name !== "group" || family.name.endsWith("Group")))
 
 const Anything = Schema.declare((_value): _value is any => true, { identifier: "Anything" })
 const Tick = UiSchema.TaggedEnum({ Tick: {} })

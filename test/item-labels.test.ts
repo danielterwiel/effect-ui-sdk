@@ -74,21 +74,49 @@ afterEach(async () => {
 })
 
 describe("the label of a closed select with composed items, in the page", () => {
-  it("shows the selected item's label, and reads the items ahead once, not on every render", async () => {
+  it("shows the selected item's label, and reads the items ahead once for each redraw the author makes", async () => {
     const read = { items: 0 }
     mounted = await mountProduction(makeApp(read), {})
     await settled()
     const app = mounted.container
     expect(app.querySelector(".value")?.textContent).toBe("Banana")
     const afterMount = read.items
-    expect(afterMount).toBeGreaterThan(0)
+    expect(afterMount).toBe(fruits.length)
     app.querySelector<HTMLElement>(".count")!.click()
     await settled()
     app.querySelector<HTMLElement>(".count")!.click()
     await settled()
     expect(app.querySelector(".count")?.textContent).toBe("2")
     expect(app.querySelector(".value")?.textContent).toBe("Banana")
-    expect(read.items).toBe(afterMount)
+    expect(read.items).toBe(afterMount * 3)
+  })
+
+  it("shows the new label of the selected item when it changes while the list is closed", async () => {
+    const App = Html.component({ name: "RelabelledApp", model: Schema.Number, message: Message }).make({
+      init: () => 0,
+      update: ($) => $.model + 1,
+      view: (h, count) =>
+        h.div.children(
+          h.button.class("count").on("click", () => Message.Counted()).children("more"),
+          Select(h, {
+            props: { defaultValue: "a" },
+            view: (select) =>
+              h.div.children(
+                select.trigger(h.button).children(select.value(h.span).class("value").children(select.stateOf("value").label)),
+                select.present("content")
+                  ? select.content(h.div).children(select.item(h.div, { value: "a" }).children(`Unknown ${count}`))
+                  : null
+              )
+          })
+        )
+    })
+    mounted = await mountProduction(App, {})
+    await settled()
+    const app = mounted.container
+    expect(app.querySelector(".value")?.textContent).toBe("Unknown 0")
+    app.querySelector<HTMLElement>(".count")!.click()
+    await settled()
+    expect(app.querySelector(".value")?.textContent).toBe("Unknown 1")
   })
 
   it("learns the label of a value that is set while the list is closed", async () => {

@@ -4,9 +4,9 @@
   "overridesFile": "parity.overrides.json",
   "knownFailingFile": "known-failing.json",
   "totals": {
-    "upstreamFiles": 57,
-    "upstreamTests": 140,
-    "ported": 123,
+    "upstreamFiles": 68,
+    "upstreamTests": 177,
+    "ported": 160,
     "adapted": 17,
     "notApplicable": 0,
     "notExposed": 0,
@@ -16,9 +16,9 @@
     "knownFailingOutsideOriginals": 0,
     "skippedUpstream": 0,
     "fewerExpectsWithReason": 0,
-    "extraPortTests": 279,
-    "pairedUpstreamLines": 4615,
-    "pairedUnchangedLines": 4344,
+    "extraPortTests": 284,
+    "pairedUpstreamLines": 5873,
+    "pairedUnchangedLines": 5602,
     "problems": 0
   },
   "problems": [],
@@ -591,6 +591,58 @@
       "extraPortTests": 0,
       "upstreamLines": 95,
       "unchangedLines": 95,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/agent-text-field-value.test.tsx",
+      "portFile": "test/agent-text-field-value.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "an agent's setValue refuses %s on %s",
+          "occurrence": 0,
+          "upstreamLine": 47,
+          "portLine": 47,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an agent's setValue on %s takes text that fits, and a number as text",
+          "occurrence": 0,
+          "upstreamLine": 61,
+          "portLine": 61,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 2,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 77,
+      "unchangedLines": 77,
       "outsideChanged": false
     },
     {
@@ -1467,6 +1519,75 @@
       "outsideChanged": false
     },
     {
+      "file": "upstream/date-input-form-events.test.tsx",
+      "portFile": "test/date-input-form-events.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a user's change to a date fires input and change on the form",
+          "occurrence": 0,
+          "upstreamLine": 59,
+          "portLine": 59,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a user's change to a time fires input and change on the form",
+          "occurrence": 0,
+          "upstreamLine": 78,
+          "portLine": 78,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a form reset fires no change events",
+          "occurrence": 0,
+          "upstreamLine": 92,
+          "portLine": 92,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 3,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 109,
+      "unchangedLines": 109,
+      "outsideChanged": false
+    },
+    {
       "file": "upstream/dialog-removed-opener.test.tsx",
       "portFile": "test/dialog-removed-opener.test.tsx",
       "tests": [
@@ -1871,6 +1992,230 @@
       "outsideChanged": true
     },
     {
+      "file": "upstream/field-description-ids.test.tsx",
+      "portFile": "test/field-description-ids.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "each description gets an id of its own, and the control names them all",
+          "occurrence": 0,
+          "upstreamLine": 30,
+          "portLine": 30,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "each description of a field set gets an id of its own",
+          "occurrence": 0,
+          "upstreamLine": 60,
+          "portLine": 60,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 2,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 77,
+      "unchangedLines": 77,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/field-set-group-name.test.tsx",
+      "portFile": "test/field-set-group-name.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "the legend names a radio group and a checkbox group in its field set",
+          "occurrence": 0,
+          "upstreamLine": 32,
+          "portLine": 32,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a group's own name wins over the legend",
+          "occurrence": 0,
+          "upstreamLine": 54,
+          "portLine": 54,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a group takes the legend of the nearest field set",
+          "occurrence": 0,
+          "upstreamLine": 68,
+          "portLine": 68,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a group rendered as its own fieldset keeps its own legend",
+          "occurrence": 0,
+          "upstreamLine": 83,
+          "portLine": 83,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a name the group gets later replaces the legend",
+          "occurrence": 0,
+          "upstreamLine": 97,
+          "portLine": 97,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 5,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 111,
+      "unchangedLines": 111,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/field.test.tsx",
+      "portFile": "test/field.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "each error's own `match` decides whether it replaces the browser's message",
+          "occurrence": 0,
+          "upstreamLine": 26,
+          "portLine": 26,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an error that changes its `match` or unmounts gives the message back",
+          "occurrence": 0,
+          "upstreamLine": 55,
+          "portLine": 55,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a date before `min` matches rangeUnderflow, though its segments carry a custom message",
+          "occurrence": 0,
+          "upstreamLine": 85,
+          "portLine": 85,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 3,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 114,
+      "unchangedLines": 114,
+      "outsideChanged": false
+    },
+    {
       "file": "upstream/file-input-ssr.test.tsx",
       "portFile": "test/file-input-ssr.test.ts",
       "tests": [
@@ -1984,6 +2329,308 @@
       "outsideChanged": true
     },
     {
+      "file": "upstream/forms-ssr.test.tsx",
+      "portFile": "test/forms-ssr.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "server rendering form controls"
+          ],
+          "title": "a checkbox renders a hidden native input that submits before hydration",
+          "occurrence": 0,
+          "upstreamLine": 58,
+          "portLine": 58,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 5,
+          "portExpects": 5,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering form controls"
+          ],
+          "title": "an indeterminate checkbox says mixed",
+          "occurrence": 0,
+          "upstreamLine": 80,
+          "portLine": 80,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering form controls"
+          ],
+          "title": "a switch renders its role and hidden input",
+          "occurrence": 0,
+          "upstreamLine": 86,
+          "portLine": 86,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering form controls"
+          ],
+          "title": "a radio group renders one tab stop and a named radio per item",
+          "occurrence": 0,
+          "upstreamLine": 92,
+          "portLine": 92,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering form controls"
+          ],
+          "title": "a checkbox group names its checkboxes and checks its default values",
+          "occurrence": 0,
+          "upstreamLine": 104,
+          "portLine": 104,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 4,
+          "portExpects": 4,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering form controls"
+          ],
+          "title": "a checkbox in a field of its own inside a group takes that field",
+          "occurrence": 0,
+          "upstreamLine": 125,
+          "portLine": 125,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 5,
+          "portExpects": 5,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering form controls"
+          ],
+          "title": "a field ties its label to the control",
+          "occurrence": 0,
+          "upstreamLine": 146,
+          "portLine": 146,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering form controls"
+          ],
+          "title": "a field ties its label to a %s's control",
+          "occurrence": 0,
+          "upstreamLine": 160,
+          "portLine": 160,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 6,
+          "portExpects": 6,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering form controls"
+          ],
+          "title": "a field's label points at a range slider's first input and names its group",
+          "occurrence": 0,
+          "upstreamLine": 204,
+          "portLine": 204,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering form controls"
+          ],
+          "title": "a %s keeps its own description ahead of the field's",
+          "occurrence": 0,
+          "upstreamLine": 230,
+          "portLine": 230,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 6,
+          "portExpects": 6,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering a field with its description %s the control"
+          ],
+          "title": "its label names the %s and its description describes it",
+          "occurrence": 0,
+          "upstreamLine": 277,
+          "portLine": 277,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 12,
+          "portExpects": 12,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 11,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 316,
+      "unchangedLines": 316,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/hidden-until-found.test.tsx",
+      "portFile": "test/hidden-until-found.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "$name"
+          ],
+          "title": "turned on after mount, it becomes findable",
+          "occurrence": 0,
+          "upstreamLine": 157,
+          "portLine": 157,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "$name"
+          ],
+          "title": "turned on and off again, it's plainly hidden",
+          "occurrence": 0,
+          "upstreamLine": 164,
+          "portLine": 164,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "$name"
+          ],
+          "title": "on from the start and turned off, it's plainly hidden",
+          "occurrence": 0,
+          "upstreamLine": 172,
+          "portLine": 172,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 3,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 178,
+      "unchangedLines": 178,
+      "outsideChanged": false
+    },
+    {
       "file": "upstream/input-cancel-types.test.tsx",
       "portFile": "test/input-cancel-types.test.tsx",
       "tests": [
@@ -2016,6 +2663,92 @@
       "extraPortTests": 0,
       "upstreamLines": 52,
       "unchangedLines": 52,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/input-reset.test.tsx",
+      "portFile": "test/input-reset.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a controlled %s with defaultValue returns to it on reset",
+          "occurrence": 0,
+          "upstreamLine": 69,
+          "portLine": 69,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a controlled %s keeps its value when the reset is canceled",
+          "occurrence": 0,
+          "upstreamLine": 86,
+          "portLine": 86,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "an uncontrolled Input returns to its defaultValue on reset",
+          "occurrence": 0,
+          "upstreamLine": 103,
+          "portLine": 103,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [],
+          "title": "a controlled Input with no defaultValue keeps its value on reset",
+          "occurrence": 0,
+          "upstreamLine": 118,
+          "portLine": 118,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 4,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 125,
+      "unchangedLines": 125,
       "outsideChanged": false
     },
     {
@@ -2875,6 +3608,41 @@
       "outsideChanged": false
     },
     {
+      "file": "upstream/select-closed-label.test.tsx",
+      "portFile": "test/select-closed-label.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a closed select shows its item's label after the label changes",
+          "occurrence": 0,
+          "upstreamLine": 17,
+          "portLine": 17,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 43,
+      "unchangedLines": 43,
+      "outsideChanged": false
+    },
+    {
       "file": "upstream/select-field-label.test.tsx",
       "portFile": "test/select-field-label.test.tsx",
       "tests": [
@@ -3133,6 +3901,62 @@
       "extraPortTests": 0,
       "upstreamLines": 57,
       "unchangedLines": 57,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/slider-ssr.test.tsx",
+      "portFile": "test/slider-ssr.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "server rendering a slider and a number input"
+          ],
+          "title": "a range renders placed thumbs, their inputs and one form value",
+          "occurrence": 0,
+          "upstreamLine": 16,
+          "portLine": 16,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 5,
+          "portExpects": 5,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "server rendering a slider and a number input"
+          ],
+          "title": "a number input renders its formatted text and submits the number",
+          "occurrence": 0,
+          "upstreamLine": 40,
+          "portLine": 40,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 2,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 56,
+      "unchangedLines": 56,
       "outsideChanged": false
     },
     {
@@ -3448,6 +4272,41 @@
       "extraPortTests": 0,
       "upstreamLines": 94,
       "unchangedLines": 94,
+      "outsideChanged": false
+    },
+    {
+      "file": "upstream/tree-items-build.test.tsx",
+      "portFile": "test/tree-items-build.test.tsx",
+      "tests": [
+        {
+          "describes": [],
+          "title": "a new items array builds the tree once",
+          "occurrence": 0,
+          "upstreamLine": 17,
+          "portLine": 17,
+          "skippedUpstream": false,
+          "knownFailing": [],
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 1,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "knownFailing": 0,
+      "extraPortTests": 0,
+      "upstreamLines": 52,
+      "unchangedLines": 52,
       "outsideChanged": false
     },
     {
@@ -3825,8 +4684,16 @@
       "tests": 10
     },
     {
+      "file": "test/controlled-reset.test.ts",
+      "tests": 1
+    },
+    {
       "file": "test/early-window.test.ts",
       "tests": 6
+    },
+    {
+      "file": "test/field-error-release.test.ts",
+      "tests": 1
     },
     {
       "file": "test/item-labels-ssr.test.ts",
@@ -3834,7 +4701,7 @@
     },
     {
       "file": "test/item-labels.test.ts",
-      "tests": 2
+      "tests": 3
     },
     {
       "file": "test/nested-parts.test.ts",
@@ -3846,6 +4713,10 @@
     },
     {
       "file": "test/toolbar-tab-stop-ssr.test.ts",
+      "tests": 2
+    },
+    {
+      "file": "test/typed-before-hydration-opens.test.ts",
       "tests": 2
     }
   ],

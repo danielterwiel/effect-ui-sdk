@@ -16,6 +16,10 @@ By file:
 | `create-parts.ts` | Three index reads carry a non-null assertion, for `noUncheckedIndexedAccess`. |
 | `overlays.ts` | A toast's cancel button passes `action` only when the toast has an `onCancel`, for `exactOptionalPropertyTypes`. |
 | `create-parts.ts` | The `container` option is honoured: a `backdrop`, `content`, `viewport` or `region` part whose component or part props name a container renders inside a hidden element that stays in place, and its mount moves the part into the container and back (see `portal.ts`). The base ignored the option. |
+| `create-parts.ts` | A closed select or combobox reads its items ahead again when the author draws its view again, so a label that changed while the list is closed shows. Before, a label was read once. |
+| `create-parts.ts` | A part that a draw no longer asks for is released right after that draw, not at the next one: a field whose error is gone gives the browser its message back. |
+| `create-parts.ts` | A controlled text field with no default value moves the element's own default with its value, as React does, so a form reset keeps the value. |
+| `create-parts.ts`, `combobox.ts`, `autocomplete.ts` | `settlesText`: text typed before hydration opened the list even when the field had lost focus, since Effect UI replays `input` for text the core has settled already. That one replay is skipped. |
 | `toolbar.ts` | `claimsInPageOrder`: on the server a toolbar item's attributes are made when its element is placed, so the single tab stop goes to the first item in the page. |
 | `create-parts.ts` | A moved part is placed by its place holder's own mount (`PlacePart`, `beforeCommit`), before any part binds: a content that was shown before its viewport moved left the top layer and came back under its backdrop (the drawer). |
 | `portal.ts` | A `content` part whose place is inside a `viewport` part (a sheet) stays a child of that viewport, which is what moves. |

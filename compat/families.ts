@@ -8,9 +8,11 @@ type State = any
 
 export interface Glue {
   readonly control?: string
+  readonly controlId?: string
+  readonly only?: (made: Made) => boolean
   readonly after?: (h: any, made: Made) => ReadonlyArray<any>
   readonly siblings?: Readonly<Record<string, (h: any, made: Made, own: Props) => ReadonlyArray<any>>>
-  readonly inside?: Readonly<Record<string, (h: any, made: Made, own: Props, rest: Props) => ReadonlyArray<any>>>
+  readonly inside?: Readonly<Record<string, (h: any, made: Made, own: Props, rest: Props, field?: any) => ReadonlyArray<any>>>
   readonly content?: Readonly<Record<string, (state: State, own: Props, made: Made, slot: SlotType) => unknown>>
   readonly fallback?: Readonly<Record<string, State>>
   readonly sheet?: boolean
@@ -26,6 +28,9 @@ export type SlotType = (slot: string) => unknown
 export const aliases: Readonly<Record<string, readonly [family: string, slot: string, tag?: string]>> = {
   Radio: ["RadioGroup", "root"],
   RadioIndicator: ["RadioGroup", "indicator"],
+  FieldLegend: ["FieldSet", "legend"],
+  TreeItemLabel: ["Tree", "label"],
+  TreeItemIndicator: ["Tree", "indicator"],
   MenuSubTrigger: ["Menu", "trigger", "div"],
   MenuSubContent: ["Menu", "content", "div"]
 }
@@ -85,6 +90,17 @@ const marked = (state: State) =>
     segment.match ? jsx("mark", { children: segment.text }) : segment.text
   )
 
+const segments = (state: State, _own: Props, _made: Made, slot: SlotType) =>
+  state.segments.map((segment: { key: string; editable: boolean; text: string }) =>
+    jsx(slot("segment"), { segment, ...(segment.editable ? {} : { children: segment.text }) }, segment.key)
+  )
+
+const segmented: Glue = {
+  control: "root",
+  content: { root: segments },
+  inside: { root: (h, made) => [made.hiddenInput(h.input)] }
+}
+
 const picker: Glue = {
   control: "trigger",
   after: (h, made) => formInputs(h, made),
@@ -138,11 +154,14 @@ export const glue: Readonly<Record<string, Glue>> = {
   Command: { content: { list: listed, "item-text": marked } },
   Listbox: { control: "root", content: { root: body } },
   Slider: {
-    joins: {},
+    control: "root",
+    controlId: "thumbInputId",
+    only: (made) => Array.isArray(made.state.value),
+    after: (h, made) => [made.input(h.input)],
     content: { value: textOf },
     inside: {
-      thumb: (h, made, own, rest) => [
-        made.thumbInput(h.input, own).attrs(
+      thumb: (h, made, own, rest, field) => [
+        made.thumbInput(field ? field.control(h.input) : h.input, own).attrs(
           Object.fromEntries(
             ["aria-label", "aria-labelledby", "aria-describedby"].flatMap((name) => (rest[name] === undefined ? [] : [[name, rest[name]]]))
           )
@@ -150,12 +169,18 @@ export const glue: Readonly<Record<string, Glue>> = {
       ]
     }
   },
+  Field: { content: { error: (state) => state.message } },
+  FieldSet: { tags: { set: "fieldset" } },
+  DateInput: segmented,
+  DatePicker: { control: "input", sheet: true },
+  TimeInput: segmented,
   Progress: { content: { value: textOf } },
   Meter: { content: { value: textOf } },
   Input: { control: "root" },
   Textarea: { control: "root" },
-  NumberInput: { control: "control", siblings: { control: (h, made) => [made.hiddenInput(h.input)] } },
-  PasswordInput: { control: "control" },
+  NumberInput: { control: "control", controlId: "controlId", siblings: { control: (h, made) => [made.hiddenInput(h.input)] } },
+  PasswordInput: { control: "control", controlId: "controlId" },
+  Pagination: { tags: { root: "nav" } },
   Toggle: { joins: { group: "ToggleGroup", toolbar: "Toolbar" } },
   ToggleGroup: { joins: { toolbar: "Toolbar" } }
 }

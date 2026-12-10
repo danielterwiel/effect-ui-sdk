@@ -40,7 +40,8 @@ export default defineConfig({
           root,
           environment: "jsdom",
           include: upstreamCopies,
-          exclude: ["**/node_modules/**"]
+          exclude: ["**/node_modules/**"],
+          setupFiles: ["./compat/setup.ts"]
         }
       },
       {
