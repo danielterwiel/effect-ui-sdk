@@ -863,7 +863,7 @@ const BindPart = Mount.makeStream(
           let placed = false
           let released = false
           let waiting = 0
-          let target = args.target
+          const { target } = args
           let unplace: (() => void) | undefined
           const place = () => {
             waiting = 0
@@ -895,15 +895,8 @@ const BindPart = Mount.makeStream(
             }
             unplace?.()
           }
-          return (next: Part, shown: Shown, to: PopupTarget | undefined) => {
+          return (next: Part, shown: Shown) => {
             attrs.rendered(next, shown)
-            if (to !== target) {
-              target = to
-              if (placed) {
-                unplace?.()
-                unplace = target && placeIn(el, target)
-              }
-            }
             if (next !== current) {
               unlisten()
               if (placed) {
@@ -919,8 +912,8 @@ const BindPart = Mount.makeStream(
         }).pipe(
           Effect.tap((rebind) =>
             Effect.forkScoped(
-              Stream.runForEach(changes, ({ part, shown, target }) =>
-                Effect.sync(() => rebind(part, shown, target))
+              Stream.runForEach(changes, ({ part, shown }) =>
+                Effect.sync(() => rebind(part, shown))
               )
             )
           )
@@ -2054,7 +2047,9 @@ function createParts<
               ? bound.forward((node) =>
                   builder
                     .attrs({ [homeAttr]: slot, hidden: "" })
-                    .key(`${homeAttr}:${model.core.id}:${slot}`)
+                    .key(
+                      `${homeAttr}:${model.core.id}:${slot}:${keyOf(target)}`
+                    )
                     .on(relayed, () => undefined)
                     .onMount(PlacePart({ target }))
                     .children(node)

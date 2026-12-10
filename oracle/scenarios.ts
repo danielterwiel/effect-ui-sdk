@@ -1,9 +1,37 @@
-import { defaultCompareOptions, type OracleSuite, type Step } from "./kit/types.ts"
+import { moving } from "./containers.ts"
+import { defaultCompareOptions, type OracleSuite, type Scenario, type Step } from "./kit/types.ts"
 
 const click = (id: string): Step => ({ type: "click", target: `[data-testid=${id}]` })
 const focus = (id: string): Step => ({ type: "focus", target: `[data-testid=${id}]` })
 const key = (name: string): Step => ({ type: "key", key: name })
+const call = (command: string, ...args: ReadonlyArray<string>): Step => ({ type: "call", command, args })
 const keys = (...names: ReadonlyArray<string>): ReadonlyArray<Step> => names.map(key)
+
+const opening = (name: (typeof moving)[number]): ReadonlyArray<Step> =>
+  name === "tooltip" ? [key("Tab")] : name === "combobox" ? [focus("trigger"), key("ArrowDown")] : [focus("trigger"), key("Enter")]
+
+const containers = moving.flatMap((name): ReadonlyArray<Scenario> => [
+  {
+    name: `${name}: another container while it is open`,
+    subject: `container:${name}`,
+    steps: [...opening(name), call("shown"), call("move", "two"), call("shown"), key("Tab"), call("move", "one"), call("shown"), key("Escape"), call("shown"), ...opening(name), call("shown")]
+  },
+  {
+    name: `${name}: no container any more while it is open`,
+    subject: `container:${name}`,
+    steps: [...opening(name), call("move", "none"), call("shown"), call("move", "two"), call("shown"), key("Escape"), call("shown")]
+  },
+  {
+    name: `${name}: its container leaves the page while it is open`,
+    subject: `container:${name}`,
+    steps: [...opening(name), call("remove", "one"), call("shown"), call("move", "two"), call("shown"), key("Escape"), call("shown")]
+  },
+  {
+    name: `${name}: its container leaves the page and another takes its place at once`,
+    subject: `container:${name}`,
+    steps: [...opening(name), call("removeAndMove", "one", "two"), call("shown"), key("Escape"), call("shown")]
+  }
+])
 
 export const suite: OracleSuite = {
   scenarios: [
@@ -40,7 +68,8 @@ export const suite: OracleSuite = {
     { name: "select by pointer, with a disabled item", subject: "select", steps: [click("select-trigger"), click("select-team"), click("select-basic")] },
     { name: "select by keyboard", subject: "select", steps: [focus("select-trigger"), ...keys("ArrowDown", "ArrowDown", "Enter", "b", "Enter", "Home", "Escape")] },
     { name: "switch by pointer and keyboard", subject: "switch", steps: [click("switch"), ...keys("Space", "Enter")] },
-    { name: "tooltip by focus, closed with Escape", subject: "tooltip", steps: [key("Tab"), key("Escape"), key("Tab")] }
+    { name: "tooltip by focus, closed with Escape", subject: "tooltip", steps: [key("Tab"), key("Escape"), key("Tab")] },
+    ...containers
   ],
   generated: [
     {
@@ -142,6 +171,12 @@ export const suite: OracleSuite = {
       maxLength: 8
     }
   ],
-  ignore: [],
+  ignore: [
+    {
+      kind: "element",
+      selector: "[data-ui-sdk-home]:empty",
+      reason: "the hidden element that keeps the place of a popup that renders into a container (README, Known differences)"
+    }
+  ],
   options: { generatedIds: [...defaultCompareOptions.generatedIds, "ui-sdk-_[0-9a-zA-Z_]+_-"] }
 }
